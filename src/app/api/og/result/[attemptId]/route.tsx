@@ -52,7 +52,7 @@ export async function GET(
           }}
         >
           <div style={{ display: "flex", fontSize: 28, fontWeight: 900 }}>
-            {`${brandConfig.appName} • Verified Edition`}
+            {`${brandConfig.appName} • Verdict Receipt`}
           </div>
           <div
             style={{
@@ -67,7 +67,15 @@ export async function GET(
               padding: "8px 18px",
             }}
           >
-            {card.isOfficial ? "Official Standings" : "Provisional Standings"}
+            {card.challenger
+              ? card.challenger.outcome === "won"
+                ? `BEAT ${card.challenger.playerDisplayName.toUpperCase()}`
+                : card.challenger.outcome === "tied"
+                  ? "1V1 TIE"
+                  : "1V1 DUEL"
+              : card.isOfficial
+                ? "Official Verdict"
+                : "Provisional Ledger"}
           </div>
         </div>
 
@@ -129,11 +137,12 @@ export async function GET(
             paddingTop: "16px",
             fontSize: 20,
             fontFamily: "monospace",
+            fontWeight: 700,
             color: "#3F3A31",
           }}
         >
-          <div style={{ display: "flex" }}>SERVER-VERIFIED TRIVIA RESULT</div>
-          <div style={{ display: "flex", color: "#0369A1" }}>CAN YOU BEAT THIS SCORE?</div>
+          <div style={{ display: "flex" }}>SERVER-VERIFIED PROOF RECEIPT</div>
+          <div style={{ display: "flex", color: "#0369A1" }}>BEAT THIS SCORE OR CONCEDE →</div>
         </div>
       </div>
     ),

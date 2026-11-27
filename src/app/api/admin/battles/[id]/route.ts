@@ -9,6 +9,8 @@ const patchBattleSchema = z.object({
   description: z.string().trim().min(10).optional(),
   rulesSummary: z.string().trim().min(10).optional(),
   status: z.enum(["draft", "published", "archived"]).optional(),
+  battleTier: z.enum(["flagship", "community"]).optional(),
+  visibility: z.enum(["public", "unlisted"]).optional(),
 });
 
 export async function PATCH(
@@ -36,6 +38,8 @@ export async function PATCH(
     if (parsed.data.description !== undefined) updates.description = parsed.data.description;
     if (parsed.data.rulesSummary !== undefined) updates.rules_summary = parsed.data.rulesSummary;
     if (parsed.data.status !== undefined) updates.status = parsed.data.status;
+    if (parsed.data.battleTier !== undefined) updates.battle_tier = parsed.data.battleTier;
+    if (parsed.data.visibility !== undefined) updates.visibility = parsed.data.visibility;
 
     const admin = createSupabaseAdminClient();
     const { data, error } = await admin

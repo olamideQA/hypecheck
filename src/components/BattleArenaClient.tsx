@@ -3,9 +3,20 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Check, Lock, Play, ShieldAlert } from "lucide-react";
+import { Check, Lock, Play, ShieldAlert, Swords } from "lucide-react";
 import { getContrastInk } from "@/lib/color-contrast";
 import type { Battle } from "@/types/domain";
+
+export interface CalloutTarget {
+  attemptId: string;
+  playerDisplayName: string;
+  sideId: string;
+  sideName: string;
+  sideBadge: string;
+  sideAccentHex: string;
+  score: number;
+  maxScore: number;
+}
 
 interface BattleArenaClientProps {
   battle: Battle;
@@ -16,6 +27,7 @@ interface BattleArenaClientProps {
   attemptsCompletedToday: number;
   dailyLimit: number;
   referralCode: string | null;
+  calloutTarget?: CalloutTarget | null;
 }
 
 export function BattleArenaClient({
@@ -27,10 +39,15 @@ export function BattleArenaClient({
   attemptsCompletedToday,
   dailyLimit,
   referralCode,
+  calloutTarget = null,
 }: BattleArenaClientProps) {
   const router = useRouter();
+  const rivalSideDefault = calloutTarget
+    ? battle.sides.find((s) => s.id !== calloutTarget.sideId)?.id ?? battle.sides[0].id
+    : battle.sides[0].id;
+
   const [selectedSideId, setSelectedSideId] = useState<string>(
-    lockedSideId ?? battle.sides[0].id
+    lockedSideId ?? rivalSideDefault
   );
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -70,6 +87,7 @@ export function BattleArenaClient({
           sideId: chosenSide.id,
           idempotencyKey,
           referralCode: referralCode ?? undefined,
+          challengedAttemptId: calloutTarget?.attemptId,
         }),
       });
       const json = (await res.json()) as { error?: string };
@@ -90,7 +108,12 @@ export function BattleArenaClient({
 
   function handlePrimaryClick() {
     if (!isAuthenticated) {
-      router.push(`/auth?next=${encodeURIComponent(`/b/${battle.slug}`)}`);
+      const nextParams = new URLSearchParams();
+      if (calloutTarget) nextParams.set("vs", calloutTarget.attemptId);
+      if (referralCode) nextParams.set("ref", referralCode);
+      const q = nextParams.toString();
+      const targetPath = `/b/${battle.slug}${q ? `?${q}` : ""}`;
+      router.push(`/auth?next=${encodeURIComponent(targetPath)}`);
       return;
     }
     if (activeAttemptId || lockedSideId) {
@@ -102,6 +125,34 @@ export function BattleArenaClient({
 
   return (
     <section className="card-editorial space-y-5 p-5 sm:p-6">
+      {calloutTarget && (
+        <div
+          className="border-2 border-[#141414] bg-[#FEF3C7] p-4 shadow-[4px_4px_0_#141414]"
+          style={{
+            borderLeftWidth: "8px",
+            borderLeftColor: calloutTarget.sideAccentHex,
+          }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-black uppercase tracking-wider text-[#92400E]">
+              <Swords className="h-4 w-4" aria-hidden="true" />
+              1v1 Callout Active • Beat This Score
+            </span>
+            <span className="border border-[#141414] bg-[#141414] px-2.5 py-0.5 font-mono text-xs font-black text-[#F4EFE4] tabular-ledger">
+              TARGET: {calloutTarget.score}/{calloutTarget.maxScore}
+            </span>
+          </div>
+          <p className="mt-2 text-sm font-bold text-[#141414]">
+            {calloutTarget.playerDisplayName} ({calloutTarget.sideName}) posted{" "}
+            {calloutTarget.score}/{calloutTarget.maxScore} and called your camp out.
+          </p>
+          <p className="mt-0.5 text-xs text-[#3F3A31]">
+            Complete this 5-question round to settle the 1v1 receipt — your score also
+            adds to the live camp war below.
+          </p>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] pb-3">
         <div>
           <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#575045]">
@@ -111,11 +162,18 @@ export function BattleArenaClient({
             {lockedSideId ? "Your Locked Camp" : "Choose Your Side"}
           </h2>
         </div>
-        {isAuthenticated && (
-          <span className="border border-[#141414] bg-[#F4EFE4] px-3 py-1 font-mono text-xs font-bold text-[#141414]">
-            RUNS TODAY: {attemptsCompletedToday}/{dailyLimit}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {battle.questionScope === "shared" && (
+            <span className="border border-[#141414] bg-[#DCFCE7] px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-[#15803D]">
+              Shared Fair Quiz Pool
+            </span>
+          )}
+          {isAuthenticated && (
+            <span className="border border-[#141414] bg-[#F4EFE4] px-3 py-1 font-mono text-xs font-bold text-[#141414]">
+              RUNS TODAY: {attemptsCompletedToday}/{dailyLimit}
+            </span>
+          )}
+        </div>
       </div>
 
       <div
@@ -221,7 +279,7 @@ export function BattleArenaClient({
       {isAuthenticated && !activeAttemptId && remainingToday === 0 ? (
         <div className="border-2 border-[#B45309] bg-[#FEF3C7] p-4 text-sm font-medium text-[#78350F]">
           You have completed all {dailyLimit} competitive attempts for today. Come back
-          after midnight ({battle.limitTimezone}) or check the live standings below.
+          after midnight ({battle.limitTimezone}) or drop your receipt below.
         </div>
       ) : (
         <button
@@ -246,12 +304,16 @@ export function BattleArenaClient({
             {starting
               ? "Preparing challenge..."
               : !isAuthenticated
-                ? "Sign in to Pick a Side & Compete"
+                ? calloutTarget
+                  ? "Sign in to Answer This Callout"
+                  : "Sign in to Pick a Side & Prove It"
                 : activeAttemptId
                   ? "Resume Active Challenge"
-                  : lockedSideId
-                    ? `Start Challenge (${remainingToday} left today)`
-                    : `Lock ${chosenSide.name} & Start Challenge`}
+                  : calloutTarget
+                    ? `Accept ${calloutTarget.score}/50 Callout (${chosenSide.badgeLabel})`
+                    : lockedSideId
+                      ? `Start 60s Proof Round (${remainingToday} left today)`
+                      : `Lock ${chosenSide.name} & Prove It`}
           </span>
         </button>
       )}

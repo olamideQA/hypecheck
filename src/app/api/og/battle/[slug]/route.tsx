@@ -1,7 +1,10 @@
 import { ImageResponse } from "next/og";
 import { connection } from "next/server";
 import { brandConfig } from "@/config/brand";
-import { getPublishedBattleBySlug } from "@/lib/battle-queries";
+import {
+  getBattleStandingsServer,
+  getPublishedBattleBySlug,
+} from "@/lib/battle-queries";
 
 export async function GET(
   _request: Request,
@@ -15,7 +18,11 @@ export async function GET(
     return new Response("Battle not found", { status: 404 });
   }
 
-  const [s1, s2] = battle.sides;
+  const standings = await getBattleStandingsServer(battle.id).catch(() => null);
+  const s1 = battle.sides[0];
+  const s2 = battle.sides[1];
+  const s1Stat = standings?.sides.find((s) => s.sideId === s1.id);
+  const s2Stat = standings?.sides.find((s) => s.sideId === s2.id);
 
   return new ImageResponse(
     (
@@ -54,7 +61,7 @@ export async function GET(
                 fontFamily: "monospace",
               }}
             >
-              NO.01
+              RECEIPT
             </div>
             <div style={{ display: "flex", fontSize: 32, fontWeight: 900 }}>
               {brandConfig.appName}
@@ -69,33 +76,45 @@ export async function GET(
               fontWeight: 700,
               textTransform: "uppercase",
               border: "2px solid #141414",
-              background: "#FFFDF8",
+              background: standings?.isOfficial ? "#DCFCE7" : "#FEF3C7",
+              color: standings?.isOfficial ? "#15803D" : "#92400E",
               padding: "8px 18px",
             }}
           >
-            {`${battle.category} rivalry`}
+            {standings?.isOfficial
+              ? "OFFICIAL VERDICT"
+              : `${battle.category} DEBATE LEDGER`}
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
-          <div style={{ display: "flex", fontSize: 66, fontWeight: 900, lineHeight: 1.05 }}>
+          <div style={{ display: "flex", fontSize: 64, fontWeight: 900, lineHeight: 1.05 }}>
             {battle.title}
           </div>
           <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
             <div
               style={{
                 display: "flex",
-                alignItems: "center",
-                gap: "12px",
+                flexDirection: "column",
                 background: "#FFFDF8",
                 border: "3px solid #141414",
-                borderLeft: `10px solid ${s1.accentHex}`,
+                borderLeft: `12px solid ${s1.accentHex}`,
                 padding: "16px 28px",
-                fontSize: 30,
-                fontWeight: 800,
+                minWidth: "320px",
               }}
             >
-              {s1.name}
+              <div style={{ display: "flex", fontSize: 30, fontWeight: 800 }}>{s1.name}</div>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 20,
+                  fontFamily: "monospace",
+                  color: "#575045",
+                  marginTop: "6px",
+                }}
+              >
+                {`${(s1Stat?.sideAverage ?? 0).toFixed(2)} avg • ${s1Stat?.eligiblePlayers ?? 0} fans`}
+              </div>
             </div>
             <div
               style={{
@@ -111,17 +130,26 @@ export async function GET(
             <div
               style={{
                 display: "flex",
-                alignItems: "center",
-                gap: "12px",
+                flexDirection: "column",
                 background: "#FFFDF8",
                 border: "3px solid #141414",
-                borderLeft: `10px solid ${s2.accentHex}`,
+                borderLeft: `12px solid ${s2.accentHex}`,
                 padding: "16px 28px",
-                fontSize: 30,
-                fontWeight: 800,
+                minWidth: "320px",
               }}
             >
-              {s2.name}
+              <div style={{ display: "flex", fontSize: 30, fontWeight: 800 }}>{s2.name}</div>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 20,
+                  fontFamily: "monospace",
+                  color: "#575045",
+                  marginTop: "6px",
+                }}
+              >
+                {`${(s2Stat?.sideAverage ?? 0).toFixed(2)} avg • ${s2Stat?.eligiblePlayers ?? 0} fans`}
+              </div>
             </div>
           </div>
         </div>
@@ -138,10 +166,8 @@ export async function GET(
             color: "#3F3A31",
           }}
         >
-          <div style={{ display: "flex" }}>
-            5 QUESTIONS • 50 POINTS MAX • EQUAL-WEIGHT LEDGER
-          </div>
-          <div style={{ display: "flex", color: "#0369A1" }}>PICK YOUR SIDE →</div>
+          <div style={{ display: "flex" }}>NO RECEIPT, NO VERDICT • 5 QUESTIONS IN 60S</div>
+          <div style={{ display: "flex", color: "#0369A1" }}>PROVE YOUR SIDE →</div>
         </div>
       </div>
     ),

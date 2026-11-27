@@ -1,4 +1,4 @@
-import { AlertCircle, Award, Scale, Users } from "lucide-react";
+import { AlertCircle, Award, Crown, Scale, Users } from "lucide-react";
 import { getContrastInk } from "@/lib/color-contrast";
 import {
   computeParticipationPercent,
@@ -146,6 +146,39 @@ export function StandingsSection({
           average, regardless of how many attempts they play.
         </span>
       </p>
+
+      {standings.campCaptains && standings.campCaptains.length > 0 && (
+        <div className="space-y-2 border-2 border-[#141414] bg-[#F4EFE4]/70 p-4">
+          <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#141414]">
+            <Crown className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+            Current Camp Captains (#1 Per Side)
+          </p>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {standings.campCaptains.map((captain) => (
+              <div
+                key={captain.sideId}
+                className="flex items-center justify-between border border-[#141414] bg-[#FFFDF8] px-3 py-2 text-xs"
+                style={{
+                  borderLeftWidth: "5px",
+                  borderLeftColor: captain.sideAccentHex,
+                }}
+              >
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] font-bold uppercase text-[#575045]">
+                    {captain.sideName} Captain
+                  </p>
+                  <p className="truncate font-bold text-[#141414]">
+                    {captain.displayName}
+                  </p>
+                </div>
+                <span className="font-mono text-sm font-black text-[#141414] tabular-ledger">
+                  {formatScoreAverage(captain.avgScore)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {currentUserId && userCompletedCount > 0 && userPersonalAvg !== null && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[#141414] bg-[#FEF3C7] px-4 py-3 text-xs text-[#141414]">

@@ -138,15 +138,27 @@ async function ResultContent({
         </section>
       )}
 
-      <Link
-        href={`/b/${card.battleSlug}?ref=${encodeURIComponent(referralCode)}`}
-        className="btn-editorial-sm inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-[#FFFDF8] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#141414] hover:bg-[#EBE4D5]"
-      >
-        <span>
-          {ownerAttempt ? "Back to Battle & Standings" : "Join This Battle & Pick a Side"}
-        </span>
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </Link>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Link
+          href={`/b/${card.battleSlug}?ref=${encodeURIComponent(referralCode)}`}
+          className="btn-editorial-sm inline-flex min-h-[50px] items-center justify-center gap-2 bg-[#FFFDF8] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#141414] hover:bg-[#EBE4D5]"
+        >
+          <span>
+            {ownerAttempt ? "Standings & Earn Your Mic" : "Join Battle & Pick Side"}
+          </span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+
+        {!ownerAttempt && (
+          <Link
+            href={`/b/${card.battleSlug}?vs=${encodeURIComponent(card.attemptId)}&ref=${encodeURIComponent(referralCode)}`}
+            className="btn-editorial-sm inline-flex min-h-[50px] items-center justify-center gap-2 bg-[#FEF3C7] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#92400E] hover:bg-[#FDE68A]"
+          >
+            <span>Beat {card.playerDisplayName}&apos;s {card.score}/{card.maxScore}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

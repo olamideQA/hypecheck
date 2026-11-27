@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildReferralUrl, buildVerifiedShareCopy } from "@/lib/share-copy";
+import {
+  buildBanterReceiptText,
+  buildCalloutUrl,
+  buildReferralUrl,
+  buildVerifiedShareCopy,
+} from "@/lib/share-copy";
 import type { VerifiedResultCard } from "@/types/domain";
 
 const baseCard: VerifiedResultCard = {
@@ -19,7 +24,7 @@ const baseCard: VerifiedResultCard = {
   winnerStatus: "insufficient_participation",
 };
 
-describe("Verified share copy and referral links", () => {
+describe("Verified share copy, 1v1 callout URLs, and banter receipts", () => {
   it("never implies a provisional result is official", () => {
     const provisional = buildVerifiedShareCopy(baseCard, "TestBrand");
     expect(provisional.statusTag).toContain("Provisional");
@@ -30,7 +35,7 @@ describe("Verified share copy and referral links", () => {
     expect(official.statusTag).toContain("Official");
   });
 
-  it("constructs clean referral share URLs", () => {
+  it("constructs clean referral and 1v1 callout share URLs", () => {
     const url = buildReferralUrl(
       "https://example.com/",
       "messi-vs-ronaldo",
@@ -40,5 +45,39 @@ describe("Verified share copy and referral links", () => {
     expect(url).toBe(
       "https://example.com/b/messi-vs-ronaldo/result/11111111-1111-4111-8111-111111111111?ref=u-1234"
     );
+
+    const callout = buildCalloutUrl(
+      "https://example.com/",
+      "messi-vs-ronaldo",
+      baseCard.attemptId,
+      "u-1234"
+    );
+    expect(callout).toBe(
+      "https://example.com/b/messi-vs-ronaldo?vs=11111111-1111-4111-8111-111111111111&ref=u-1234"
+    );
+  });
+
+  it("generates crisp situation-aware banter receipts", () => {
+    const callout = "https://example.com/b/messi-vs-ronaldo?vs=123";
+    const duelWonReceipt = buildBanterReceiptText(
+      {
+        ...baseCard,
+        score: 50,
+        challenger: {
+          attemptId: "44444444-4444-4444-8444-444444444444",
+          playerDisplayName: "RivalCR7",
+          sideName: "Team Ronaldo",
+          sideBadge: "CR7",
+          sideAccentHex: "#F43F5E",
+          score: 30,
+          outcome: "won",
+        },
+      },
+      "TestBrand",
+      callout
+    );
+    expect(duelWonReceipt).toContain("50/50");
+    expect(duelWonReceipt).toContain("RivalCR7");
+    expect(duelWonReceipt).toContain(callout);
   });
 });

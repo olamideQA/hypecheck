@@ -7,6 +7,13 @@ import type {
   BattleCategory,
   BattleSide,
   BattleStandings,
+  BattleTake,
+  BattleTier,
+  BattleVisibility,
+  GlobalLeaderboard,
+  QuestionScope,
+  UserProofProfile,
+  VerifiedResultCard,
 } from "@/types/domain";
 
 interface BattleRow {
@@ -19,6 +26,10 @@ interface BattleRow {
   limit_timezone: string;
   min_eligible_per_side: number;
   status: "draft" | "published" | "archived";
+  battle_tier?: BattleTier;
+  visibility?: BattleVisibility;
+  question_scope?: QuestionScope;
+  created_by?: string | null;
   starts_at: string | null;
   ends_at: string | null;
   published_at: string | null;
@@ -34,6 +45,9 @@ interface BattleRow {
     image_attribution: string | null;
   }>;
 }
+
+const BATTLE_SELECT =
+  "id, slug, title, category, description, rules_summary, limit_timezone, min_eligible_per_side, status, battle_tier, visibility, question_scope, created_by, starts_at, ends_at, published_at, battle_sides(id, battle_id, slot, name, slug, accent_hex, badge_label, image_url, image_attribution)";
 
 function mapBattleRow(row: BattleRow): Battle | null {
   const sortedSides = [...row.battle_sides].sort((a, b) => a.slot - b.slot);
@@ -63,6 +77,10 @@ function mapBattleRow(row: BattleRow): Battle | null {
     limitTimezone: row.limit_timezone,
     minEligiblePerSide: row.min_eligible_per_side,
     status: row.status,
+    battleTier: row.battle_tier ?? "flagship",
+    visibility: row.visibility ?? "public",
+    questionScope: row.question_scope ?? "side_specific",
+    createdBy: row.created_by ?? null,
     startsAt: row.starts_at,
     endsAt: row.ends_at,
     publishedAt: row.published_at,
@@ -70,7 +88,10 @@ function mapBattleRow(row: BattleRow): Battle | null {
   };
 }
 
-export async function getPublishedBattles(): Promise<{
+export async function getPublishedBattles(options?: {
+  tier?: BattleTier;
+  includeUnlisted?: boolean;
+}): Promise<{
   configured: boolean;
   battles: Battle[];
 }> {
@@ -80,12 +101,19 @@ export async function getPublishedBattles(): Promise<{
   }
 
   const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase
+  let query = supabase
     .from("battles")
-    .select(
-      "id, slug, title, category, description, rules_summary, limit_timezone, min_eligible_per_side, status, starts_at, ends_at, published_at, battle_sides(id, battle_id, slot, name, slug, accent_hex, badge_label, image_url, image_attribution)"
-    )
-    .eq("status", "published")
+    .select(BATTLE_SELECT)
+    .eq("status", "published");
+
+  if (!options?.includeUnlisted) {
+    query = query.eq("visibility", "public");
+  }
+  if (options?.tier) {
+    query = query.eq("battle_tier", options.tier);
+  }
+
+  const { data, error } = await query
     .order("published_at", { ascending: false })
     .returns<BattleRow[]>();
 
@@ -111,9 +139,7 @@ export async function getPublishedBattleBySlug(
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("battles")
-    .select(
-      "id, slug, title, category, description, rules_summary, limit_timezone, min_eligible_per_side, status, starts_at, ends_at, published_at, battle_sides(id, battle_id, slot, name, slug, accent_hex, badge_label, image_url, image_attribution)"
-    )
+    .select(BATTLE_SELECT)
     .eq("slug", slug)
     .eq("status", "published")
     .maybeSingle<BattleRow>();
@@ -138,6 +164,79 @@ export async function getBattleStandingsServer(
   }
 
   return data as BattleStandings;
+}
+
+export async function getBattleTakesServer(
+  battleId: string,
+  limit = 30
+): Promise<BattleTake[]> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("get_battle_takes", {
+    p_battle_id: battleId,
+    p_limit: limit,
+  });
+
+  if (error || !Array.isArray(data)) {
+    return [];
+  }
+
+  return data as BattleTake[];
+}
+
+export async function getVerifiedResultCardServer(
+  attemptId: string
+): Promise<VerifiedResultCard | null> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return null;
+  }
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("get_verified_result_card", {
+    p_attempt_id: attemptId,
+  });
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data as VerifiedResultCard;
+}
+
+export async function getGlobalLeaderboardServer(
+  limit = 50
+): Promise<GlobalLeaderboard> {
+  await connection();
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return { totalCompetitors: 0, entries: [] };
+  }
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("get_global_leaderboard", {
+    p_limit: limit,
+  });
+
+  if (error || !data) {
+    return { totalCompetitors: 0, entries: [] };
+  }
+
+  return data as GlobalLeaderboard;
+}
+
+export async function getUserProofProfileServer(
+  userId?: string
+): Promise<UserProofProfile | null> {
+  await connection();
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return null;
+  }
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("get_user_proof_profile", {
+    p_user_id: userId ?? null,
+  });
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data as UserProofProfile;
 }
 
 export function getDayBucketInTimezone(timezone: string, date = new Date()): string {

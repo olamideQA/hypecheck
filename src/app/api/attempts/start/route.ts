@@ -16,6 +16,7 @@ const startAttemptSchema = z.object({
     .min(8, "idempotencyKey must be at least 8 characters.")
     .max(128),
   referralCode: z.string().trim().max(64).optional(),
+  challengedAttemptId: z.string().uuid().optional(),
 });
 
 export async function POST(request: Request) {
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
       p_battle_id: parsed.data.battleId,
       p_side_id: parsed.data.sideId,
       p_idempotency_key: parsed.data.idempotencyKey,
+      p_challenged_attempt_id: parsed.data.challengedAttemptId ?? null,
     });
 
     if (error) {

@@ -87,6 +87,7 @@ describe("PostgreSQL schema, RLS policies, and authoritative RPCs", () => {
     await db.exec(readMigration("0003_rpcs_and_standings.sql"));
     await db.exec(readMigration("0004_table_grants.sql"));
     await db.exec(readMigration("0005_expand_categories.sql"));
+    await db.exec(readMigration("0006_banter_proof_community.sql"));
 
     await db.exec(`
       GRANT USAGE ON SCHEMA auth TO anon, authenticated;
@@ -485,5 +486,178 @@ describe("PostgreSQL schema, RLS policies, and authoritative RPCs", () => {
     expect(cardRes?.score).toBe(50);
     expect(cardRes?.battleSlug).toBe("draw-test-battle");
     expect(cardRes?.isOfficial).toBe(true);
+  });
+
+  it("enforces Earn Your Mic takes wall, 1v1 callout duels, global leaderboard, and shared community debate creation", async () => {
+    const SPEAKER_NEW_ID = "77777777-7777-4777-8777-000000000001";
+    const DUELER_ID = "77777777-7777-4777-8777-000000000002";
+    await db.query(
+      `INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
+       ($1, 'newbie@example.com', '{"display_name":"FreshFan"}'::jsonb),
+       ($2, 'dueler@example.com', '{"display_name":"DuelRival"}'::jsonb)`,
+      [SPEAKER_NEW_ID, DUELER_ID]
+    );
+
+    // 1. User who has NOT completed a round on battleId cannot post a take.
+    await expect(
+      asUser("authenticated", SPEAKER_NEW_ID, () =>
+        db.query(`SELECT public.submit_battle_take($1, 'My unproven hot take')`, [battleId])
+      )
+    ).rejects.toThrow(/USER_MUST_COMPLETE_ROUND_TO_SPEAK/);
+
+    // 2. USER_A completed rounds earlier -> can post pinned take, cannot endorse own take, USER_B can endorse.
+    const takeSubmit = await asUser("authenticated", USER_A_ID, () =>
+      db.query<{ submit_battle_take: { takeId: string; body: string } }>(
+        `SELECT public.submit_battle_take($1, 'Receipts prove the numbers never lie.')`,
+        [battleId]
+      )
+    );
+    const takeId = takeSubmit.rows[0]!.submit_battle_take.takeId;
+
+    await expect(
+      asUser("authenticated", USER_A_ID, () =>
+        db.query(`SELECT public.toggle_take_endorsement($1)`, [takeId])
+      )
+    ).rejects.toThrow(/CANNOT_ENDORSE_OWN_TAKE/);
+
+    const endorseRes = await asUser("authenticated", USER_B_ID, () =>
+      db.query<{ toggle_take_endorsement: { endorsed: boolean; endorsementsCount: number } }>(
+        `SELECT public.toggle_take_endorsement($1)`,
+        [takeId]
+      )
+    );
+    expect(endorseRes.rows[0]!.toggle_take_endorsement.endorsed).toBe(true);
+    expect(endorseRes.rows[0]!.toggle_take_endorsement.endorsementsCount).toBe(1);
+
+    const takesWall = (
+      await db.query<{ get_battle_takes: Array<{ displayName: string; avgScore: number; endorsementsCount: number }> }>(
+        `SELECT public.get_battle_takes($1, 10)`,
+        [battleId]
+      )
+    ).rows[0]!.get_battle_takes;
+    expect(takesWall).toHaveLength(1);
+    expect(takesWall[0]?.displayName).toBe("PlayerAlpha");
+    expect(takesWall[0]?.endorsementsCount).toBe(1);
+
+    // 3. 1v1 Callout Duel: DUELER challenges USER_B's 20/50 attempt and scores 50/50 -> outcome = 'won'.
+    const userBAttempt = (
+      await db.query<{ id: string }>(
+        `SELECT id FROM public.attempts WHERE battle_id = $1 AND user_id = $2 AND status = 'completed' LIMIT 1`,
+        [battleId, USER_B_ID]
+      )
+    ).rows[0]!.id;
+
+    const duelStart = await asUser("authenticated", DUELER_ID, () =>
+      db.query<{ start_or_resume_attempt: { attemptId: string } }>(
+        `SELECT public.start_or_resume_attempt($1, $2, 'dueler-key-0001', $3)`,
+        [battleId, side2Id, userBAttempt]
+      )
+    );
+    const duelAttemptId = duelStart.rows[0]!.start_or_resume_attempt.attemptId;
+    for (let order = 1; order <= 5; order++) {
+      await asUser("authenticated", DUELER_ID, () =>
+        db.query(`SELECT public.submit_attempt_answer($1, $2::smallint, 2::smallint)`, [
+          duelAttemptId,
+          order,
+        ])
+      );
+    }
+
+    const duelCard = (
+      await db.query<{
+        get_verified_result_card: {
+          score: number;
+          challenger: { playerDisplayName: string; score: number; outcome: string } | null;
+        } | null;
+      }>(`SELECT public.get_verified_result_card($1)`, [duelAttemptId])
+    ).rows[0]!.get_verified_result_card;
+    expect(duelCard?.score).toBe(50);
+    expect(duelCard?.challenger?.playerDisplayName).toBe("PlayerBeta");
+    expect(duelCard?.challenger?.score).toBe(20);
+    expect(duelCard?.challenger?.outcome).toBe("won");
+
+    // 4. Global leaderboard & proof profile.
+    const globalRes = (
+      await db.query<{
+        get_global_leaderboard: {
+          totalCompetitors: number;
+          entries: Array<{ userId: string; duelWins: number; proofScore: number }>;
+        };
+      }>(`SELECT public.get_global_leaderboard(50)`)
+    ).rows[0]!.get_global_leaderboard;
+    expect(globalRes.totalCompetitors).toBeGreaterThanOrEqual(3);
+    const duelerRow = globalRes.entries.find((e) => e.userId === DUELER_ID);
+    expect(duelerRow?.duelWins).toBe(1);
+    expect(globalRes.entries.some((e) => e.userId === ADMIN_ID)).toBe(false);
+
+    const selfProfile = await asUser("authenticated", DUELER_ID, () =>
+      db.query<{ get_user_proof_profile: { rank: number; campAlerts: unknown[] } }>(
+        `SELECT public.get_user_proof_profile(NULL)`
+      )
+    );
+    expect(selfProfile.rows[0]!.get_user_proof_profile.rank).toBeGreaterThanOrEqual(1);
+    expect(selfProfile.rows[0]!.get_user_proof_profile.campAlerts.length).toBeGreaterThanOrEqual(1);
+
+    // Cross-user proof profile view hides private campAlerts.
+    const otherProfile = await asUser("authenticated", USER_A_ID, () =>
+      db.query<{ get_user_proof_profile: { campAlerts: unknown[] } }>(
+        `SELECT public.get_user_proof_profile($1)`,
+        [DUELER_ID]
+      )
+    );
+    expect(otherProfile.rows[0]!.get_user_proof_profile.campAlerts).toHaveLength(0);
+
+    // 5. Community debate creation with shared 8-question pool vs failing 7 questions.
+    const makeQs = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        sideSlot: null,
+        prompt: `Verified shared debate trivia question #${i + 1}?`,
+        options: ["Choice A", "Choice B", "Choice C", "Choice D"],
+        correctOption: 0,
+        explanation: "Community factual check.",
+        sourceReference: "Public Records",
+      }));
+
+    await expect(
+      asUser("authenticated", SPEAKER_NEW_ID, () =>
+        db.query(
+          `SELECT public.create_community_debate(
+            'too-short-debate', 'Too Short Debate', 'culture',
+            'Checking minimum shared question validation gate.',
+            'Standard community rules.', 'shared', 'public', 5,
+            '{"name":"Camp 1","slug":"camp-1","accentHex":"#0369A1","badgeLabel":"C1"}'::jsonb,
+            '{"name":"Camp 2","slug":"camp-2","accentHex":"#BE123C","badgeLabel":"C2"}'::jsonb,
+            $1::jsonb
+          )`,
+          [JSON.stringify(makeQs(7))]
+        )
+      )
+    ).rejects.toThrow(/BATTLE_PUBLISH_REQUIRES_8_SHARED_QUESTIONS/);
+
+    const created = await asUser("authenticated", SPEAKER_NEW_ID, () =>
+      db.query<{ create_community_debate: { battleId: string; slug: string } }>(
+        `SELECT public.create_community_debate(
+          'jollof-nigeria-vs-ghana', 'Nigerian Jollof vs Ghanaian Jollof', 'culture',
+          'Settle the West African culinary debate with verified culinary facts.',
+          '5 questions from shared neutral pool.', 'shared', 'public', 5,
+          '{"name":"Nigeria Jollof","slug":"ng-jollof","accentHex":"#15803D","badgeLabel":"NG"}'::jsonb,
+          '{"name":"Ghana Jollof","slug":"gh-jollof","accentHex":"#B45309","badgeLabel":"GH"}'::jsonb,
+          $1::jsonb
+        )`,
+        [JSON.stringify(makeQs(8))]
+      )
+    );
+    const commBattleId = created.rows[0]!.create_community_debate.battleId;
+    const sidesRows = await db.query<{ id: string }>(
+      `SELECT id FROM public.battle_sides WHERE battle_id = $1 ORDER BY slot asc`,
+      [commBattleId]
+    );
+    const playShared = await asUser("authenticated", SPEAKER_NEW_ID, () =>
+      db.query<{ start_or_resume_attempt: { questions: unknown[] } }>(
+        `SELECT public.start_or_resume_attempt($1, $2, 'shared-play-key-1')`,
+        [commBattleId, sidesRows.rows[0]!.id]
+      )
+    );
+    expect(playShared.rows[0]!.start_or_resume_attempt.questions).toHaveLength(5);
   });
 });

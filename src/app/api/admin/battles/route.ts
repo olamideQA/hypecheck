@@ -32,7 +32,7 @@ export async function GET() {
     const { data: battles, error } = await admin
       .from("battles")
       .select(
-        "id, slug, title, category, description, rules_summary, limit_timezone, min_eligible_per_side, status, published_at, created_at, battle_sides(id, slot, name, slug, accent_hex, badge_label)"
+        "id, slug, title, category, description, rules_summary, limit_timezone, min_eligible_per_side, battle_tier, visibility, question_scope, status, published_at, created_at, battle_sides(id, slot, name, slug, accent_hex, badge_label)"
       )
       .order("created_at", { ascending: false });
 

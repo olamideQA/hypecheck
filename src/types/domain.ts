@@ -12,6 +12,10 @@ export const BATTLE_CATEGORIES = [
 
 export type BattleCategory = (typeof BATTLE_CATEGORIES)[number];
 export type BattleStatus = "draft" | "published" | "archived";
+export type BattleTier = "flagship" | "community";
+export type BattleVisibility = "public" | "unlisted";
+export type QuestionScope = "side_specific" | "shared";
+
 export type QuestionReviewStatus =
   | "draft"
   | "pending_review"
@@ -57,6 +61,10 @@ export interface Battle {
   limitTimezone: string;
   minEligiblePerSide: number;
   status: BattleStatus;
+  battleTier?: BattleTier;
+  visibility?: BattleVisibility;
+  questionScope?: QuestionScope;
+  createdBy?: string | null;
   startsAt: string | null;
   endsAt: string | null;
   publishedAt: string | null;
@@ -138,6 +146,23 @@ export interface BattleStandings {
   winnerSideId: string | null;
   sides: SideStanding[];
   leaderboard: LeaderboardEntry[];
+  campCaptains?: LeaderboardEntry[];
+}
+
+export interface ChallengerComparison {
+  attemptId: string;
+  playerDisplayName: string;
+  sideName: string;
+  sideBadge: string;
+  sideAccentHex: string;
+  score: number;
+  outcome: "won" | "lost" | "tied";
+}
+
+export interface StandingsSnapshot {
+  minEligiblePerSide: number;
+  winnerSideId: string | null;
+  sides: SideStanding[];
 }
 
 export interface VerifiedResultCard {
@@ -155,4 +180,64 @@ export interface VerifiedResultCard {
   completedAt: string;
   isOfficial: boolean;
   winnerStatus: WinnerStatus;
+  challenger?: ChallengerComparison | null;
+  standingsSnapshot?: StandingsSnapshot | null;
+}
+
+export interface BattleTake {
+  takeId: string;
+  userId: string;
+  displayName: string;
+  sideId: string;
+  sideName: string;
+  sideBadge: string;
+  sideAccentHex: string;
+  body: string;
+  avgScore: number;
+  bestScore: number;
+  attemptsCompleted: number;
+  currentStreakDays: number;
+  endorsementsCount: number;
+  viewerEndorsed: boolean;
+  updatedAt: string;
+}
+
+export interface GlobalLeaderboardEntry {
+  rank: number;
+  userId: string;
+  displayName: string;
+  proofScore: number;
+  overallAvg: number;
+  accuracyPct: number;
+  battlesPlayed: number;
+  totalAttempts: number;
+  perfectScores: number;
+  duelWins: number;
+  currentStreakDays: number;
+  longestStreakDays: number;
+  activeToday: boolean;
+}
+
+export interface GlobalLeaderboard {
+  totalCompetitors: number;
+  entries: GlobalLeaderboardEntry[];
+}
+
+export interface CampAlert {
+  battleId: string;
+  battleSlug: string;
+  battleTitle: string;
+  mySideName: string;
+  mySideAccentHex: string;
+  rivalSideName: string;
+  mySideAvg: number;
+  rivalSideAvg: number;
+  runsLeftToday: number;
+}
+
+export interface UserProofProfile {
+  rank: number | null;
+  stats: GlobalLeaderboardEntry | null;
+  debatesCreated: number;
+  campAlerts: CampAlert[];
 }

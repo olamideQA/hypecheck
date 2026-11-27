@@ -80,6 +80,46 @@ const RPC_ERROR_MAP: Record<string, HttpMappedError> = {
     code: "INVALID_OPTION",
     message: "Selected option must be between 0 and 3.",
   },
+  USER_MUST_COMPLETE_ROUND_TO_SPEAK: {
+    status: 403,
+    code: "USER_MUST_COMPLETE_ROUND_TO_SPEAK",
+    message: "Earn your mic first: finish at least 1 round in this battle before posting a take.",
+  },
+  INVALID_TAKE_LENGTH: {
+    status: 400,
+    code: "INVALID_TAKE_LENGTH",
+    message: "Take must be between 3 and 180 characters.",
+  },
+  TAKE_NOT_FOUND: {
+    status: 404,
+    code: "TAKE_NOT_FOUND",
+    message: "Take not found.",
+  },
+  CANNOT_ENDORSE_OWN_TAKE: {
+    status: 400,
+    code: "CANNOT_ENDORSE_OWN_TAKE",
+    message: "You cannot endorse your own take.",
+  },
+  DAILY_DEBATE_LIMIT_REACHED: {
+    status: 429,
+    code: "DAILY_DEBATE_LIMIT_REACHED",
+    message: "You can launch up to 5 community debates per 24 hours.",
+  },
+  DEBATE_SLUG_TAKEN: {
+    status: 409,
+    code: "DEBATE_SLUG_TAKEN",
+    message: "A debate with that URL slug already exists. Pick a slightly different title or slug.",
+  },
+  BATTLE_PUBLISH_REQUIRES_8_SHARED_QUESTIONS: {
+    status: 400,
+    code: "BATTLE_PUBLISH_REQUIRES_8_SHARED_QUESTIONS",
+    message: "Shared community debates need at least 8 valid questions.",
+  },
+  BATTLE_PUBLISH_REQUIRES_5_QUESTIONS_PER_SIDE: {
+    status: 400,
+    code: "BATTLE_PUBLISH_REQUIRES_5_QUESTIONS_PER_SIDE",
+    message: "Side-specific community debates need at least 5 valid questions per side.",
+  },
 };
 
 export function mapRpcError(rawMessage: string | undefined): HttpMappedError {

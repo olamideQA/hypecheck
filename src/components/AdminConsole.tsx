@@ -18,6 +18,9 @@ interface AdminBattle {
   title: string;
   category: BattleCategory;
   status: "draft" | "published" | "archived";
+  battle_tier?: "flagship" | "community";
+  visibility?: "public" | "unlisted";
+  question_scope?: "side_specific" | "shared";
   battle_sides: AdminBattleSide[];
 }
 
@@ -209,6 +212,30 @@ export function AdminConsole() {
       active = false;
     };
   }, [selectedBattleId]);
+
+  async function handleBattleTier(
+    battleId: string,
+    battleTier: "flagship" | "community"
+  ) {
+    setError(null);
+    setStatusMsg(null);
+    const res = await fetch(`/api/admin/battles/${battleId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ battleTier }),
+    });
+    const json = (await res.json()) as { error?: string };
+    if (!res.ok) {
+      setError(json.error ?? "Tier update failed.");
+      return;
+    }
+    setStatusMsg(
+      battleTier === "flagship"
+        ? "Battle promoted to Homepage Featured grid."
+        : "Battle moved to Community Debates hub."
+    );
+    await refreshAll();
+  }
 
   async function handleBattleStatus(battleId: string, status: "draft" | "published" | "archived") {
     setError(null);
@@ -484,7 +511,9 @@ export function AdminConsole() {
                   <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#141414]/20 pb-3">
                     <div>
                       <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#575045]">
-                        {b.category} • /{b.slug}
+                        {b.category} • /{b.slug} •{" "}
+                        {b.battle_tier === "community" ? "Community" : "Featured"}
+                        {b.visibility === "unlisted" ? " (Unlisted)" : ""}
                       </p>
                       <h2 className="font-editorial text-xl font-black text-[#141414]">
                         {b.title}
@@ -544,6 +573,20 @@ export function AdminConsole() {
                       className="btn-editorial-sm min-h-[40px] bg-[#EBE4D5] px-4 font-mono text-xs font-bold uppercase text-[#575045]"
                     >
                       Archive
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleBattleTier(
+                          b.id,
+                          b.battle_tier === "community" ? "flagship" : "community"
+                        )
+                      }
+                      className="btn-editorial-sm min-h-[40px] bg-[#E0F2FE] px-4 font-mono text-xs font-bold uppercase text-[#0369A1]"
+                    >
+                      {b.battle_tier === "community"
+                        ? "Promote to Homepage"
+                        : "Move to Community"}
                     </button>
                   </div>
                 </div>
