@@ -38,6 +38,7 @@ export async function GET(
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: 20,
               textTransform: "uppercase",
               color: "#94a3b8",
@@ -46,7 +47,7 @@ export async function GET(
               padding: "8px 18px",
             }}
           >
-            {battle.category} rivalry
+            {`${battle.category} rivalry`}
           </div>
         </div>
 

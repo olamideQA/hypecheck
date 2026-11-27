@@ -42,11 +42,12 @@ export async function GET(
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 28, fontWeight: 700, color: "#38bdf8" }}>
-            {brandConfig.appName} • Verified Result
+          <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: "#38bdf8" }}>
+            {`${brandConfig.appName} • Verified Result`}
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: 20,
               color: card.isOfficial ? "#34d399" : "#fbbf24",
               border: "1px solid rgba(255,255,255,0.18)",
@@ -60,12 +61,12 @@ export async function GET(
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "740px" }}>
-            <div style={{ fontSize: 28, color: "#94a3b8" }}>{card.battleTitle}</div>
-            <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.1 }}>
+            <div style={{ display: "flex", fontSize: 28, color: "#94a3b8" }}>{card.battleTitle}</div>
+            <div style={{ display: "flex", fontSize: 54, fontWeight: 800, lineHeight: 1.1 }}>
               {card.playerDisplayName}
             </div>
-            <div style={{ fontSize: 32, fontWeight: 700, color: card.sideAccentHex }}>
-              {card.sideName} ({card.sideBadge})
+            <div style={{ display: "flex", fontSize: 32, fontWeight: 700, color: card.sideAccentHex }}>
+              {`${card.sideName} (${card.sideBadge})`}
             </div>
           </div>
 
@@ -81,11 +82,11 @@ export async function GET(
               padding: "32px 44px",
             }}
           >
-            <div style={{ fontSize: 82, fontWeight: 900, lineHeight: 1 }}>
-              {card.score}
+            <div style={{ display: "flex", fontSize: 82, fontWeight: 900, lineHeight: 1 }}>
+              {String(card.score)}
             </div>
-            <div style={{ fontSize: 26, color: "#94a3b8", marginTop: "6px" }}>
-              out of {card.maxScore}
+            <div style={{ display: "flex", fontSize: 26, color: "#94a3b8", marginTop: "6px" }}>
+              {`out of ${card.maxScore}`}
             </div>
           </div>
         </div>
