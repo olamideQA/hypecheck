@@ -1,6 +1,16 @@
 export type UserRole = "user" | "admin";
 export type UserStatus = "active" | "banned";
-export type BattleCategory = "football" | "music";
+export const BATTLE_CATEGORIES = [
+  "football",
+  "music",
+  "sports",
+  "entertainment",
+  "gaming",
+  "tech",
+  "culture",
+] as const;
+
+export type BattleCategory = (typeof BATTLE_CATEGORIES)[number];
 export type BattleStatus = "draft" | "published" | "archived";
 export type QuestionReviewStatus =
   | "draft"

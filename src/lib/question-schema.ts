@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BATTLE_CATEGORIES } from "@/types/domain";
 
 export const questionInputSchema = z
   .object({
@@ -27,7 +28,7 @@ export const launchBattleDatasetSchema = z.object({
   battle: z.object({
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     title: z.string().trim().min(3).max(120),
-    category: z.enum(["football", "music"]),
+    category: z.enum(BATTLE_CATEGORIES),
     description: z.string().trim().min(10),
     rulesSummary: z.string().trim().min(10),
     limitTimezone: z.string().trim().min(3),

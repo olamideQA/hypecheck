@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { getContrastInk } from "@/lib/color-contrast";
 import type { AttemptState, SubmitAnswerResult } from "@/types/domain";
 
@@ -97,6 +98,19 @@ export function QuizRunner({ initialAttempt }: { initialAttempt: AttemptState })
 
   return (
     <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <Link
+          href={`/b/${attempt.battleSlug}`}
+          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#575045] underline underline-offset-4 hover:text-[#141414]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Back to Battle</span>
+        </Link>
+        <span className="font-mono text-[11px] text-[#575045]">
+          Progress saves after every answer
+        </span>
+      </div>
+
       <div
         className="card-editorial-sm flex flex-wrap items-center justify-between gap-3 px-4 py-3.5"
         style={{ borderLeftWidth: "6px", borderLeftColor: attempt.sideAccentHex }}

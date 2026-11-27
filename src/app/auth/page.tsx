@@ -50,8 +50,8 @@ async function AuthGate({
           role="alert"
           className="border-2 border-[#B91C1C] bg-[#FEE2E2] px-4 py-3 text-sm font-medium text-[#7F1D1D]"
         >
-          Login link expired or could not be verified. Please request a fresh code or use
-          password sign-in.
+          Login session link expired or could not be verified. Sign in directly with
+          your email and password below.
         </p>
       )}
 

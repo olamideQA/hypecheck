@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import type { QuestionReviewStatus } from "@/types/domain";
+import { BATTLE_CATEGORIES, type BattleCategory, type QuestionReviewStatus } from "@/types/domain";
 
 interface AdminBattleSide {
   id: string;
@@ -16,7 +16,7 @@ interface AdminBattle {
   id: string;
   slug: string;
   title: string;
-  category: "football" | "music";
+  category: BattleCategory;
   status: "draft" | "published" | "archived";
   battle_sides: AdminBattleSide[];
 }
@@ -44,6 +44,15 @@ interface AdminReport {
   created_at: string;
 }
 
+interface AdminUserRow {
+  id: string;
+  displayName: string;
+  role: "user" | "admin";
+  status: "active" | "banned";
+  isTestAccount: boolean;
+  createdAt: string;
+}
+
 interface AdminMetrics {
   eventCounts: Record<string, number>;
   totalAttempts: number;
@@ -58,7 +67,7 @@ interface AdminMetrics {
   }>;
 }
 
-type AdminTab = "battles" | "questions" | "reports" | "metrics";
+type AdminTab = "battles" | "questions" | "reports" | "users" | "metrics";
 
 const INPUT_CLASS =
   "min-h-[44px] border-2 border-[#141414] bg-[#FFFDF8] px-3 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]";
@@ -69,6 +78,8 @@ export function AdminConsole() {
   const [questionCounts, setQuestionCounts] = useState<Record<string, Record<string, number>>>({});
   const [questions, setQuestions] = useState<AdminQuestion[]>([]);
   const [reports, setReports] = useState<AdminReport[]>([]);
+  const [users, setUsers] = useState<AdminUserRow[]>([]);
+  const [userSearch, setUserSearch] = useState("");
   const [metrics, setMetrics] = useState<AdminMetrics | null>(null);
   const [selectedBattleId, setSelectedBattleId] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
@@ -77,11 +88,13 @@ export function AdminConsole() {
 
   const [newTitle, setNewTitle] = useState("");
   const [newSlug, setNewSlug] = useState("");
-  const [newCategory, setNewCategory] = useState<"football" | "music">("football");
+  const [newCategory, setNewCategory] = useState<BattleCategory>("music");
   const [side1Name, setSide1Name] = useState("");
   const [side1Badge, setSide1Badge] = useState("");
+  const [side1Hex, setSide1Hex] = useState("#0369A1");
   const [side2Name, setSide2Name] = useState("");
   const [side2Badge, setSide2Badge] = useState("");
+  const [side2Hex, setSide2Hex] = useState("#BE123C");
 
   const [qSideId, setQSideId] = useState("");
   const [qPrompt, setQPrompt] = useState("");
@@ -89,12 +102,27 @@ export function AdminConsole() {
   const [qCorrect, setQCorrect] = useState(0);
   const [qExplanation, setQExplanation] = useState("");
   const [qSource, setQSource] = useState("");
+  const [bulkJson, setBulkJson] = useState("");
+  const [bulkBusy, setBulkBusy] = useState(false);
+
+  const [retireTargetId, setRetireTargetId] = useState<string | null>(null);
+  const [retireReasonInput, setRetireReasonInput] = useState("");
+
+  const [reportDraft, setReportDraft] = useState<{
+    id: string;
+    status: "resolved" | "dismissed";
+  } | null>(null);
+  const [reportNoteInput, setReportNoteInput] = useState("");
+
+  const [renameUserId, setRenameUserId] = useState<string | null>(null);
+  const [renameInput, setRenameInput] = useState("");
 
   const fetchAllData = useCallback(async () => {
-    const [bRes, rRes, mRes] = await Promise.all([
+    const [bRes, rRes, mRes, uRes] = await Promise.all([
       fetch("/api/admin/battles"),
       fetch("/api/admin/reports"),
       fetch("/api/admin/metrics"),
+      fetch("/api/admin/users"),
     ]);
     if (!bRes.ok) {
       throw new Error("Failed to load battles.");
@@ -107,16 +135,20 @@ export function AdminConsole() {
       ? ((await rRes.json()) as { reports: AdminReport[] })
       : { reports: [] };
     const mJson = mRes.ok ? ((await mRes.json()) as AdminMetrics) : null;
-    return { bJson, rJson, mJson };
+    const uJson = uRes.ok
+      ? ((await uRes.json()) as { users: AdminUserRow[] })
+      : { users: [] };
+    return { bJson, rJson, mJson, uJson };
   }, []);
 
   const refreshAll = useCallback(async () => {
     setError(null);
     try {
-      const { bJson, rJson, mJson } = await fetchAllData();
+      const { bJson, rJson, mJson, uJson } = await fetchAllData();
       setBattles(bJson.battles);
       setQuestionCounts(bJson.questionCounts);
       setReports(rJson.reports);
+      setUsers(uJson.users);
       if (mJson) setMetrics(mJson);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load admin data.");
@@ -137,7 +169,7 @@ export function AdminConsole() {
   useEffect(() => {
     let active = true;
     fetchAllData()
-      .then(({ bJson, rJson, mJson }) => {
+      .then(({ bJson, rJson, mJson, uJson }) => {
         if (!active) return;
         setBattles(bJson.battles);
         setQuestionCounts(bJson.questionCounts);
@@ -146,6 +178,7 @@ export function AdminConsole() {
           setQSideId((prev) => prev || bJson.battles[0]!.battle_sides[0]?.id || "");
         }
         setReports(rJson.reports);
+        setUsers(uJson.users);
         if (mJson) setMetrics(mJson);
       })
       .catch((err: unknown) => {
@@ -211,13 +244,13 @@ export function AdminConsole() {
         side1: {
           name: side1Name,
           slug: side1Name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-          accentHex: "#0369A1",
+          accentHex: side1Hex,
           badgeLabel: side1Badge,
         },
         side2: {
           name: side2Name,
           slug: side2Name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-          accentHex: "#BE123C",
+          accentHex: side2Hex,
           badgeLabel: side2Badge,
         },
       }),
@@ -239,7 +272,7 @@ export function AdminConsole() {
 
   async function handleCreateQuestion(e: FormEvent) {
     e.preventDefault();
-    if (!selectedBattleId || !qSideId) return;
+    if (!selectedBattleId || !effectiveQSideId) return;
     setError(null);
     setStatusMsg(null);
 
@@ -248,7 +281,7 @@ export function AdminConsole() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         battleId: selectedBattleId,
-        sideId: qSideId,
+        sideId: effectiveQSideId,
         questions: [
           {
             prompt: qPrompt,
@@ -275,17 +308,52 @@ export function AdminConsole() {
     await refreshAll();
   }
 
+  async function handleBulkImport(e: FormEvent) {
+    e.preventDefault();
+    if (!selectedBattleId || !effectiveQSideId || bulkBusy) return;
+    setError(null);
+    setStatusMsg(null);
+    setBulkBusy(true);
+    try {
+      const parsed: unknown = JSON.parse(bulkJson);
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        setError("Bulk import requires a non-empty JSON array of questions.");
+        return;
+      }
+      const res = await fetch("/api/admin/questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          battleId: selectedBattleId,
+          sideId: effectiveQSideId,
+          questions: parsed,
+        }),
+      });
+      const json = (await res.json()) as { insertedCount?: number; error?: string };
+      if (!res.ok) {
+        setError(json.error ?? "Bulk import failed.");
+        return;
+      }
+      setBulkJson("");
+      setStatusMsg(`Imported ${json.insertedCount ?? parsed.length} questions.`);
+      await loadQuestions(selectedBattleId);
+      await refreshAll();
+    } catch {
+      setError("Invalid JSON syntax in bulk import payload.");
+    } finally {
+      setBulkBusy(false);
+    }
+  }
+
   async function handleQuestionTransition(
     questionId: string,
-    reviewStatus: QuestionReviewStatus
+    reviewStatus: QuestionReviewStatus,
+    retiredReason?: string
   ) {
     setError(null);
     setStatusMsg(null);
-    const retiredReason =
-      reviewStatus === "retired"
-        ? window.prompt("Reason for retiring this question:") ?? ""
-        : undefined;
-    if (reviewStatus === "retired" && retiredReason !== undefined && retiredReason.trim().length < 3) {
+    if (reviewStatus === "retired" && (!retiredReason || retiredReason.trim().length < 3)) {
+      setError("Please provide a retirement reason (minimum 3 characters).");
       return;
     }
 
@@ -299,31 +367,76 @@ export function AdminConsole() {
       setError(json.error ?? "Failed to update question.");
       return;
     }
+    setRetireTargetId(null);
+    setRetireReasonInput("");
     setStatusMsg(`Question marked ${reviewStatus}.`);
     await loadQuestions(selectedBattleId);
     await refreshAll();
   }
 
-  async function handleResolveReport(reportId: string, status: "resolved" | "dismissed") {
-    const note = window.prompt("Enter resolution note:") ?? "";
-    if (note.trim().length < 3) return;
+  async function handleResolveReport(
+    reportId: string,
+    status: "resolved" | "dismissed",
+    note: string
+  ) {
+    setError(null);
+    setStatusMsg(null);
+    if (note.trim().length < 3) {
+      setError("Enter a brief resolution note (minimum 3 characters).");
+      return;
+    }
     const res = await fetch("/api/admin/reports", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: reportId, status, resolutionNote: note }),
+      body: JSON.stringify({ id: reportId, status, resolutionNote: note.trim() }),
     });
-    if (res.ok) {
-      setStatusMsg(`Report ${status}.`);
-      await refreshAll();
+    if (!res.ok) {
+      const json = (await res.json()) as { error?: string };
+      setError(json.error ?? "Failed to update report.");
+      return;
     }
+    setReportDraft(null);
+    setReportNoteInput("");
+    setStatusMsg(`Report ${status}.`);
+    await refreshAll();
+  }
+
+  async function handleModerateUser(
+    userId: string,
+    payload: { status?: "active" | "banned"; displayName?: string }
+  ) {
+    setError(null);
+    setStatusMsg(null);
+    const res = await fetch(`/api/admin/users/${userId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const json = (await res.json()) as { error?: string };
+    if (!res.ok) {
+      setError(json.error ?? "Failed to update user.");
+      return;
+    }
+    setRenameUserId(null);
+    setRenameInput("");
+    setStatusMsg("User profile moderated.");
+    await refreshAll();
   }
 
   const activeBattle = battles.find((b) => b.id === selectedBattleId);
+  const effectiveQSideId = activeBattle?.battle_sides.some((s) => s.id === qSideId)
+    ? qSideId
+    : activeBattle?.battle_sides[0]?.id ?? "";
+  const filteredUsers = users.filter((u) =>
+    userSearch.trim().length === 0
+      ? true
+      : u.displayName.toLowerCase().includes(userSearch.trim().toLowerCase())
+  );
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-1.5 border-2 border-[#141414] bg-[#EBE4D5] p-1.5">
-        {(["battles", "questions", "reports", "metrics"] as const).map((t) => (
+        {(["battles", "questions", "reports", "users", "metrics"] as const).map((t) => (
           <button
             key={t}
             type="button"
@@ -363,8 +476,7 @@ export function AdminConsole() {
           <div className="space-y-4">
             {battles.length === 0 ? (
               <p className="card-editorial p-5 text-sm text-[#575045]">
-                No battles created yet. Create your first draft battle below or seed
-                the editorial launch dataset.
+                No battles created yet. Create your first draft battle below.
               </p>
             ) : (
               battles.map((b) => (
@@ -391,6 +503,7 @@ export function AdminConsole() {
                         <div
                           key={s.id}
                           className="border-2 border-[#141414]/25 bg-[#F4EFE4] p-3 text-xs"
+                          style={{ borderLeftWidth: "5px", borderLeftColor: s.accent_hex }}
                         >
                           <p className="font-bold text-[#141414]">{s.name}</p>
                           <p className="mt-1 font-mono text-[#575045]">
@@ -459,42 +572,63 @@ export function AdminConsole() {
               />
               <select
                 value={newCategory}
-                onChange={(e) => setNewCategory(e.target.value as "football" | "music")}
+                onChange={(e) => setNewCategory(e.target.value as BattleCategory)}
                 className={INPUT_CLASS}
               >
-                <option value="football">Football</option>
-                <option value="music">Music</option>
+                {BATTLE_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                  </option>
+                ))}
               </select>
             </div>
-            <div className="grid gap-3 sm:grid-cols-4">
-              <input
-                required
-                placeholder="Side 1 Name"
-                value={side1Name}
-                onChange={(e) => setSide1Name(e.target.value)}
-                className={INPUT_CLASS}
-              />
-              <input
-                required
-                placeholder="Side 1 Badge"
-                value={side1Badge}
-                onChange={(e) => setSide1Badge(e.target.value)}
-                className={INPUT_CLASS}
-              />
-              <input
-                required
-                placeholder="Side 2 Name"
-                value={side2Name}
-                onChange={(e) => setSide2Name(e.target.value)}
-                className={INPUT_CLASS}
-              />
-              <input
-                required
-                placeholder="Side 2 Badge"
-                value={side2Badge}
-                onChange={(e) => setSide2Badge(e.target.value)}
-                className={INPUT_CLASS}
-              />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="flex gap-2">
+                <input
+                  required
+                  placeholder="Side 1 Name"
+                  value={side1Name}
+                  onChange={(e) => setSide1Name(e.target.value)}
+                  className={`${INPUT_CLASS} flex-1`}
+                />
+                <input
+                  required
+                  placeholder="Badge"
+                  value={side1Badge}
+                  onChange={(e) => setSide1Badge(e.target.value)}
+                  className={`${INPUT_CLASS} w-24`}
+                />
+                <input
+                  type="color"
+                  aria-label="Side 1 color"
+                  value={side1Hex}
+                  onChange={(e) => setSide1Hex(e.target.value)}
+                  className="h-[44px] w-12 cursor-pointer border-2 border-[#141414] bg-[#FFFDF8] p-1"
+                />
+              </div>
+              <div className="flex gap-2">
+                <input
+                  required
+                  placeholder="Side 2 Name"
+                  value={side2Name}
+                  onChange={(e) => setSide2Name(e.target.value)}
+                  className={`${INPUT_CLASS} flex-1`}
+                />
+                <input
+                  required
+                  placeholder="Badge"
+                  value={side2Badge}
+                  onChange={(e) => setSide2Badge(e.target.value)}
+                  className={`${INPUT_CLASS} w-24`}
+                />
+                <input
+                  type="color"
+                  aria-label="Side 2 color"
+                  value={side2Hex}
+                  onChange={(e) => setSide2Hex(e.target.value)}
+                  className="h-[44px] w-12 cursor-pointer border-2 border-[#141414] bg-[#FFFDF8] p-1"
+                />
+              </div>
             </div>
             <button
               type="submit"
@@ -521,77 +655,105 @@ export function AdminConsole() {
           </div>
 
           {activeBattle && (
-            <form onSubmit={handleCreateQuestion} className="card-editorial space-y-3 p-5">
-              <h3 className="font-editorial text-lg font-bold text-[#141414]">
-                Add Reviewed Question
-              </h3>
-              <select
-                value={qSideId}
-                onChange={(e) => setQSideId(e.target.value)}
-                className={`${INPUT_CLASS} w-full`}
-              >
-                {activeBattle.battle_sides.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-              <input
-                required
-                placeholder="Factual question prompt..."
-                value={qPrompt}
-                onChange={(e) => setQPrompt(e.target.value)}
-                className={`${INPUT_CLASS} w-full`}
-              />
-              <div className="grid gap-2 sm:grid-cols-2">
-                {qOpts.map((opt, idx) => (
-                  <input
-                    key={idx}
-                    required
-                    placeholder={`Option ${idx + 1}`}
-                    value={opt}
-                    onChange={(e) => {
-                      const next = [...qOpts] as [string, string, string, string];
-                      next[idx] = e.target.value;
-                      setQOpts(next);
-                    }}
-                    className={INPUT_CLASS}
-                  />
-                ))}
-              </div>
-              <div className="grid gap-3 sm:grid-cols-3">
+            <>
+              <form onSubmit={handleCreateQuestion} className="card-editorial space-y-3 p-5">
+                <h3 className="font-editorial text-lg font-bold text-[#141414]">
+                  Add Single Reviewed Question
+                </h3>
                 <select
-                  value={qCorrect}
-                  onChange={(e) => setQCorrect(Number(e.target.value))}
-                  className={INPUT_CLASS}
+                  value={effectiveQSideId}
+                  onChange={(e) => setQSideId(e.target.value)}
+                  className={`${INPUT_CLASS} w-full`}
                 >
-                  <option value={0}>Correct: Option 1</option>
-                  <option value={1}>Correct: Option 2</option>
-                  <option value={2}>Correct: Option 3</option>
-                  <option value={3}>Correct: Option 4</option>
+                  {activeBattle.battle_sides.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
                 </select>
                 <input
                   required
-                  placeholder="Source citation (e.g. Official Chart Archive)"
-                  value={qSource}
-                  onChange={(e) => setQSource(e.target.value)}
-                  className={`${INPUT_CLASS} sm:col-span-2`}
+                  placeholder="Factual question prompt..."
+                  value={qPrompt}
+                  onChange={(e) => setQPrompt(e.target.value)}
+                  className={`${INPUT_CLASS} w-full`}
                 />
-              </div>
-              <input
-                required
-                placeholder="Brief factual explanation shown after answer..."
-                value={qExplanation}
-                onChange={(e) => setQExplanation(e.target.value)}
-                className={`${INPUT_CLASS} w-full`}
-              />
-              <button
-                type="submit"
-                className="btn-editorial-sm min-h-[44px] bg-[#141414] px-5 font-mono text-xs font-bold uppercase tracking-wider text-[#F4EFE4] hover:bg-[#0369A1]"
-              >
-                Submit for Review
-              </button>
-            </form>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {qOpts.map((opt, idx) => (
+                    <input
+                      key={idx}
+                      required
+                      placeholder={`Option ${idx + 1}`}
+                      value={opt}
+                      onChange={(e) => {
+                        const next = [...qOpts] as [string, string, string, string];
+                        next[idx] = e.target.value;
+                        setQOpts(next);
+                      }}
+                      className={INPUT_CLASS}
+                    />
+                  ))}
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <select
+                    value={qCorrect}
+                    onChange={(e) => setQCorrect(Number(e.target.value))}
+                    className={INPUT_CLASS}
+                  >
+                    <option value={0}>Correct: Option 1</option>
+                    <option value={1}>Correct: Option 2</option>
+                    <option value={2}>Correct: Option 3</option>
+                    <option value={3}>Correct: Option 4</option>
+                  </select>
+                  <input
+                    required
+                    placeholder="Source citation (e.g. Official Discography Archive)"
+                    value={qSource}
+                    onChange={(e) => setQSource(e.target.value)}
+                    className={`${INPUT_CLASS} sm:col-span-2`}
+                  />
+                </div>
+                <input
+                  required
+                  placeholder="Brief factual explanation shown after answer..."
+                  value={qExplanation}
+                  onChange={(e) => setQExplanation(e.target.value)}
+                  className={`${INPUT_CLASS} w-full`}
+                />
+                <button
+                  type="submit"
+                  className="btn-editorial-sm min-h-[44px] bg-[#141414] px-5 font-mono text-xs font-bold uppercase tracking-wider text-[#F4EFE4] hover:bg-[#0369A1]"
+                >
+                  Submit for Review
+                </button>
+              </form>
+
+              <form onSubmit={handleBulkImport} className="card-editorial space-y-3 p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-editorial text-lg font-bold text-[#141414]">
+                    Bulk JSON Question Import
+                  </h3>
+                  <span className="font-mono text-xs text-[#575045]">
+                    Target side: {activeBattle.battle_sides.find((s) => s.id === effectiveQSideId)?.name ?? "Select above"}
+                  </span>
+                </div>
+                <textarea
+                  rows={5}
+                  required
+                  placeholder='[{"prompt":"...","options":["A","B","C","D"],"correctOption":0,"explanation":"...","sourceReference":"...","reviewStatus":"published"}]'
+                  value={bulkJson}
+                  onChange={(e) => setBulkJson(e.target.value)}
+                  className="w-full border-2 border-[#141414] bg-[#FFFDF8] p-3 font-mono text-xs text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
+                />
+                <button
+                  type="submit"
+                  disabled={bulkBusy}
+                  className="btn-editorial-sm min-h-[44px] bg-[#0369A1] px-5 font-mono text-xs font-bold uppercase tracking-wider text-[#FFFDF8] hover:bg-[#141414] disabled:opacity-60"
+                >
+                  {bulkBusy ? "Importing..." : "Import Questions Batch (up to 200)"}
+                </button>
+              </form>
+            </>
           )}
 
           <div className="space-y-3">
@@ -616,16 +778,47 @@ export function AdminConsole() {
                       Approve &amp; Publish
                     </button>
                   )}
-                  {q.reviewStatus !== "retired" && (
+                  {q.reviewStatus !== "retired" && retireTargetId !== q.id && (
                     <button
                       type="button"
-                      onClick={() => handleQuestionTransition(q.id, "retired")}
+                      onClick={() => {
+                        setRetireTargetId(q.id);
+                        setRetireReasonInput("");
+                      }}
                       className="btn-editorial-sm bg-[#FEE2E2] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#B91C1C]"
                     >
                       Retire
                     </button>
                   )}
                 </div>
+
+                {retireTargetId === q.id && (
+                  <div className="mt-2 flex flex-wrap gap-2 border-t border-[#141414]/20 pt-2">
+                    <input
+                      type="text"
+                      placeholder="Reason for retiring this question..."
+                      value={retireReasonInput}
+                      onChange={(e) => setRetireReasonInput(e.target.value)}
+                      className={`${INPUT_CLASS} flex-1`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleQuestionTransition(q.id, "retired", retireReasonInput)
+                      }
+                      className="btn-editorial-sm bg-[#B91C1C] px-3 py-1.5 font-mono text-xs font-bold uppercase text-white"
+                    >
+                      Confirm Retire
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRetireTargetId(null)}
+                      className="btn-editorial-sm bg-[#FFFDF8] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#141414]"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -651,27 +844,159 @@ export function AdminConsole() {
                     Contact: {r.contact_email}
                   </p>
                 )}
-                {r.status === "open" && (
+                {r.status === "open" && reportDraft?.id !== r.id && (
                   <div className="flex gap-2 pt-2">
                     <button
                       type="button"
-                      onClick={() => handleResolveReport(r.id, "resolved")}
+                      onClick={() => {
+                        setReportDraft({ id: r.id, status: "resolved" });
+                        setReportNoteInput("");
+                      }}
                       className="btn-editorial-sm bg-[#15803D] px-3 py-1.5 font-mono text-xs font-bold uppercase text-white"
                     >
                       Resolve
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleResolveReport(r.id, "dismissed")}
+                      onClick={() => {
+                        setReportDraft({ id: r.id, status: "dismissed" });
+                        setReportNoteInput("");
+                      }}
                       className="btn-editorial-sm bg-[#FFFDF8] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#141414]"
                     >
                       Dismiss
                     </button>
                   </div>
                 )}
+
+                {reportDraft?.id === r.id && (
+                  <div className="mt-2 flex flex-wrap gap-2 border-t border-[#141414]/20 pt-2">
+                    <input
+                      type="text"
+                      placeholder="Enter resolution note..."
+                      value={reportNoteInput}
+                      onChange={(e) => setReportNoteInput(e.target.value)}
+                      className={`${INPUT_CLASS} flex-1`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleResolveReport(r.id, reportDraft.status, reportNoteInput)
+                      }
+                      className="btn-editorial-sm bg-[#141414] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#F4EFE4]"
+                    >
+                      Confirm {reportDraft.status}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setReportDraft(null)}
+                      className="btn-editorial-sm bg-[#FFFDF8] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#141414]"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                )}
               </div>
             ))
           )}
+        </div>
+      ) : tab === "users" ? (
+        <div className="space-y-4">
+          <input
+            type="search"
+            placeholder="Filter players by display name..."
+            value={userSearch}
+            onChange={(e) => setUserSearch(e.target.value)}
+            className={`${INPUT_CLASS} w-full`}
+          />
+
+          <div className="space-y-3">
+            {filteredUsers.map((u) => (
+              <div key={u.id} className="card-editorial-sm space-y-2 p-4 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-[#141414]">
+                      {u.displayName}{" "}
+                      <span className="font-mono text-xs font-normal text-[#575045]">
+                        ({u.id.slice(0, 8)})
+                      </span>
+                    </p>
+                    <p className="font-mono text-xs uppercase text-[#575045]">
+                      Role: {u.role} • Status:{" "}
+                      <span
+                        className={
+                          u.status === "banned"
+                            ? "font-bold text-[#B91C1C]"
+                            : "font-bold text-[#15803D]"
+                        }
+                      >
+                        {u.status}
+                      </span>
+                    </p>
+                  </div>
+
+                  {u.role !== "admin" && (
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleModerateUser(u.id, {
+                            status: u.status === "active" ? "banned" : "active",
+                          })
+                        }
+                        className={`btn-editorial-sm px-3 py-1.5 font-mono text-xs font-bold uppercase ${
+                          u.status === "active"
+                            ? "bg-[#FEE2E2] text-[#B91C1C]"
+                            : "bg-[#DCFCE7] text-[#15803D]"
+                        }`}
+                      >
+                        {u.status === "active" ? "Suspend" : "Reinstate"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRenameUserId(u.id);
+                          setRenameInput(u.displayName);
+                        }}
+                        className="btn-editorial-sm bg-[#FFFDF8] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#141414]"
+                      >
+                        Rename
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {renameUserId === u.id && (
+                  <div className="mt-2 flex flex-wrap gap-2 border-t border-[#141414]/20 pt-2">
+                    <input
+                      type="text"
+                      minLength={2}
+                      maxLength={32}
+                      value={renameInput}
+                      onChange={(e) => setRenameInput(e.target.value)}
+                      className={`${INPUT_CLASS} flex-1`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleModerateUser(u.id, { displayName: renameInput })
+                      }
+                      className="btn-editorial-sm bg-[#141414] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#F4EFE4]"
+                    >
+                      Save Name
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRenameUserId(null)}
+                      className="btn-editorial-sm bg-[#FFFDF8] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#141414]"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       ) : (
         <div className="space-y-6">

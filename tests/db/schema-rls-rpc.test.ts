@@ -86,6 +86,7 @@ describe("PostgreSQL schema, RLS policies, and authoritative RPCs", () => {
     await db.exec(readMigration("0002_rls_policies.sql"));
     await db.exec(readMigration("0003_rpcs_and_standings.sql"));
     await db.exec(readMigration("0004_table_grants.sql"));
+    await db.exec(readMigration("0005_expand_categories.sql"));
 
     await db.exec(`
       GRANT USAGE ON SCHEMA auth TO anon, authenticated;

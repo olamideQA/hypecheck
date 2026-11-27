@@ -3,6 +3,7 @@ import { z } from "zod";
 import { recordAdminAudit } from "@/lib/admin-audit";
 import { AuthError, requireAdminUser } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { BATTLE_CATEGORIES } from "@/types/domain";
 
 const sideInputSchema = z.object({
   name: z.string().trim().min(1).max(60),
@@ -14,7 +15,7 @@ const sideInputSchema = z.object({
 const createBattleSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: z.string().trim().min(3).max(120),
-  category: z.enum(["football", "music"]),
+  category: z.enum(BATTLE_CATEGORIES),
   description: z.string().trim().min(10),
   rulesSummary: z.string().trim().min(10),
   limitTimezone: z.string().trim().min(3).default("Africa/Lagos"),

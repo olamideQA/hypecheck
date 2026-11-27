@@ -7,8 +7,23 @@ import {
 } from "@/lib/standings-math";
 import type { BattleStandings } from "@/types/domain";
 
-export function StandingsSection({ standings }: { standings: BattleStandings }) {
+interface StandingsSectionProps {
+  standings: BattleStandings;
+  currentUserId?: string | null;
+  userPersonalAvg?: number | null;
+  userCompletedCount?: number;
+}
+
+export function StandingsSection({
+  standings,
+  currentUserId = null,
+  userPersonalAvg = null,
+  userCompletedCount = 0,
+}: StandingsSectionProps) {
   const status = getStandingsStatusSummary(standings);
+  const rankIdx = currentUserId
+    ? standings.leaderboard.findIndex((row) => row.userId === currentUserId)
+    : -1;
 
   return (
     <section
@@ -132,13 +147,36 @@ export function StandingsSection({ standings }: { standings: BattleStandings }) 
         </span>
       </p>
 
+      {currentUserId && userCompletedCount > 0 && userPersonalAvg !== null && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[#141414] bg-[#FEF3C7] px-4 py-3 text-xs text-[#141414]">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#92400E]">
+              Your Recorded Standing
+            </p>
+            <p className="mt-0.5 font-bold">
+              {rankIdx >= 0
+                ? `Currently ranked #${rankIdx + 1} on this leaderboard`
+                : "Ranked outside top 50 (included in side average if active)"}
+            </p>
+          </div>
+          <div className="flex items-center gap-4 font-mono">
+            <span className="font-semibold text-[#575045]">
+              {userCompletedCount} run{userCompletedCount === 1 ? "" : "s"}
+            </span>
+            <span className="border border-[#141414] bg-[#FFFDF8] px-2.5 py-1 text-sm font-black tabular-ledger">
+              {formatScoreAverage(userPersonalAvg)} avg
+            </span>
+          </div>
+        </div>
+      )}
+
       <div className="space-y-3 pt-1">
         <div className="flex items-center justify-between border-b-2 border-[#141414] pb-2">
           <h3 className="font-editorial text-lg font-bold text-[#141414]">
             Individual Leaderboard
           </h3>
           <span className="font-mono text-[11px] uppercase text-[#575045]">
-            Top Performers
+            Top 50 Performers
           </span>
         </div>
 
@@ -160,33 +198,48 @@ export function StandingsSection({ standings }: { standings: BattleStandings }) 
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#141414]/15">
-                {standings.leaderboard.map((row, idx) => (
-                  <tr key={row.userId} className="text-[#141414]">
-                    <td className="px-3.5 py-2.5 font-mono font-bold text-[#575045]">
-                      {String(idx + 1).padStart(2, "0")}
-                    </td>
-                    <td className="max-w-[160px] truncate px-3.5 py-2.5 font-bold">
-                      {row.displayName}
-                    </td>
-                    <td className="px-3.5 py-2.5">
-                      <span
-                        className="inline-flex items-center border border-[#141414] px-2 py-0.5 font-mono text-[10px] font-bold uppercase"
-                        style={{
-                          backgroundColor: row.sideAccentHex,
-                          color: getContrastInk(row.sideAccentHex),
-                        }}
-                      >
-                        {row.sideBadge}
-                      </span>
-                    </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono text-[#575045]">
-                      {row.attemptsCompleted}
-                    </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono text-sm font-black tabular-ledger">
-                      {formatScoreAverage(row.avgScore)}
-                    </td>
-                  </tr>
-                ))}
+                {standings.leaderboard.map((row, idx) => {
+                  const isYou = currentUserId !== null && row.userId === currentUserId;
+                  return (
+                    <tr
+                      key={row.userId}
+                      className={
+                        isYou
+                          ? "bg-[#FEF3C7]/65 font-semibold text-[#141414]"
+                          : "text-[#141414]"
+                      }
+                    >
+                      <td className="px-3.5 py-2.5 font-mono font-bold text-[#575045]">
+                        {String(idx + 1).padStart(2, "0")}
+                      </td>
+                      <td className="max-w-[180px] truncate px-3.5 py-2.5 font-bold">
+                        <span>{row.displayName}</span>
+                        {isYou && (
+                          <span className="ml-2 border border-[#141414] bg-[#141414] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#F4EFE4]">
+                            You
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-3.5 py-2.5">
+                        <span
+                          className="inline-flex items-center border border-[#141414] px-2 py-0.5 font-mono text-[10px] font-bold uppercase"
+                          style={{
+                            backgroundColor: row.sideAccentHex,
+                            color: getContrastInk(row.sideAccentHex),
+                          }}
+                        >
+                          {row.sideBadge}
+                        </span>
+                      </td>
+                      <td className="px-3.5 py-2.5 text-right font-mono text-[#575045]">
+                        {row.attemptsCompleted}
+                      </td>
+                      <td className="px-3.5 py-2.5 text-right font-mono text-sm font-black tabular-ledger">
+                        {formatScoreAverage(row.avgScore)}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { HomeIssuesCatalog } from "@/components/HomeIssuesBrowser";
 import { brandConfig } from "@/config/brand";
 import { getBattleStandingsServer, getPublishedBattles } from "@/lib/battle-queries";
 import { getContrastInk, splitEditorialVsTitle } from "@/lib/color-contrast";
@@ -165,35 +166,7 @@ async function HomeSpotlight() {
         </div>
       </section>
 
-      {battles.length > 1 && (
-        <section className="space-y-4 border-t-2 border-[#141414] pt-6">
-          <div className="flex items-center justify-between">
-            <h3 className="font-editorial text-xl font-bold text-[#141414]">
-              More Active Issues
-            </h3>
-            <span className="font-mono text-xs uppercase text-[#575045]">
-              {battles.length} Published
-            </span>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {battles.slice(1).map((b, idx) => (
-              <Link
-                key={b.id}
-                href={`/b/${b.slug}`}
-                className="card-editorial-sm group block p-4 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
-              >
-                <div className="flex items-center justify-between font-mono text-[11px] font-bold uppercase text-[#575045]">
-                  <span>{b.category}</span>
-                  <span>NO. 0{idx + 2}</span>
-                </div>
-                <p className="font-editorial mt-1.5 text-lg font-bold text-[#141414] group-hover:text-[#0369A1]">
-                  {b.title}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {battles.length > 1 && <HomeIssuesCatalog battles={battles} />}
     </div>
   );
 }

@@ -4,18 +4,13 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-type AuthMode = "otp" | "password";
 type PasswordFlow = "signin" | "signup";
 
 export function AuthForm({ nextPath }: { nextPath: string }) {
   const router = useRouter();
-  const [mode, setMode] = useState<AuthMode>("password");
-  const [passwordFlow, setPasswordFlow] = useState<PasswordFlow>("signin");
+  const [flow, setFlow] = useState<PasswordFlow>("signin");
 
   const [email, setEmail] = useState("");
-  const [otpCode, setOtpCode] = useState("");
-  const [otpSent, setOtpSent] = useState(false);
-
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
 
@@ -23,67 +18,14 @@ export function AuthForm({ nextPath }: { nextPath: string }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  async function handleSendOtp(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     setNotice(null);
     setLoading(true);
     try {
       const supabase = createSupabaseBrowserClient();
-      const { error: otpError } = await supabase.auth.signInWithOtp({
-        email: email.trim(),
-        options: {
-          shouldCreateUser: true,
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
-        },
-      });
-      if (otpError) {
-        setError(otpError.message);
-        return;
-      }
-      setOtpSent(true);
-      setNotice(
-        "Check your email — click the sign-in link or enter your 6-digit verification code below."
-      );
-    } catch {
-      setError("Could not send login code. Verify configuration and connection.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleVerifyOtp(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setLoading(true);
-    try {
-      const supabase = createSupabaseBrowserClient();
-      const { error: verifyError } = await supabase.auth.verifyOtp({
-        email: email.trim(),
-        token: otpCode.trim(),
-        type: "email",
-      });
-      if (verifyError) {
-        setError(verifyError.message);
-        return;
-      }
-      router.push(nextPath);
-      router.refresh();
-    } catch {
-      setError("Failed to verify code. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handlePasswordAuth(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setNotice(null);
-    setLoading(true);
-    try {
-      const supabase = createSupabaseBrowserClient();
-      if (passwordFlow === "signin") {
+      if (flow === "signin") {
         const { error: signInError } = await supabase.auth.signInWithPassword({
           email: email.trim(),
           password,
@@ -113,10 +55,11 @@ export function AuthForm({ nextPath }: { nextPath: string }) {
         router.push(nextPath);
         router.refresh();
       } else {
-        setNotice("Account created. You can sign in right away with your password.");
+        setNotice("Account created. Switch to Sign in to access your pass.");
+        setFlow("signin");
       }
     } catch {
-      setError("Authentication request failed. Please try again.");
+      setError("Authentication request failed. Please verify your connection and retry.");
     } finally {
       setLoading(false);
     }
@@ -126,228 +69,134 @@ export function AuthForm({ nextPath }: { nextPath: string }) {
     <div className="card-editorial overflow-hidden">
       <div className="flex items-center justify-between border-b-2 border-[#141414] bg-[#141414] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#F4EFE4]">
         <span>Player Pass</span>
-        <span className="text-[#FDE68A]">Instant Access</span>
+        <span className="text-[#FDE68A]">Instant Entry</span>
       </div>
 
       <div className="p-5 sm:p-6">
         <div
           role="tablist"
-          aria-label="Sign in method"
+          aria-label="Account action"
           className="mb-5 grid grid-cols-2 border-2 border-[#141414] bg-[#EBE4D5] p-1"
         >
           <button
             type="button"
             role="tab"
-            aria-selected={mode === "password"}
+            aria-selected={flow === "signin"}
             onClick={() => {
-              setMode("password");
+              setFlow("signin");
               setError(null);
               setNotice(null);
             }}
             className={`min-h-[42px] font-mono text-xs font-bold uppercase tracking-wider transition ${
-              mode === "password"
+              flow === "signin"
                 ? "bg-[#141414] text-[#F4EFE4]"
                 : "text-[#575045] hover:text-[#141414]"
             }`}
           >
-            Password
+            Sign in
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={mode === "otp"}
+            aria-selected={flow === "signup"}
             onClick={() => {
-              setMode("otp");
+              setFlow("signup");
               setError(null);
               setNotice(null);
             }}
             className={`min-h-[42px] font-mono text-xs font-bold uppercase tracking-wider transition ${
-              mode === "otp"
+              flow === "signup"
                 ? "bg-[#141414] text-[#F4EFE4]"
                 : "text-[#575045] hover:text-[#141414]"
             }`}
           >
-            Email Code
+            Create account
           </button>
         </div>
 
-        {mode === "otp" ? (
-          !otpSent ? (
-            <form onSubmit={handleSendOtp} className="space-y-4">
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="otp-email"
-                  className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
-                >
-                  Email address
-                </label>
-                <input
-                  id="otp-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="min-h-[48px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3.5 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn-editorial-sm inline-flex min-h-[48px] w-full items-center justify-center bg-[#141414] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#F4EFE4] hover:bg-[#0369A1] disabled:opacity-60"
-              >
-                {loading ? "Sending email..." : "Send sign-in link or code"}
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={handleVerifyOtp} className="space-y-4">
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="otp-token"
-                  className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
-                >
-                  6-digit code sent to {email}
-                </label>
-                <input
-                  id="otp-token"
-                  type="text"
-                  inputMode="numeric"
-                  pattern="[0-9]{6}"
-                  maxLength={6}
-                  required
-                  value={otpCode}
-                  onChange={(e) => setOtpCode(e.target.value)}
-                  placeholder="123456"
-                  className="min-h-[48px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3.5 text-center font-mono text-lg tracking-[0.4em] text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn-editorial-sm inline-flex min-h-[48px] w-full items-center justify-center bg-[#141414] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#F4EFE4] hover:bg-[#0369A1] disabled:opacity-60"
-              >
-                {loading ? "Verifying..." : "Verify & Continue"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setOtpSent(false);
-                  setOtpCode("");
-                  setNotice(null);
-                }}
-                className="w-full py-2 text-center font-mono text-xs font-semibold uppercase text-[#575045] underline hover:text-[#141414]"
-              >
-                Use a different email
-              </button>
-            </form>
-          )
-        ) : (
-          <form onSubmit={handlePasswordAuth} className="space-y-4">
-            <div className="flex gap-2 border-b border-[#141414]/20 pb-3">
-              <button
-                type="button"
-                onClick={() => setPasswordFlow("signin")}
-                className={`border px-3 py-1.5 font-mono text-xs font-bold uppercase transition ${
-                  passwordFlow === "signin"
-                    ? "border-[#141414] bg-[#141414] text-[#F4EFE4]"
-                    : "border-[#141414]/30 bg-transparent text-[#575045] hover:border-[#141414] hover:text-[#141414]"
-                }`}
-              >
-                Existing account
-              </button>
-              <button
-                type="button"
-                onClick={() => setPasswordFlow("signup")}
-                className={`border px-3 py-1.5 font-mono text-xs font-bold uppercase transition ${
-                  passwordFlow === "signup"
-                    ? "border-[#141414] bg-[#141414] text-[#F4EFE4]"
-                    : "border-[#141414]/30 bg-transparent text-[#575045] hover:border-[#141414] hover:text-[#141414]"
-                }`}
-              >
-                Create account
-              </button>
-            </div>
-
-            {passwordFlow === "signup" && (
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="pw-display-name"
-                  className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
-                >
-                  Public display name
-                </label>
-                <input
-                  id="pw-display-name"
-                  type="text"
-                  required
-                  minLength={2}
-                  maxLength={32}
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="e.g. Striker10 or StarboyFan"
-                  className="min-h-[48px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3.5 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
-                />
-              </div>
-            )}
-
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {flow === "signup" && (
             <div className="space-y-1.5">
               <label
-                htmlFor="pw-email"
+                htmlFor="pw-display-name"
                 className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
               >
-                Email address
+                Public display name
               </label>
               <input
-                id="pw-email"
-                type="email"
+                id="pw-display-name"
+                type="text"
                 required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                minLength={2}
+                maxLength={32}
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="e.g. StarboyFan or Striker10"
                 className="min-h-[48px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3.5 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
               />
             </div>
+          )}
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="pw-secret"
-                className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
-              >
-                Password
-              </label>
-              <input
-                id="pw-secret"
-                type="password"
-                required
-                minLength={8}
-                autoComplete={passwordFlow === "signin" ? "current-password" : "new-password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 8 characters"
-                className="min-h-[48px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3.5 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-editorial-sm inline-flex min-h-[50px] w-full items-center justify-center bg-[#0369A1] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#FFFDF8] hover:bg-[#141414] disabled:opacity-60"
+          <div className="space-y-1.5">
+            <label
+              htmlFor="pw-email"
+              className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
             >
-              {loading
-                ? "Please wait..."
-                : passwordFlow === "signin"
-                  ? "Sign in & Enter ->"
-                  : "Issue Pass & Compete ->"}
-            </button>
-          </form>
-        )}
+              Email address
+            </label>
+            <input
+              id="pw-email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="min-h-[48px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3.5 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="pw-secret"
+              className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
+            >
+              Password
+            </label>
+            <input
+              id="pw-secret"
+              type="password"
+              required
+              minLength={8}
+              autoComplete={flow === "signin" ? "current-password" : "new-password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Minimum 8 characters"
+              className="min-h-[48px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3.5 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn-editorial-sm inline-flex min-h-[50px] w-full items-center justify-center bg-[#0369A1] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#FFFDF8] hover:bg-[#141414] disabled:opacity-60"
+          >
+            {loading
+              ? "Please wait..."
+              : flow === "signin"
+                ? "Sign in & Enter ->"
+                : "Issue Pass & Compete ->"}
+          </button>
+        </form>
+
+        <p className="mt-4 border-t border-[#141414]/15 pt-3 font-mono text-[11px] text-[#575045]">
+          No email confirmation wait — new accounts enter the arena immediately.
+        </p>
 
         {notice && (
           <p
             role="status"
-            className="mt-4 border-2 border-[#15803D] bg-[#DCFCE7] px-3.5 py-2.5 text-sm font-medium text-[#14532D]"
+            className="mt-3 border-2 border-[#15803D] bg-[#DCFCE7] px-3.5 py-2.5 text-sm font-medium text-[#14532D]"
           >
             {notice}
           </p>
@@ -356,7 +205,7 @@ export function AuthForm({ nextPath }: { nextPath: string }) {
         {error && (
           <p
             role="alert"
-            className="mt-4 border-2 border-[#B91C1C] bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-[#7F1D1D]"
+            className="mt-3 border-2 border-[#B91C1C] bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-[#7F1D1D]"
           >
             {error}
           </p>

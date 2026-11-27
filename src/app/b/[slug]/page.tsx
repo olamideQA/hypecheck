@@ -23,15 +23,15 @@ export async function generateMetadata({
     return { title: "Battle Not Found" };
   }
 
-  const title = `${battle.title} — ${brandConfig.appName}`;
+  const ogTitle = `${battle.title} — ${brandConfig.appName}`;
   const description = battle.description;
   const ogImageUrl = `${brandConfig.appUrl}/api/og/battle/${battle.slug}`;
 
   return {
-    title,
+    title: battle.title,
     description,
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       url: `${brandConfig.appUrl}/b/${battle.slug}`,
       type: "website",
@@ -39,7 +39,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: ogTitle,
       description,
       images: [ogImageUrl],
     },
@@ -71,6 +71,8 @@ async function BattleContent({
         activeAttemptId: null,
         attemptsCompletedToday: 0,
         dailyLimit: 3,
+        totalCompletedAttempts: 0,
+        personalAvgScore: null,
       };
 
   const referralCode =
@@ -116,7 +118,12 @@ async function BattleContent({
         referralCode={referralCode}
       />
 
-      <StandingsSection standings={standings} />
+      <StandingsSection
+        standings={standings}
+        currentUserId={authCtx?.userId ?? null}
+        userPersonalAvg={userCtx.personalAvgScore}
+        userCompletedCount={userCtx.totalCompletedAttempts}
+      />
     </div>
   );
 }

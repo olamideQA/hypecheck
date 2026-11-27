@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type {
   AttemptState,
   Battle,
+  BattleCategory,
   BattleSide,
   BattleStandings,
 } from "@/types/domain";
@@ -12,7 +13,7 @@ interface BattleRow {
   id: string;
   slug: string;
   title: string;
-  category: "football" | "music";
+  category: BattleCategory;
   description: string;
   rules_summary: string;
   limit_timezone: string;
@@ -158,6 +159,8 @@ export interface UserBattleContext {
   activeAttemptId: string | null;
   attemptsCompletedToday: number;
   dailyLimit: number;
+  totalCompletedAttempts: number;
+  personalAvgScore: number | null;
 }
 
 export async function getUserBattleContext(
@@ -177,22 +180,35 @@ export async function getUserBattleContext(
       .maybeSingle<{ side_id: string }>(),
     supabase
       .from("attempts")
-      .select("id, status, day_bucket")
+      .select("id, status, score, day_bucket")
       .eq("battle_id", battleId)
       .eq("user_id", userId)
-      .returns<Array<{ id: string; status: string; day_bucket: string }>>(),
+      .returns<Array<{ id: string; status: string; score: number; day_bucket: string }>>(),
   ]);
 
-  const active = (attempts ?? []).find((a) => a.status === "in_progress");
-  const completedToday = (attempts ?? []).filter(
-    (a) => a.status === "completed" && a.day_bucket === todayBucket
+  const rows = attempts ?? [];
+  const active = rows.find((a) => a.status === "in_progress");
+  const completedRows = rows.filter((a) => a.status === "completed");
+  const completedToday = completedRows.filter(
+    (a) => a.day_bucket === todayBucket
   ).length;
+  const personalAvgScore =
+    completedRows.length > 0
+      ? Number(
+          (
+            completedRows.reduce((sum, a) => sum + Number(a.score ?? 0), 0) /
+            completedRows.length
+          ).toFixed(2)
+        )
+      : null;
 
   return {
     lockedSideId: membership?.side_id ?? null,
     activeAttemptId: active?.id ?? null,
     attemptsCompletedToday: completedToday,
     dailyLimit: 3,
+    totalCompletedAttempts: completedRows.length,
+    personalAvgScore,
   };
 }
 

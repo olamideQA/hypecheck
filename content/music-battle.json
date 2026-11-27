@@ -1,0 +1,1153 @@
+{
+  "battle": {
+    "slug": "wizkid-vs-davido",
+    "title": "Wizkid vs Davido",
+    "category": "music",
+    "description": "Two Afrobeats icons go catalog-for-catalog. Pick your camp, answer five verified music trivia questions per run, and lift your community's average score.",
+    "rulesSummary": "5 questions per attempt, 10 points per right answer (max 50), 3 competitive attempts per day (Africa/Lagos), side locks on first attempt, and 30+ eligible players required per side for an official winner.",
+    "limitTimezone": "Africa/Lagos",
+    "minEligiblePerSide": 30,
+    "sides": [
+      {
+        "slot": 1,
+        "name": "Team Wizkid",
+        "slug": "team-wizkid",
+        "accentHex": "#D97706",
+        "badgeLabel": "FC"
+      },
+      {
+        "slot": 2,
+        "name": "Team Davido",
+        "slug": "team-davido",
+        "accentHex": "#7C3AED",
+        "badgeLabel": "30BG"
+      }
+    ]
+  },
+  "questionsBySide": {
+    "team-wizkid": [
+      {
+        "prompt": "What is Wizkid's full birth name?",
+        "options": [
+          "Ayodeji Adewale Balogun",
+          "Ayodeji Ibrahim Balogun",
+          "Oluwatosin Ibrahim Balogun",
+          "Ayodeji Babatunde Balogun"
+        ],
+        "correctOption": 1,
+        "explanation": "Wizkid was born Ayodeji Ibrahim Balogun on 16 July 1990 in Lagos, Nigeria.",
+        "sourceReference": "Official Biography & Discography Archive",
+        "tags": ["biography", "wizkid"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "On what date was Wizkid born in 1990?",
+        "options": [
+          "16 June 1990",
+          "24 June 1990",
+          "16 July 1990",
+          "16 August 1990"
+        ],
+        "correctOption": 2,
+        "explanation": "Wizkid was born on 16 July 1990.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["biography"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which Surulere, Lagos suburb was Wizkid born and raised?",
+        "options": [
+          "Ojuelegba",
+          "Ikeja GRA",
+          "Festac Town",
+          "Lekki Phase 1"
+        ],
+        "correctOption": 0,
+        "explanation": "Wizkid was born in Ojuelegba, Surulere, Lagos, which later inspired his hit track of the same name.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["lagos", "ojuelegba"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which secondary school in Ogun State did Wizkid attend?",
+        "options": [
+          "King's College Lagos",
+          "Baptist Academy",
+          "CMS Grammar School",
+          "Ijebu Ode Grammar School"
+        ],
+        "correctOption": 3,
+        "explanation": "Wizkid attended Ijebu Ode Grammar School before advancing his music career in Lagos.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["early-life"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the name of the church group Wizkid formed with friends at age 11?",
+        "options": [
+          "Young Stars",
+          "Glorious Five",
+          "Lagos Voices",
+          "Surulere Harmony"
+        ],
+        "correctOption": 1,
+        "explanation": "Wizkid formed the Glorious Five with church friends at age 11 and recorded a seven-track collaborative project.",
+        "sourceReference": "Factory 78 TV Interview Archive",
+        "tags": ["early-career"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which stage name did Wizkid perform under until 2006?",
+        "options": [
+          "Starboy Kid",
+          "Young Balogun",
+          "Lil Prinz",
+          "Big Wizzy"
+        ],
+        "correctOption": 2,
+        "explanation": "Before adopting Wizkid, Ayodeji Balogun went by the stage name Lil Prinz until 2006.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["early-career"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Whose Point Beat Studios did Wizkid frequent while learning from 2 Face Idibia and Sound Sultan?",
+        "options": [
+          "OJB Jezreel",
+          "Don Jazzy",
+          "Cobhams Asuquo",
+          "ID Cabasa"
+        ],
+        "correctOption": 0,
+        "explanation": "Veteran producer OJB Jezreel ran Point Beat Studios, where young Wizkid watched recording sessions for a year.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["studios", "mentorship"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Nigerian rapper did Wizkid cite as having mentored and coached him when he was 15?",
+        "options": [
+          "M.I Abaga",
+          "eLDee",
+          "Mode 9",
+          "Naeto C"
+        ],
+        "correctOption": 3,
+        "explanation": "Wizkid credited Naeto C with mentoring and coaching him around age 15.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["mentorship"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which record label co-founded by Banky W signed Wizkid in 2009?",
+        "options": [
+          "Mo' Hits Records",
+          "Empire Mates Entertainment",
+          "Chocolate City",
+          "Kennis Music"
+        ],
+        "correctOption": 1,
+        "explanation": "Wizkid signed his breakthrough deal with Banky W's Empire Mates Entertainment (E.M.E) in 2009.",
+        "sourceReference": "Empire Mates Entertainment Archive",
+        "tags": ["eme", "labels"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Wizkid's debut studio album released in June 2011?",
+        "options": [
+          "Superstar",
+          "Chosen",
+          "Lil Prinz",
+          "Empire Boy"
+        ],
+        "correctOption": 0,
+        "explanation": "Wizkid released his debut studio album Superstar on 12 June 2011 under E.M.E.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "superstar"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which track served as the January 2010 lead single for Superstar?",
+        "options": [
+          "Don't Dull",
+          "Pakurumo",
+          "Holla at Your Boy",
+          "Love My Baby"
+        ],
+        "correctOption": 2,
+        "explanation": "Holla at Your Boy arrived on 2 January 2010 as Superstar's breakout lead single.",
+        "sourceReference": "Official Discography",
+        "tags": ["singles", "superstar"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Along with the trophy, which car did Wizkid receive for winning Next Rated at The Headies 2011?",
+        "options": [
+          "Honda Accord",
+          "2012 Hyundai Sonata",
+          "Toyota Camry",
+          "Kia Optima"
+        ],
+        "correctOption": 1,
+        "explanation": "Winning Next Rated at The Headies 2011 came with a 2012 Hyundai Sonata presented by organizers.",
+        "sourceReference": "The Headies 2011 Archive",
+        "tags": ["awards", "headies"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2010 Superstar single started life as a freestyle rap?",
+        "options": [
+          "Don't Dull",
+          "Gidi Girl",
+          "Oluwa Lo Ni",
+          "Tease Me/Bad Guys"
+        ],
+        "correctOption": 3,
+        "explanation": "Tease Me/Bad Guys was originally recorded as a freestyle rap before becoming the album's second single.",
+        "sourceReference": "Official Discography",
+        "tags": ["superstar", "singles"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which pair of Nigerian universities did Wizkid attend before leaving to focus on music?",
+        "options": [
+          "Lagos State University and Lead City University",
+          "University of Lagos and Covenant University",
+          "Babcock University and University of Ibadan",
+          "Obafemi Awolowo University and LASU"
+        ],
+        "correctOption": 0,
+        "explanation": "Wizkid left Lagos State University in mid-2009 and later completed two sessions at Lead City University before departing.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["education", "early-life"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "At which Lagos venue did Wizkid host the June 2011 launch party for Superstar?",
+        "options": [
+          "National Stadium Lagos",
+          "Tafawa Balewa Square",
+          "Eko Hotel and Suites",
+          "Muson Centre"
+        ],
+        "correctOption": 2,
+        "explanation": "The Superstar album launch took place at the Expo Hall of Eko Hotel and Suites on 12 June 2011.",
+        "sourceReference": "Nigerian Entertainment Archives",
+        "tags": ["concerts", "superstar"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What record label did Wizkid found in March 2013?",
+        "options": [
+          "Surulere Sound",
+          "Starboy Entertainment",
+          "Ojuelegba Records",
+          "Lagos Global Music"
+        ],
+        "correctOption": 1,
+        "explanation": "Wizkid launched his own imprint, Starboy Entertainment, in March 2013.",
+        "sourceReference": "Official Label Archive",
+        "tags": ["starboy", "labels"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who was the first recording artist signed to Starboy Entertainment in August 2013?",
+        "options": [
+          "Mr Eazi",
+          "Terri",
+          "Skales",
+          "L.A.X"
+        ],
+        "correctOption": 3,
+        "explanation": "Wizkid signed L.A.X in August 2013 as the label's first recording act.",
+        "sourceReference": "Starboy Entertainment Archive",
+        "tags": ["starboy"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which iconic London venue did Wizkid play on 4 June 2012 during his early UK tour?",
+        "options": [
+          "Hammersmith Apollo",
+          "Wembley Stadium",
+          "Royal Albert Hall",
+          "Barbican Centre"
+        ],
+        "correctOption": 0,
+        "explanation": "Wizkid headlined London's Hammersmith Apollo on 4 June 2012.",
+        "sourceReference": "Tour History Archive",
+        "tags": ["concerts", "london"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the earlier planned title for Wizkid's self-titled 2014 second studio album, Ayo?",
+        "options": [
+          "Starboy",
+          "Surulere",
+          "Chosen",
+          "Balogun"
+        ],
+        "correctOption": 2,
+        "explanation": "Wizkid's sophomore album Ayo was initially titled Chosen prior to release.",
+        "sourceReference": "MTV Base Archive",
+        "tags": ["albums", "ayo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In what year was Wizkid's second studio album, Ayo, officially released?",
+        "options": [
+          "2013",
+          "2014",
+          "2015",
+          "2016"
+        ],
+        "correctOption": 1,
+        "explanation": "Ayo was released on 17 September 2014.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "ayo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Afrobeat musician featured on Wizkid's 2013 single 'Jaiye Jaiye'?",
+        "options": [
+          "Femi Kuti",
+          "Seun Kuti",
+          "Lagbaja",
+          "Tony Allen"
+        ],
+        "correctOption": 0,
+        "explanation": "Grammy-nominated musician Femi Kuti appeared alongside Wizkid on 'Jaiye Jaiye'.",
+        "sourceReference": "Showtime Celebrity Archive",
+        "tags": ["ayo", "collaborations"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Nigerian producer handled production for Ayo's second single 'On Top Your Matter'?",
+        "options": [
+          "Sarz",
+          "Maleek Berry",
+          "Shizzi",
+          "Del B"
+        ],
+        "correctOption": 3,
+        "explanation": "Producer Del B crafted 'On Top Your Matter', released in October 2013.",
+        "sourceReference": "Official Discography",
+        "tags": ["producers", "ayo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which two UK/Canadian stars featured on the official 2015 remix of 'Ojuelegba'?",
+        "options": [
+          "Ed Sheeran and J Cole",
+          "Drake and Skepta",
+          "Stormzy and Future",
+          "Akon and Chip"
+        ],
+        "correctOption": 1,
+        "explanation": "The official 'Ojuelegba' remix featuring Drake and Skepta premiered on OVO Sound Radio in July 2015.",
+        "sourceReference": "OVO Sound Radio Archive",
+        "tags": ["remixes", "ojuelegba"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2016 collaboration with Drake made Wizkid the first Afrobeats artist in Guinness World Records?",
+        "options": [
+          "Come Closer",
+          "Hotline Bling",
+          "One Dance",
+          "Controlla"
+        ],
+        "correctOption": 2,
+        "explanation": "'One Dance' topped charts in 15 countries including the US Billboard Hot 100 and earned Wizkid a 2018 Guinness World Records entry.",
+        "sourceReference": "Guinness World Records / Billboard Archive",
+        "tags": ["records", "billboard"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which major US label signed Wizkid to a multi-album worldwide deal in March 2017?",
+        "options": [
+          "RCA Records",
+          "Def Jam Recordings",
+          "Atlantic Records",
+          "Interscope Records"
+        ],
+        "correctOption": 0,
+        "explanation": "In March 2017, Billboard reported Wizkid had signed a multi-album global deal with Sony's RCA Records.",
+        "sourceReference": "Billboard Archive",
+        "tags": ["labels", "rca"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In what year did Wizkid release his third studio album, Sounds from the Other Side?",
+        "options": [
+          "2015",
+          "2016",
+          "2018",
+          "2017"
+        ],
+        "correctOption": 3,
+        "explanation": "Sounds from the Other Side was released on 14 July 2017 via Starboy and RCA.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "sftos"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "At what position did Sounds from the Other Side debut on the US Billboard 200 chart?",
+        "options": [
+          "45",
+          "107",
+          "18",
+          "164"
+        ],
+        "correctOption": 1,
+        "explanation": "Sounds from the Other Side debuted at number 107 on the US Billboard 200, Wizkid's first album entry on the chart.",
+        "sourceReference": "Billboard 200 Archive",
+        "tags": ["charts", "sftos"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2018 song became Wizkid's first Afrobeats single certified Gold in Canada?",
+        "options": [
+          "Fever",
+          "Fake Love",
+          "Soco",
+          "Manya"
+        ],
+        "correctOption": 2,
+        "explanation": "'Soco' (with Terri, Spotless, and Ceeza Milli) became Wizkid's first Afrobeats single certified Gold in Canada.",
+        "sourceReference": "Music Canada / Official Archive",
+        "tags": ["certifications"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "On which 2018 song from the Normani x Calvin Harris EP did Wizkid peak at #1 on Billboard World Digital Song Sales?",
+        "options": [
+          "Checklist",
+          "Slow Down",
+          "Slide",
+          "Motivation"
+        ],
+        "correctOption": 0,
+        "explanation": "Wizkid guested on Normani and Calvin Harris's 'Checklist', reaching number one on Billboard World Digital Song Sales.",
+        "sourceReference": "Billboard Charts Archive",
+        "tags": ["collaborations", "charts"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "From which 2019 Beyoncé soundtrack project was the Wizkid collaboration 'Brown Skin Girl' taken?",
+        "options": [
+          "Renaissance",
+          "The Lion King: The Gift",
+          "Lemonade",
+          "Homecoming"
+        ],
+        "correctOption": 1,
+        "explanation": "'Brown Skin Girl' appeared on Beyoncé's 2019 curated project The Lion King: The Gift.",
+        "sourceReference": "Recording Academy / Disney Archive",
+        "tags": ["grammy", "collaborations"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Grammy Award category did Wizkid win for his work on 'Brown Skin Girl'?",
+        "options": [
+          "Best Global Music Album",
+          "Best Rap/Sung Performance",
+          "Song of the Year",
+          "Best Music Video"
+        ],
+        "correctOption": 3,
+        "explanation": "Wizkid won his first Grammy Award in the Best Music Video category for Beyoncé's 'Brown Skin Girl'.",
+        "sourceReference": "The Recording Academy Archive",
+        "tags": ["grammy", "awards"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Wizkid's acclaimed fourth studio album released in October 2020?",
+        "options": [
+          "Made in Lagos",
+          "Soundman Vol. 1",
+          "More Love, Less Ego",
+          "Ayo"
+        ],
+        "correctOption": 0,
+        "explanation": "Made in Lagos was released on 30 October 2020 and reached #1 on Billboard World Albums.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "mil"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Made in Lagos single featuring Tems became the first Nigerian song to chart on the US Billboard Hot 100?",
+        "options": [
+          "Ginger",
+          "Blessed",
+          "Essence",
+          "True Love"
+        ],
+        "correctOption": 2,
+        "explanation": "'Essence' featuring Tems broke history as the first Nigerian song to reach the US Billboard Hot 100.",
+        "sourceReference": "Billboard Hot 100 Archive",
+        "tags": ["essence", "charts"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which artist joined the August 2021 remix of 'Essence', pushing it to No. 11 on the Hot 100?",
+        "options": [
+          "Shawn Mendes",
+          "Justin Bieber",
+          "Bruno Mars",
+          "The Weeknd"
+        ],
+        "correctOption": 1,
+        "explanation": "Justin Bieber featured on the August 2021 'Essence' remix, sending the track into the Hot 100 top 15 and top 10 later in its run.",
+        "sourceReference": "Billboard Hot 100 Archive",
+        "tags": ["remixes", "essence"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Why did Wizkid postpone Made in Lagos from 15 October to 30 October 2020?",
+        "options": [
+          "Label sample clearance",
+          "UK tour scheduling",
+          "Master file corruption",
+          "Nationwide End SARS protests"
+        ],
+        "correctOption": 3,
+        "explanation": "Wizkid delayed the Made in Lagos release out of respect during Nigeria's October 2020 End SARS demonstrations.",
+        "sourceReference": "Official Announcement Archive",
+        "tags": ["mil", "history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which album served as Wizkid's fifth studio release on 11 November 2022?",
+        "options": [
+          "Morayo",
+          "Sounds from the Other Side",
+          "More Love, Less Ego",
+          "Soundman Vol. 2"
+        ],
+        "correctOption": 2,
+        "explanation": "More Love, Less Ego was released on 11 November 2022.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "mlle"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which awards ceremony named Wizkid the first African winner of Artist of the Year (Africa) in November 2021?",
+        "options": [
+          "Apple Music Awards",
+          "Brit Awards",
+          "MTV VMA",
+          "MOBO Awards"
+        ],
+        "correctOption": 0,
+        "explanation": "At the 2021 Apple Music Awards, Wizkid became the first recipient of Artist of the Year (Africa).",
+        "sourceReference": "Apple Music Awards Archive",
+        "tags": ["awards"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What is the title of Wizkid's sixth studio album released on 22 November 2024 in memory of his mother?",
+        "options": [
+          "Surulere Forever",
+          "Morayo",
+          "Long Live Lagos",
+          "Jane"
+        ],
+        "correctOption": 1,
+        "explanation": "Morayo, dedicated to his late mother Jane Dolapo Morayo Balogun, arrived on 22 November 2024.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "morayo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which American R&B singer joined Wizkid on the Morayo lead single 'Piece of My Heart'?",
+        "options": [
+          "Giveon",
+          "Daniel Caesar",
+          "Frank Ocean",
+          "Brent Faiyaz"
+        ],
+        "correctOption": 3,
+        "explanation": "Wizkid teamed up with Brent Faiyaz on 'Piece of My Heart', released in October 2024.",
+        "sourceReference": "Official Discography",
+        "tags": ["morayo", "collaborations"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Wizkid's January 2026 collaborative EP with Asake?",
+        "options": [
+          "Real, Vol. 1",
+          "Lagos Boys",
+          "MMS Deluxe",
+          "Starboy x YBNL"
+        ],
+        "correctOption": 0,
+        "explanation": "Released on 23 January 2026, Real, Vol. 1 is a joint EP by Wizkid and Asake featuring 'Jogodo' and 'Turbulence'.",
+        "sourceReference": "Official Discography",
+        "tags": ["ep", "asake"],
+        "reviewStatus": "approved"
+      }
+    ],
+    "team-davido": [
+      {
+        "prompt": "What is Davido's full birth name?",
+        "options": [
+          "David Adedeji Adeleke",
+          "David Oluwafemi Adeleke",
+          "David Adebayo Adeleke",
+          "David Babatunde Adeleke"
+        ],
+        "correctOption": 0,
+        "explanation": "Davido was born David Adedeji Adeleke on 21 November 1992.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["biography", "davido"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which U.S. city was Davido born before being raised in Lagos?",
+        "options": [
+          "Houston, Texas",
+          "Chicago, Illinois",
+          "Atlanta, Georgia",
+          "Newark, New Jersey"
+        ],
+        "correctOption": 2,
+        "explanation": "Davido was born in Atlanta, Georgia, United States, and spent much of his upbringing in Lagos.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["biography"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "When was Davido born?",
+        "options": [
+          "16 July 1992",
+          "21 November 1992",
+          "14 October 1991",
+          "31 March 1993"
+        ],
+        "correctOption": 1,
+        "explanation": "Davido was born on November 21, 1992.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["biography"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Alabama university did Davido attend to study business administration before dropping out to make music?",
+        "options": [
+          "Morehouse College",
+          "Howard University",
+          "Alabama State University",
+          "Oakwood University"
+        ],
+        "correctOption": 3,
+        "explanation": "At age 16, Davido attended Oakwood University in Alabama, where he began producing beats before pursuing music full time.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["education", "early-life"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which group did Davido form with his cousins B-Red and Sina Rambo while at Oakwood?",
+        "options": [
+          "KB International",
+          "HKN Gang",
+          "30BG Crew",
+          "Atlanta Knights"
+        ],
+        "correctOption": 0,
+        "explanation": "Davido formed KB International with cousins B-Red and Sina Rambo before going solo.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["early-career"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "From which Nigerian private university did Davido graduate with a music degree in July 2015?",
+        "options": [
+          "Covenant University",
+          "Igbinedion University",
+          "Babcock University",
+          "Afe Babalola University"
+        ],
+        "correctOption": 2,
+        "explanation": "Davido returned to Nigeria and graduated in music from Babcock University in July 2015.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["education"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which secondary school in Lagos did Davido attend?",
+        "options": [
+          "Greensprings School",
+          "British International School",
+          "Corona Secondary School",
+          "Atlantic Hall"
+        ],
+        "correctOption": 1,
+        "explanation": "Davido attended the British International School in Victoria Island, Lagos.",
+        "sourceReference": "Official Biography Archive",
+        "tags": ["early-life"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Davido's debut studio album released in 2012?",
+        "options": [
+          "The Baddest",
+          "Dami Duro",
+          "Son of Mercy",
+          "Omo Baba Olowo"
+        ],
+        "correctOption": 3,
+        "explanation": "Davido released his debut album Omo Baba Olowo (O.B.O.) in 2012.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "obo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which May 2011 song featuring Naeto C served as Omo Baba Olowo's lead single?",
+        "options": [
+          "Back When",
+          "Ekuro",
+          "All of You",
+          "Overseas"
+        ],
+        "correctOption": 0,
+        "explanation": "The Naeto C-assisted track 'Back When' premiered in May 2011 as Davido's first commercial single.",
+        "sourceReference": "Official Discography",
+        "tags": ["singles", "obo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2011 breakout song co-produced by Davido and Shizzi catapulted Davido to national stardom?",
+        "options": [
+          "Gbon Gbon",
+          "Feel Alright",
+          "Dami Duro",
+          "Gobe"
+        ],
+        "correctOption": 2,
+        "explanation": "Released in October 2011 with its music video arriving in January 2012, 'Dami Duro' became Davido's signature breakout hit.",
+        "sourceReference": "NotJustOk / Official Discography",
+        "tags": ["dami-duro", "obo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who directed the 2011 music video for Davido's debut single 'Back When'?",
+        "options": [
+          "TG Omori",
+          "Clarence Peters",
+          "Sesan Ogunro",
+          "Unlimited L.A."
+        ],
+        "correctOption": 1,
+        "explanation": "Clarence Peters directed the music video for 'Back When', uploaded in May 2011.",
+        "sourceReference": "Video Credits Archive",
+        "tags": ["videos", "obo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which major category did Davido win at The Headies 2012?",
+        "options": [
+          "Artiste of the Year",
+          "Best Vocal Performance",
+          "Lyricist on the Roll",
+          "Next Rated"
+        ],
+        "correctOption": 3,
+        "explanation": "Davido took home the coveted Next Rated award at The Headies 2012.",
+        "sourceReference": "The Headies 2012 Archive",
+        "tags": ["awards", "headies"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which category did Omo Baba Olowo win at The Headies 2013?",
+        "options": [
+          "Best R&B/Pop Album",
+          "Best Hip-Hop Album",
+          "Best Collabo",
+          "Recording of the Year"
+        ],
+        "correctOption": 0,
+        "explanation": "Omo Baba Olowo won Best R&B/Pop Album at The Headies 2013.",
+        "sourceReference": "The Headies 2013 Archive",
+        "tags": ["awards", "obo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which frequent collaborator produced Davido's 2013 hits 'Gobe' and 'One of a Kind'?",
+        "options": [
+          "Masterkraft",
+          "Young John",
+          "Shizzi",
+          "Legendury Beatz"
+        ],
+        "correctOption": 2,
+        "explanation": "Hitmaker Shizzi produced both 'Gobe' and 'One of a Kind' in 2013.",
+        "sourceReference": "Official Credits Archive",
+        "tags": ["producers", "shizzi"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who produced Davido's chart-topping February 2014 romantic hit 'Aye'?",
+        "options": [
+          "Tekno",
+          "T-Spize",
+          "Kiddominant",
+          "Pheelz"
+        ],
+        "correctOption": 1,
+        "explanation": "'Aye' was produced by T-Spize and accompanied by a village love-story video directed by Clarence Peters.",
+        "sourceReference": "Official Discography",
+        "tags": ["producers", "aye"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "With which South African duo did Davido collaborate on 'Tchelete (Goodlife)' in 2014?",
+        "options": [
+          "Mi Casa",
+          "Black Motion",
+          "Uhuru",
+          "Mafikizolo"
+        ],
+        "correctOption": 3,
+        "explanation": "Davido teamed up with South African duo Mafikizolo for 'Tchelete (Goodlife)', produced by Oskido and Shizzi.",
+        "sourceReference": "Official Discography",
+        "tags": ["collaborations"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which American hip-hop artist appeared on Davido's June 2015 single 'Fans Mi'?",
+        "options": [
+          "Meek Mill",
+          "Trey Songz",
+          "Akon",
+          "Wale"
+        ],
+        "correctOption": 0,
+        "explanation": "Davido featured Philadelphia rapper Meek Mill on the June 2015 trap single 'Fans Mi'.",
+        "sourceReference": "Official Discography",
+        "tags": ["collaborations"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Davido's heavily teased 2015 album that was postponed due to his Sony Music deal?",
+        "options": [
+          "30 Billion",
+          "Lagos Gold",
+          "The Baddest",
+          "Son of Mercy"
+        ],
+        "correctOption": 2,
+        "explanation": "Davido had completed plans for The Baddest before major-label distribution talks and his 2016 Sony deal shifted his schedule.",
+        "sourceReference": "Pulse Nigeria / Official Archive",
+        "tags": ["albums"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What five-track EP featuring Simi, Tinashe, and Nasty C did Davido release in October 2016?",
+        "options": [
+          "O.B.O. Returns",
+          "Son of Mercy",
+          "A Good Time EP",
+          "Gbagbe Oshi"
+        ],
+        "correctOption": 1,
+        "explanation": "Son of Mercy, Davido's 2016 EP under Sony/RCA, included guest appearances from Simi, Tinashe, and Nasty C.",
+        "sourceReference": "Official Discography",
+        "tags": ["ep", "son-of-mercy"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What record label did Davido establish in 2016, signing acts like Mayorkun, Dremo, and Peruzzi?",
+        "options": [
+          "HKN Entertainment",
+          "OBO Global",
+          "Adeleke Sound",
+          "Davido Music Worldwide"
+        ],
+        "correctOption": 3,
+        "explanation": "Davido launched Davido Music Worldwide (DMW) in 2016 following his Sony signing.",
+        "sourceReference": "Official Label Archive",
+        "tags": ["dmw", "labels"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which global music company announced a landmark recording deal with Davido in January 2016?",
+        "options": [
+          "Sony Music",
+          "Universal Music",
+          "Warner Music",
+          "Empire Distribution"
+        ],
+        "correctOption": 0,
+        "explanation": "Davido signed with Sony Music in January 2016, later pairing with RCA Records in July 2016.",
+        "sourceReference": "Press Release Archive",
+        "tags": ["labels"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Nigerian singer-producer produced and co-wrote Davido's 2017 smash 'If'?",
+        "options": [
+          "Shizzi",
+          "GospelOnDeBeatz",
+          "Tekno",
+          "Don Jazzy"
+        ],
+        "correctOption": 2,
+        "explanation": "Tekno produced and wrote the 2017 breakout hit 'If' for Davido.",
+        "sourceReference": "OkayAfrica / Headies 2018 Archive",
+        "tags": ["if", "producers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which country did RISA certify Davido's 2017 single 'If' Diamond?",
+        "options": [
+          "United Kingdom",
+          "South Africa",
+          "Ghana",
+          "Kenya"
+        ],
+        "correctOption": 1,
+        "explanation": "The Recording Industry of South Africa (RISA) certified 'If' diamond for 200,000 unit shipments.",
+        "sourceReference": "RISA Archive",
+        "tags": ["certifications", "if"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which June 2017 Davido single sampling Kojo Funds broke records as the longest-charting Nigerian pop song on Billboard at the time?",
+        "options": [
+          "Assurance",
+          "Pere",
+          "Like Dat",
+          "Fall"
+        ],
+        "correctOption": 3,
+        "explanation": "'Fall' sampled Kojo Funds' 'Dun Talking' and set a longevity benchmark on US Billboard charts in early 2019.",
+        "sourceReference": "Billboard / Pitchfork Archive",
+        "tags": ["fall", "charts"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who directed the viral music video for Davido's hit single 'Fall'?",
+        "options": [
+          "Daps",
+          "Meji Alabi",
+          "Clarence Peters",
+          "Director Q"
+        ],
+        "correctOption": 0,
+        "explanation": "Nigerian-British director Daps directed the 'Fall' music video, which surpassed 274 million YouTube views.",
+        "sourceReference": "Video Credits Archive",
+        "tags": ["fall", "videos"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Fresh VDM-produced single did Davido release on 10 November 2017?",
+        "options": [
+          "Nwa Baby",
+          "Wonder Woman",
+          "Fia",
+          "Blow My Mind"
+        ],
+        "correctOption": 2,
+        "explanation": "'Fia', described as a neo-highlife track produced by Fresh VDM, dropped on 10 November 2017.",
+        "sourceReference": "Native Magazine Archive",
+        "tags": ["singles", "fia"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which British-Jamaican rapper featured on the March 2018 official remix of 'Fia'?",
+        "options": [
+          "Ms Banks",
+          "Stefflon Don",
+          "Little Simz",
+          "Nadia Rose"
+        ],
+        "correctOption": 1,
+        "explanation": "Stefflon Don joined Davido on the March 2018 remix of 'Fia'.",
+        "sourceReference": "Official Discography",
+        "tags": ["remixes", "fia"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which April 2018 love song did Davido release to coincide with Chioma's 23rd birthday?",
+        "options": [
+          "1 Milli",
+          "Ada",
+          "Flora My Flawa",
+          "Assurance"
+        ],
+        "correctOption": 3,
+        "explanation": "Davido released 'Assurance' on 30 April 2018, dedicated to Chioma Rowland for her 23rd birthday.",
+        "sourceReference": "Native Magazine Archive",
+        "tags": ["singles", "assurance"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which major London venue did Davido sell out in January 2019, where Idris Elba introduced him on stage?",
+        "options": [
+          "The O2 Arena",
+          "Brixton Academy",
+          "Tottenham Hotspur Stadium",
+          "Eventim Apollo"
+        ],
+        "correctOption": 0,
+        "explanation": "In January 2019, Davido headlined a sold-out show at London's O2 Arena introduced by actor Idris Elba.",
+        "sourceReference": "The Guardian Concert Review",
+        "tags": ["concerts", "london"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Davido's second studio album released in November 2019?",
+        "options": [
+          "A Better Time",
+          "30BG Classics",
+          "A Good Time",
+          "Timeless"
+        ],
+        "correctOption": 2,
+        "explanation": "Recorded largely in Atlanta, A Good Time was released on 22 November 2019 and surpassed 1 billion digital streams in 2020.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "a-good-time"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Jamaican dancehall star featured on Davido's 2019 hit 'Risky'?",
+        "options": [
+          "Vybz Kartel",
+          "Popcaan",
+          "Chronixx",
+          "Sean Paul"
+        ],
+        "correctOption": 1,
+        "explanation": "Popcaan teamed up with Davido on 'Risky', with a Top Boy-inspired music video directed by Meji Alabi.",
+        "sourceReference": "Official Discography",
+        "tags": ["collaborations", "a-good-time"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Chris Brown collaboration from A Good Time amassed 1 million YouTube views in 11 hours?",
+        "options": [
+          "Shopping Spree",
+          "Sensational",
+          "Lower Body",
+          "Blow My Mind"
+        ],
+        "correctOption": 3,
+        "explanation": "The Shizzi-produced 'Blow My Mind' featuring Chris Brown broke Nigerian first-24-hour YouTube view records upon release.",
+        "sourceReference": "Official Archive",
+        "tags": ["collaborations", "videos"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What is the title of Davido's third studio album featuring Nicki Minaj, Nas, and Lil Baby, released in November 2020?",
+        "options": [
+          "A Better Time",
+          "Son of Mercy",
+          "A Good Time",
+          "5ive"
+        ],
+        "correctOption": 0,
+        "explanation": "Davido released his third studio album A Better Time on 13 November 2020.",
+        "sourceReference": "Official Discography",
+        "tags": ["albums", "a-better-time"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Dammy Twitch-produced September 2020 hit served as the lead anthem for A Better Time?",
+        "options": [
+          "Jowo",
+          "La La",
+          "FEM",
+          "Holy Ground"
+        ],
+        "correctOption": 2,
+        "explanation": "'FEM' arrived in September 2020 and became a massive chart and cultural anthem.",
+        "sourceReference": "Official Discography",
+        "tags": ["singles", "fem"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "On which US late-night television program did Davido perform a medley of 'D&G' and 'Fall' in July 2020?",
+        "options": [
+          "Jimmy Kimmel Live!",
+          "The Tonight Show Starring Jimmy Fallon",
+          "The Late Show with Stephen Colbert",
+          "Late Night with Seth Meyers"
+        ],
+        "correctOption": 1,
+        "explanation": "Davido appeared on The Tonight Show Starring Jimmy Fallon in July 2020 to perform 'D&G' and 'Fall'.",
+        "sourceReference": "NBC / Show Archive",
+        "tags": ["tv", "performances"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What annual music festival did Davido launch at Atlanta's State Farm Arena in November 2022?",
+        "options": [
+          "Afro Nation Atlanta",
+          "DMW Soundfest",
+          "Lagos to ATL",
+          "Are We African Yet (A.W.A.Y)"
+        ],
+        "correctOption": 3,
+        "explanation": "Davido hosted his inaugural Are We African Yet (A.W.A.Y) festival at State Farm Arena in Atlanta on 18 November 2022.",
+        "sourceReference": "Festival Archive",
+        "tags": ["festivals", "atlanta"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was Davido's fourth studio album released on 31 March 2023, whose title was suggested by Don Jazzy?",
+        "options": [
+          "Timeless",
+          "A Better Time",
+          "5ive",
+          "Oriadé"
+        ],
+        "correctOption": 0,
+        "explanation": "Davido released Timeless on 31 March 2023, earning three Grammy nominations at the 66th Annual Grammy Awards.",
+        "sourceReference": "CNN / Recording Academy Archive",
+        "tags": ["albums", "timeless"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which American rapper appeared on the August 2023 remix of Davido's hit single 'Unavailable'?",
+        "options": [
+          "Cardi B",
+          "Ice Spice",
+          "Latto",
+          "Glorilla"
+        ],
+        "correctOption": 2,
+        "explanation": "Latto featured on the official August 2023 remix of 'Unavailable' originally with Musa Keys.",
+        "sourceReference": "Official Discography",
+        "tags": ["timeless", "remixes"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What record company did Davido establish in partnership with UnitedMasters in April 2024?",
+        "options": [
+          "DMW Global",
+          "Nine+ Records",
+          "OBO Entertainment",
+          "30BG Sound"
+        ],
+        "correctOption": 1,
+        "explanation": "In April 2024, Davido partnered with UnitedMasters to launch Nine+ Records.",
+        "sourceReference": "Billboard / UnitedMasters Archive",
+        "tags": ["labels"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Davido's fifth studio album released on 18 April 2025 featuring 'Awuke' and 'Funds'?",
+        "options": [
+          "Timeless Deluxe",
+          "Oriadé",
+          "A Better Time II",
+          "5ive"
+        ],
+        "correctOption": 3,
+        "explanation": "Davido released his fifth studio album, 5ive, on 18 April 2025.",
+        "sourceReference": "Rolling Stone / Official Discography",
+        "tags": ["albums", "5ive"],
+        "reviewStatus": "approved"
+      }
+    ]
+  }
+}
