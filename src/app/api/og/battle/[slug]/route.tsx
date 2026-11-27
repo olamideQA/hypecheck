@@ -26,24 +26,50 @@ export async function GET(
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#090c12",
-          color: "#f8fafc",
-          padding: "56px",
-          fontFamily: "sans-serif",
+          background: "#F4EFE4",
+          color: "#141414",
+          padding: "48px",
+          border: "8px solid #141414",
+          fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 28, fontWeight: 700, color: "#38bdf8" }}>
-            {brandConfig.appName}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: "3px solid #141414",
+            paddingBottom: "20px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+            <div
+              style={{
+                display: "flex",
+                background: "#141414",
+                color: "#F4EFE4",
+                padding: "6px 14px",
+                fontSize: 20,
+                fontWeight: 700,
+                fontFamily: "monospace",
+              }}
+            >
+              NO.01
+            </div>
+            <div style={{ display: "flex", fontSize: 32, fontWeight: 900 }}>
+              {brandConfig.appName}
+            </div>
           </div>
+
           <div
             style={{
               display: "flex",
-              fontSize: 20,
+              fontSize: 18,
+              fontFamily: "monospace",
+              fontWeight: 700,
               textTransform: "uppercase",
-              color: "#94a3b8",
-              border: "1px solid rgba(255,255,255,0.18)",
-              borderRadius: 999,
+              border: "2px solid #141414",
+              background: "#FFFDF8",
               padding: "8px 18px",
             }}
           >
@@ -51,38 +77,48 @@ export async function GET(
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-          <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.1 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
+          <div style={{ display: "flex", fontSize: 66, fontWeight: 900, lineHeight: 1.05 }}>
             {battle.title}
           </div>
-          <div style={{ display: "flex", gap: "20px", alignItems: "center", marginTop: "8px" }}>
+          <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 gap: "12px",
-                background: "#121722",
-                borderLeft: `8px solid ${s1.accentHex}`,
+                background: "#FFFDF8",
+                border: "3px solid #141414",
+                borderLeft: `10px solid ${s1.accentHex}`,
                 padding: "16px 28px",
-                borderRadius: "14px",
                 fontSize: 30,
-                fontWeight: 700,
+                fontWeight: 800,
               }}
             >
               {s1.name}
             </div>
-            <div style={{ fontSize: 26, color: "#94a3b8", fontWeight: 700 }}>VS</div>
+            <div
+              style={{
+                display: "flex",
+                fontSize: 26,
+                fontStyle: "italic",
+                color: "#575045",
+                fontWeight: 700,
+              }}
+            >
+              vs.
+            </div>
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 gap: "12px",
-                background: "#121722",
-                borderLeft: `8px solid ${s2.accentHex}`,
+                background: "#FFFDF8",
+                border: "3px solid #141414",
+                borderLeft: `10px solid ${s2.accentHex}`,
                 padding: "16px 28px",
-                borderRadius: "14px",
                 fontSize: 30,
-                fontWeight: 700,
+                fontWeight: 800,
               }}
             >
               {s2.name}
@@ -90,8 +126,22 @@ export async function GET(
           </div>
         </div>
 
-        <div style={{ fontSize: 24, color: "#cbd5e1" }}>
-          5 Questions • 50 Points Max • Choose Your Side & Compete
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            borderTop: "2px solid #141414",
+            paddingTop: "18px",
+            fontSize: 20,
+            fontFamily: "monospace",
+            fontWeight: 700,
+            color: "#3F3A31",
+          }}
+        >
+          <div style={{ display: "flex" }}>
+            5 QUESTIONS • 50 POINTS MAX • EQUAL-WEIGHT LEDGER
+          </div>
+          <div style={{ display: "flex", color: "#0369A1" }}>PICK YOUR SIDE →</div>
         </div>
       </div>
     ),

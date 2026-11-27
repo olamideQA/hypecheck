@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Check, Lock, Play, ShieldAlert } from "lucide-react";
+import { getContrastInk } from "@/lib/color-contrast";
 import type { Battle } from "@/types/domain";
 
 interface BattleArenaClientProps {
@@ -36,7 +37,6 @@ export function BattleArenaClient({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Log battle visit / referred visit cleanly once per mount.
     void fetch("/api/analytics/visit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -101,19 +101,28 @@ export function BattleArenaClient({
   }
 
   return (
-    <section className="space-y-4 rounded-2xl border border-white/10 bg-[#121722] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base font-bold text-white">
-          {lockedSideId ? "Your Locked Side" : "Choose Your Side"}
-        </h2>
+    <section className="card-editorial space-y-5 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] pb-3">
+        <div>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#575045]">
+            {lockedSideId ? "Active Allegiance" : "Step 01 • Side Commitment"}
+          </p>
+          <h2 className="font-editorial text-xl font-bold text-[#141414]">
+            {lockedSideId ? "Your Locked Camp" : "Choose Your Side"}
+          </h2>
+        </div>
         {isAuthenticated && (
-          <span className="rounded-full border border-white/15 bg-[#090c12] px-3 py-1 font-mono text-xs text-slate-300">
-            Attempts today: {attemptsCompletedToday}/{dailyLimit}
+          <span className="border border-[#141414] bg-[#F4EFE4] px-3 py-1 font-mono text-xs font-bold text-[#141414]">
+            RUNS TODAY: {attemptsCompletedToday}/{dailyLimit}
           </span>
         )}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Select battle side">
+      <div
+        className="grid gap-4 sm:grid-cols-2"
+        role="radiogroup"
+        aria-label="Select battle side"
+      >
         {battle.sides.map((side) => {
           const isSelected = chosenSide.id === side.id;
           const isLockedThisSide = lockedSideId === side.id;
@@ -129,70 +138,88 @@ export function BattleArenaClient({
               onClick={() => {
                 if (!lockedSideId) setSelectedSideId(side.id);
               }}
-              className={`relative flex min-h-[84px] flex-col justify-between rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 ${
+              className={`relative flex min-h-[108px] flex-col justify-between border-2 border-[#141414] p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414] ${
                 isSelected
-                  ? "border-white bg-white/10 shadow-sm"
-                  : "border-white/10 bg-[#090c12] hover:border-white/25"
+                  ? "bg-[#FFFDF8] shadow-[4px_4px_0_#141414]"
+                  : "bg-[#EBE4D5]/75 hover:bg-[#FFFDF8]"
               } ${isDisabled ? "cursor-not-allowed opacity-45" : ""}`}
               style={{
-                borderLeftWidth: "5px",
-                borderLeftColor: side.accentHex,
+                borderTopWidth: "7px",
+                borderTopColor: side.accentHex,
               }}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold uppercase text-slate-400">
+                <span
+                  className="inline-block border border-[#141414] px-2 py-0.5 font-mono text-[11px] font-bold uppercase"
+                  style={{
+                    backgroundColor: side.accentHex,
+                    color: getContrastInk(side.accentHex),
+                  }}
+                >
                   {side.badgeLabel}
                 </span>
                 {isLockedThisSide ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                  <span className="inline-flex items-center gap-1 border border-[#141414] bg-[#FEF3C7] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-[#92400E]">
                     <Lock className="h-3 w-3" aria-hidden="true" />
                     Locked
                   </span>
                 ) : isSelected ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/20 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">
+                  <span className="inline-flex items-center gap-1 border border-[#141414] bg-[#141414] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-[#F4EFE4]">
                     <Check className="h-3 w-3" aria-hidden="true" />
                     Selected
                   </span>
                 ) : (
-                  <span className="text-[11px] text-slate-500">Tap to pick</span>
+                  <span className="font-mono text-[11px] uppercase text-[#575045]">
+                    Tap to pick
+                  </span>
                 )}
               </div>
-              <span className="mt-2 text-lg font-bold text-white">{side.name}</span>
+              <span className="font-editorial mt-3 text-2xl font-black text-[#141414]">
+                {side.name}
+              </span>
             </button>
           );
         })}
       </div>
 
-      <div className="rounded-xl border border-white/10 bg-[#090c12] p-4 text-xs leading-relaxed text-slate-300">
-        <p className="font-semibold text-white">Rules before you play</p>
-        <p className="mt-1">{battle.rulesSummary}</p>
-        <p className="mt-2 text-slate-400">
+      <div className="border-2 border-[#141414]/25 bg-[#F4EFE4]/80 p-4 text-xs leading-relaxed text-[#3F3A31]">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141414]">
+          Rules Before You Play
+        </p>
+        <p className="mt-1.5">{battle.rulesSummary}</p>
+        <p className="mt-2 text-[#575045]">
           Daily limit resets at midnight in{" "}
-          <code className="rounded bg-white/10 px-1 py-0.5 text-[11px]">
+          <code className="border border-[#141414]/25 bg-[#FFFDF8] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
             {battle.limitTimezone}
           </code>
           .{" "}
-          <Link href="/rules" className="text-sky-400 underline">
+          <Link href="/rules" className="font-semibold text-[#0369A1] underline">
             Full scoring rules
           </Link>
         </p>
       </div>
 
       {isBanned && (
-        <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-400/30 bg-red-500/10 p-3.5 text-sm text-red-200">
+        <div
+          role="alert"
+          className="flex items-start gap-2 border-2 border-[#B91C1C] bg-[#FEE2E2] p-3.5 text-sm font-medium text-[#7F1D1D]"
+        >
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Your account is suspended from competitive attempts.</span>
         </div>
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl border border-red-400/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-200">
+        <p
+          role="alert"
+          className="border-2 border-[#B91C1C] bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-[#7F1D1D]"
+        >
           {error}
         </p>
       )}
 
       {isAuthenticated && !activeAttemptId && remainingToday === 0 ? (
-        <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 text-sm text-amber-100">
+        <div className="border-2 border-[#B45309] bg-[#FEF3C7] p-4 text-sm font-medium text-[#78350F]">
           You have completed all {dailyLimit} competitive attempts for today. Come back
           after midnight ({battle.limitTimezone}) or check the live standings below.
         </div>
@@ -201,7 +228,18 @@ export function BattleArenaClient({
           type="button"
           disabled={starting || isBanned}
           onClick={handlePrimaryClick}
-          className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-sky-500 px-5 text-base font-bold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-editorial inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 px-6 font-mono text-xs font-bold uppercase tracking-widest disabled:cursor-not-allowed disabled:opacity-60"
+          style={
+            isAuthenticated
+              ? {
+                  backgroundColor: chosenSide.accentHex,
+                  color: getContrastInk(chosenSide.accentHex),
+                }
+              : {
+                  backgroundColor: "#141414",
+                  color: "#F4EFE4",
+                }
+          }
         >
           <Play className="h-4 w-4 fill-current" aria-hidden="true" />
           <span>
@@ -223,26 +261,30 @@ export function BattleArenaClient({
           role="dialog"
           aria-modal="true"
           aria-labelledby="side-lock-title"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-4 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#141414]/70 p-4 backdrop-blur-[1px] sm:items-center"
         >
-          <div className="w-full max-w-md space-y-4 rounded-2xl border border-white/15 bg-[#121722] p-5 shadow-2xl">
-            <div className="flex items-center gap-2 text-amber-300">
-              <Lock className="h-5 w-5" aria-hidden="true" />
-              <h3 id="side-lock-title" className="text-lg font-bold text-white">
+          <div className="card-editorial w-full max-w-md space-y-4 p-6">
+            <div className="flex items-center gap-2 border-b-2 border-[#141414] pb-3 text-[#141414]">
+              <Lock className="h-5 w-5 text-[#B45309]" aria-hidden="true" />
+              <h3 id="side-lock-title" className="font-editorial text-xl font-black">
                 Confirm Side Lock: {chosenSide.name}
               </h3>
             </div>
-            <p className="text-sm leading-relaxed text-slate-300">
-              Once your first competitive attempt starts, your side is{" "}
-              <strong className="text-white">locked to {chosenSide.name}</strong>{" "}
+            <p className="text-sm leading-relaxed text-[#3F3A31]">
+              Once your first competitive attempt starts, your allegiance is{" "}
+              <strong className="text-[#141414]">locked to {chosenSide.name}</strong>{" "}
               for this entire battle. You will answer 5 questions worth 10 points each.
             </p>
-            <div className="flex flex-col gap-2 sm:flex-row-reverse">
+            <div className="flex flex-col gap-2.5 sm:flex-row-reverse">
               <button
                 type="button"
                 disabled={starting}
                 onClick={beginOrResume}
-                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-sky-500 px-4 text-sm font-bold text-slate-950 hover:bg-sky-400 disabled:opacity-60"
+                className="btn-editorial-sm inline-flex min-h-[48px] flex-1 items-center justify-center px-4 font-mono text-xs font-bold uppercase tracking-wider disabled:opacity-60"
+                style={{
+                  backgroundColor: chosenSide.accentHex,
+                  color: getContrastInk(chosenSide.accentHex),
+                }}
               >
                 {starting ? "Starting..." : `Lock ${chosenSide.name} & Play`}
               </button>
@@ -250,7 +292,7 @@ export function BattleArenaClient({
                 type="button"
                 disabled={starting}
                 onClick={() => setConfirmOpen(false)}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/15 px-4 text-sm font-semibold text-slate-200 hover:bg-white/10"
+                className="btn-editorial-sm inline-flex min-h-[48px] items-center justify-center bg-[#F4EFE4] px-4 font-mono text-xs font-bold uppercase tracking-wider text-[#141414] hover:bg-[#EBE4D5]"
               >
                 Cancel
               </button>

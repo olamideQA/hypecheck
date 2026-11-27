@@ -42,7 +42,7 @@ export default function PlayBattlePage(props: {
 }) {
   return (
     <Suspense
-      fallback={<div className="h-96 w-full animate-pulse rounded-2xl bg-white/5" />}
+      fallback={<div className="card-editorial h-96 w-full animate-pulse bg-[#EBE4D5]" />}
     >
       <PlayGate params={props.params} />
     </Suspense>

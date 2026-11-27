@@ -14,8 +14,8 @@ export function CapacitorBridge() {
       return;
     }
 
-    void StatusBar.setStyle({ style: Style.Dark }).catch(() => undefined);
-    void StatusBar.setBackgroundColor({ color: "#090c12" }).catch(() => undefined);
+    void StatusBar.setStyle({ style: Style.Light }).catch(() => undefined);
+    void StatusBar.setBackgroundColor({ color: "#F4EFE4" }).catch(() => undefined);
 
     const urlHandlePromise = App.addListener("appUrlOpen", (event) => {
       try {

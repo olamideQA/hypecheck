@@ -47,12 +47,12 @@ const config: CapacitorConfig = {
   },
   android: {
     allowMixedContent: false,
-    backgroundColor: "#090c12",
+    backgroundColor: "#F4EFE4",
   },
   plugins: {
     StatusBar: {
-      style: "DARK",
-      backgroundColor: "#090c12",
+      style: "LIGHT",
+      backgroundColor: "#F4EFE4",
     },
   },
 };

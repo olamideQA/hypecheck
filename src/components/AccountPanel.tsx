@@ -57,32 +57,35 @@ export function AccountPanel({
   return (
     <div className="space-y-6">
       {profile.status === "banned" && (
-        <div role="alert" className="rounded-xl border border-red-400/40 bg-red-500/15 p-4 text-sm text-red-100">
+        <div
+          role="alert"
+          className="border-2 border-[#B91C1C] bg-[#FEE2E2] p-4 text-sm font-medium text-[#7F1D1D]"
+        >
           Your account is currently suspended from competitive play. Contact support if
           you believe this is an error.
         </div>
       )}
 
-      <form
-        onSubmit={handleSave}
-        className="space-y-4 rounded-2xl border border-white/10 bg-[#121722] p-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+      <form onSubmit={handleSave} className="card-editorial space-y-4 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] pb-3">
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#575045]">
               Private Account
             </p>
-            <p className="text-sm font-medium text-slate-200">
+            <p className="text-sm font-bold text-[#141414]">
               {email ?? "Authenticated player"}
             </p>
           </div>
-          <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs text-slate-300">
+          <span className="border border-[#141414] bg-[#EBE4D5] px-3 py-1 font-mono text-xs font-bold text-[#141414]">
             ID: {profile.id.slice(0, 8)}
           </span>
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="display-name" className="block text-sm font-medium text-slate-200">
+          <label
+            htmlFor="display-name"
+            className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
+          >
             Public Leaderboard Name
           </label>
           <input
@@ -94,20 +97,26 @@ export function AccountPanel({
             disabled={profile.status !== "active"}
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
-            className="min-h-[48px] w-full rounded-xl border border-white/15 bg-[#090c12] px-3.5 text-sm text-white focus:border-sky-400 focus:outline-none disabled:opacity-50"
+            className="min-h-[48px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3.5 text-sm text-[#141414] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1] disabled:opacity-50"
           />
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#575045]">
             2–32 characters. Only your display name and battle scores appear publicly.
           </p>
         </div>
 
         {message && (
-          <p role="status" className="rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
+          <p
+            role="status"
+            className="border-2 border-[#15803D] bg-[#DCFCE7] px-3.5 py-2 text-sm font-medium text-[#14532D]"
+          >
             {message}
           </p>
         )}
         {error && (
-          <p role="alert" className="rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+          <p
+            role="alert"
+            className="border-2 border-[#B91C1C] bg-[#FEE2E2] px-3.5 py-2 text-sm font-medium text-[#7F1D1D]"
+          >
             {error}
           </p>
         )}
@@ -116,7 +125,7 @@ export function AccountPanel({
           <button
             type="submit"
             disabled={saving || profile.status !== "active"}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-sky-500 px-4 text-sm font-bold text-slate-950 transition hover:bg-sky-400 disabled:opacity-60"
+            className="btn-editorial-sm inline-flex min-h-[46px] flex-1 items-center justify-center bg-[#141414] px-4 font-mono text-xs font-bold uppercase tracking-wider text-[#F4EFE4] hover:bg-[#0369A1] disabled:opacity-60"
           >
             {saving ? "Saving..." : "Save Display Name"}
           </button>
@@ -124,7 +133,7 @@ export function AccountPanel({
             type="button"
             disabled={signingOut}
             onClick={handleSignOut}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+            className="btn-editorial-sm inline-flex min-h-[46px] items-center justify-center bg-[#FFFDF8] px-5 font-mono text-xs font-bold uppercase tracking-wider text-[#141414] hover:bg-[#EBE4D5]"
           >
             {signingOut ? "Signing out..." : "Sign out"}
           </button>

@@ -5,6 +5,7 @@ import { BattleArenaClient } from "@/components/BattleArenaClient";
 import { StandingsSection } from "@/components/StandingsSection";
 import { brandConfig } from "@/config/brand";
 import { getCurrentAuthUser } from "@/lib/auth";
+import { splitEditorialVsTitle } from "@/lib/color-contrast";
 import {
   getBattleStandingsServer,
   getPublishedBattleBySlug,
@@ -77,16 +78,29 @@ async function BattleContent({
       ? query.ref.trim().slice(0, 64)
       : null;
 
+  const parts = splitEditorialVsTitle(battle.title);
+
   return (
-    <div className="space-y-6">
-      <header className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-wider text-sky-400">
-          {battle.category} Rivalry
-        </p>
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-          {battle.title}
+    <div className="space-y-8">
+      <header className="space-y-3 border-b-2 border-[#141414] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-[#575045]">
+          <span className="border border-[#141414] bg-[#FFFDF8] px-2 py-0.5 text-[#0369A1]">
+            {battle.category} Rivalry
+          </span>
+          <span>5 Questions • 50 Pts Max</span>
+        </div>
+        <h1 className="font-editorial text-3xl font-black tracking-tight text-[#141414] sm:text-5xl">
+          {parts.hasVs ? (
+            <>
+              {parts.left}{" "}
+              <span className="font-normal italic text-[#575045]">vs.</span>{" "}
+              {parts.right}
+            </>
+          ) : (
+            battle.title
+          )}
         </h1>
-        <p className="text-sm leading-relaxed text-slate-300">
+        <p className="max-w-2xl text-sm leading-relaxed text-[#3F3A31] sm:text-base">
           {battle.description}
         </p>
       </header>
@@ -115,8 +129,8 @@ export default function BattlePage(props: {
     <Suspense
       fallback={
         <div className="space-y-4">
-          <div className="h-24 animate-pulse rounded-2xl bg-white/5" />
-          <div className="h-64 animate-pulse rounded-2xl bg-white/5" />
+          <div className="card-editorial h-28 animate-pulse bg-[#EBE4D5]" />
+          <div className="card-editorial h-64 animate-pulse bg-[#EBE4D5]" />
         </div>
       }
     >

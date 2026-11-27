@@ -14,43 +14,62 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #090c12;
-        color: #f8fafc;
-        font-family: system-ui, -apple-system, sans-serif;
+        background: #f4efe4;
+        background-image:
+          linear-gradient(rgba(20, 20, 20, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(20, 20, 20, 0.04) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: #141414;
+        font-family: Georgia, "Times New Roman", serif;
         padding: 24px;
         text-align: center;
       }
       .card {
         max-width: 360px;
-        background: #121722;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 18px;
+        background: #fffdf8;
+        border: 2px solid #141414;
+        box-shadow: 5px 5px 0 #141414;
         padding: 28px 22px;
       }
+      .tag {
+        display: inline-block;
+        font-family: monospace;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        border: 1px solid #141414;
+        padding: 3px 8px;
+        margin-bottom: 12px;
+      }
       h1 {
-        font-size: 20px;
+        font-size: 24px;
         margin: 0 0 10px;
       }
       p {
+        font-family: system-ui, -apple-system, sans-serif;
         font-size: 14px;
         line-height: 1.5;
-        color: #94a3b8;
+        color: #575045;
         margin: 0 0 20px;
       }
       button {
         width: 100%;
         min-height: 48px;
-        border: 0;
-        border-radius: 12px;
-        background: #38bdf8;
-        color: #090c12;
+        border: 2px solid #141414;
+        box-shadow: 3px 3px 0 #141414;
+        background: #141414;
+        color: #f4efe4;
         font-weight: 700;
-        font-size: 14px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        cursor: pointer;
       }
     </style>
   </head>
   <body>
     <main class="card">
+      <div class="tag">Edition Offline</div>
       <h1>You&apos;re Offline</h1>
       <p>
         Trivia scoring and live battle standings require an active connection.

@@ -17,9 +17,11 @@ async function AdminGate() {
 
   if (ctx.profile.role !== "admin" || ctx.profile.status !== "active") {
     return (
-      <div className="rounded-2xl border border-red-400/30 bg-red-500/10 p-6 text-sm text-red-100">
-        <h1 className="text-lg font-bold">403 — Administrator Access Required</h1>
-        <p className="mt-1 text-red-200/80">
+      <div className="card-editorial border-[#B91C1C] bg-[#FEE2E2] p-6 text-sm text-[#7F1D1D]">
+        <h1 className="font-editorial text-xl font-black">
+          403 — Administrator Access Required
+        </h1>
+        <p className="mt-1">
           Your account does not have active administrator permissions.
         </p>
       </div>
@@ -28,11 +30,14 @@ async function AdminGate() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-white">
-          Editorial & Competition Admin
+      <header className="space-y-1.5 border-b-2 border-[#141414] pb-4">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#575045]">
+          Editorial Newsroom
+        </p>
+        <h1 className="font-editorial text-3xl font-black tracking-tight text-[#141414]">
+          Editorial &amp; Competition Admin
         </h1>
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-[#3F3A31]">
           Review questions, enforce publication thresholds, moderate reports, and inspect
           competition metrics.
         </p>
@@ -45,7 +50,9 @@ async function AdminGate() {
 export default function AdminPage() {
   return (
     <Suspense
-      fallback={<div className="h-72 w-full animate-pulse rounded-2xl bg-white/5" />}
+      fallback={
+        <div className="card-editorial h-72 w-full animate-pulse bg-[#EBE4D5]" />
+      }
     >
       <AdminGate />
     </Suspense>

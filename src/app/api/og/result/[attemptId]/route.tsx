@@ -34,38 +34,69 @@ export async function GET(
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#090c12",
-          color: "#f8fafc",
-          padding: "56px",
-          borderTop: `12px solid ${card.sideAccentHex}`,
-          fontFamily: "sans-serif",
+          background: "#F4EFE4",
+          color: "#141414",
+          padding: "48px",
+          border: "8px solid #141414",
+          borderTop: `16px solid ${card.sideAccentHex}`,
+          fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: "#38bdf8" }}>
-            {`${brandConfig.appName} • Verified Result`}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: "3px solid #141414",
+            paddingBottom: "20px",
+          }}
+        >
+          <div style={{ display: "flex", fontSize: 28, fontWeight: 900 }}>
+            {`${brandConfig.appName} • Verified Edition`}
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: 20,
-              color: card.isOfficial ? "#34d399" : "#fbbf24",
-              border: "1px solid rgba(255,255,255,0.18)",
-              borderRadius: 999,
+              fontSize: 18,
+              fontFamily: "monospace",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              color: card.isOfficial ? "#15803D" : "#92400E",
+              background: card.isOfficial ? "#DCFCE7" : "#FEF3C7",
+              border: "2px solid #141414",
               padding: "8px 18px",
             }}
           >
-            {card.isOfficial ? "Official Battle" : "Provisional Standings"}
+            {card.isOfficial ? "Official Standings" : "Provisional Standings"}
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "740px" }}>
-            <div style={{ display: "flex", fontSize: 28, color: "#94a3b8" }}>{card.battleTitle}</div>
-            <div style={{ display: "flex", fontSize: 54, fontWeight: 800, lineHeight: 1.1 }}>
+            <div
+              style={{
+                display: "flex",
+                fontSize: 22,
+                fontFamily: "monospace",
+                textTransform: "uppercase",
+                color: "#575045",
+              }}
+            >
+              {card.battleTitle}
+            </div>
+            <div style={{ display: "flex", fontSize: 56, fontWeight: 900, lineHeight: 1.08 }}>
               {card.playerDisplayName}
             </div>
-            <div style={{ display: "flex", fontSize: 32, fontWeight: 700, color: card.sideAccentHex }}>
+            <div
+              style={{
+                display: "flex",
+                fontSize: 26,
+                fontFamily: "monospace",
+                fontWeight: 700,
+                borderLeft: `8px solid ${card.sideAccentHex}`,
+                paddingLeft: "14px",
+              }}
+            >
               {`${card.sideName} (${card.sideBadge})`}
             </div>
           </div>
@@ -76,23 +107,33 @@ export async function GET(
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              background: "#121722",
-              border: `3px solid ${card.sideAccentHex}`,
-              borderRadius: "24px",
+              background: "#FFFDF8",
+              border: "4px solid #141414",
               padding: "32px 44px",
             }}
           >
-            <div style={{ display: "flex", fontSize: 82, fontWeight: 900, lineHeight: 1 }}>
+            <div style={{ display: "flex", fontSize: 82, fontWeight: 900, lineHeight: 1, fontFamily: "monospace" }}>
               {String(card.score)}
             </div>
-            <div style={{ display: "flex", fontSize: 26, color: "#94a3b8", marginTop: "6px" }}>
-              {`out of ${card.maxScore}`}
+            <div style={{ display: "flex", fontSize: 22, fontFamily: "monospace", color: "#575045", marginTop: "8px" }}>
+              {`OUT OF ${card.maxScore}`}
             </div>
           </div>
         </div>
 
-        <div style={{ fontSize: 22, color: "#cbd5e1" }}>
-          Server-verified trivia score • Can you beat it?
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            borderTop: "2px solid #141414",
+            paddingTop: "16px",
+            fontSize: 20,
+            fontFamily: "monospace",
+            color: "#3F3A31",
+          }}
+        >
+          <div style={{ display: "flex" }}>SERVER-VERIFIED TRIVIA RESULT</div>
+          <div style={{ display: "flex", color: "#0369A1" }}>CAN YOU BEAT THIS SCORE?</div>
         </div>
       </div>
     ),

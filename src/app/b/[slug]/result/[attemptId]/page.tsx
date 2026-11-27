@@ -99,36 +99,38 @@ async function ResultContent({
       <ShareResultCard card={card} referralCode={referralCode} />
 
       {ownerAttempt && (
-        <section className="space-y-4 rounded-2xl border border-white/10 bg-[#121722] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-white">Your Answer Breakdown</h2>
-            <span className="font-mono text-xs text-slate-300">
-              Remaining today: {Math.max(0, ownerAttempt.dailyLimit - ownerAttempt.attemptsCompletedToday)} / {ownerAttempt.dailyLimit}
+        <section className="card-editorial space-y-4 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] pb-3">
+            <h2 className="font-editorial text-xl font-bold text-[#141414]">
+              Your Answer Breakdown
+            </h2>
+            <span className="border border-[#141414] bg-[#F4EFE4] px-2.5 py-0.5 font-mono text-xs font-bold text-[#141414]">
+              REMAINING TODAY: {Math.max(0, ownerAttempt.dailyLimit - ownerAttempt.attemptsCompletedToday)} / {ownerAttempt.dailyLimit}
             </span>
           </div>
           <ul className="space-y-3">
             {ownerAttempt.questions.map((q) => (
               <li
                 key={q.order}
-                className="space-y-1.5 rounded-xl border border-white/10 bg-[#090c12] p-4 text-sm"
+                className="space-y-1.5 border-2 border-[#141414]/25 bg-[#F4EFE4]/60 p-4 text-sm"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <p className="font-medium text-white">
+                  <p className="font-bold text-[#141414]">
                     {q.order}. {q.prompt}
                   </p>
                   {q.isCorrect ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-label="Correct" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" aria-label="Correct" />
                   ) : (
-                    <XCircle className="h-4 w-4 shrink-0 text-rose-400" aria-label="Incorrect" />
+                    <XCircle className="h-4 w-4 shrink-0 text-[#B91C1C]" aria-label="Incorrect" />
                   )}
                 </div>
                 {q.correctOption !== null && (
-                  <p className="text-xs text-emerald-300">
+                  <p className="font-mono text-xs font-semibold text-[#15803D]">
                     Correct answer: {q.options[q.correctOption]}
                   </p>
                 )}
                 {q.explanation && (
-                  <p className="text-xs text-slate-400">{q.explanation}</p>
+                  <p className="text-xs leading-relaxed text-[#575045]">{q.explanation}</p>
                 )}
               </li>
             ))}
@@ -138,7 +140,7 @@ async function ResultContent({
 
       <Link
         href={`/b/${card.battleSlug}?ref=${encodeURIComponent(referralCode)}`}
-        className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-bold text-white transition hover:bg-white/10"
+        className="btn-editorial-sm inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-[#FFFDF8] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#141414] hover:bg-[#EBE4D5]"
       >
         <span>
           {ownerAttempt ? "Back to Battle & Standings" : "Join This Battle & Pick a Side"}
@@ -154,7 +156,7 @@ export default function ResultPage(props: {
 }) {
   return (
     <Suspense
-      fallback={<div className="h-80 w-full animate-pulse rounded-2xl bg-white/5" />}
+      fallback={<div className="card-editorial h-80 w-full animate-pulse bg-[#EBE4D5]" />}
     >
       <ResultContent params={props.params} />
     </Suspense>

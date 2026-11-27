@@ -43,50 +43,56 @@ async function AccountContent() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-white">
+      <header className="space-y-1.5 border-b-2 border-[#141414] pb-4">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#575045]">
+          Competitor Record
+        </p>
+        <h1 className="font-editorial text-3xl font-black tracking-tight text-[#141414]">
           Your Player Profile
         </h1>
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-[#3F3A31]">
           Update your display name and review your verified competitive attempts.
         </p>
       </header>
 
       <AccountPanel profile={ctx.profile} email={ctx.email} />
 
-      <section className="space-y-3 rounded-2xl border border-white/10 bg-[#121722] p-5">
-        <h2 className="text-base font-semibold text-white">
-          Recent Competitive Attempts
-        </h2>
+      <section className="card-editorial space-y-4 p-5 sm:p-6">
+        <div className="flex items-center justify-between border-b-2 border-[#141414] pb-3">
+          <h2 className="font-editorial text-xl font-bold text-[#141414]">
+            Recent Competitive Attempts
+          </h2>
+          <span className="font-mono text-xs text-[#575045]">{rows.length} logged</span>
+        </div>
         {rows.length === 0 ? (
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-[#575045]">
             No competitive attempts recorded yet. Join a published battle to post
             your first score.
           </p>
         ) : (
-          <ul className="divide-y divide-white/10">
+          <ul className="divide-y divide-[#141414]/20">
             {rows.map((item) => (
               <li
                 key={item.id}
-                className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 py-3.5 text-sm"
               >
                 <div>
-                  <p className="font-medium text-white">
+                  <p className="font-bold text-[#141414]">
                     {item.battles?.title ?? "Battle"}
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="font-mono text-xs text-[#575045]">
                     Side: {item.battle_sides?.name ?? "Locked"} • {item.day_bucket} •{" "}
-                    <span className="capitalize">{item.status.replace("_", " ")}</span>
+                    <span className="uppercase">{item.status.replace("_", " ")}</span>
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-base font-bold text-sky-400">
+                  <span className="font-mono text-base font-black text-[#141414] tabular-ledger">
                     {item.score}/50
                   </span>
                   {item.status === "completed" && item.battles?.slug && (
                     <Link
                       href={`/b/${item.battles.slug}/result/${item.id}`}
-                      className="rounded-lg border border-white/15 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-white/10"
+                      className="btn-editorial-sm bg-[#FFFDF8] px-3 py-1 font-mono text-xs font-bold uppercase text-[#141414] hover:bg-[#EBE4D5]"
                     >
                       Result
                     </Link>
@@ -105,7 +111,7 @@ export default function AccountPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-64 w-full animate-pulse rounded-2xl bg-white/5" />
+        <div className="card-editorial h-64 w-full animate-pulse bg-[#EBE4D5]" />
       }
     >
       <AccountContent />

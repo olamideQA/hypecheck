@@ -60,6 +60,9 @@ interface AdminMetrics {
 
 type AdminTab = "battles" | "questions" | "reports" | "metrics";
 
+const INPUT_CLASS =
+  "min-h-[44px] border-2 border-[#141414] bg-[#FFFDF8] px-3 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]";
+
 export function AdminConsole() {
   const [tab, setTab] = useState<AdminTab>("battles");
   const [battles, setBattles] = useState<AdminBattle[]>([]);
@@ -72,7 +75,6 @@ export function AdminConsole() {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Create battle form state
   const [newTitle, setNewTitle] = useState("");
   const [newSlug, setNewSlug] = useState("");
   const [newCategory, setNewCategory] = useState<"football" | "music">("football");
@@ -81,7 +83,6 @@ export function AdminConsole() {
   const [side2Name, setSide2Name] = useState("");
   const [side2Badge, setSide2Badge] = useState("");
 
-  // Add single question state
   const [qSideId, setQSideId] = useState("");
   const [qPrompt, setQPrompt] = useState("");
   const [qOpts, setQOpts] = useState<[string, string, string, string]>(["", "", "", ""]);
@@ -210,13 +211,13 @@ export function AdminConsole() {
         side1: {
           name: side1Name,
           slug: side1Name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-          accentHex: "#0EA5E9",
+          accentHex: "#0369A1",
           badgeLabel: side1Badge,
         },
         side2: {
           name: side2Name,
           slug: side2Name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-          accentHex: "#F43F5E",
+          accentHex: "#BE123C",
           badgeLabel: side2Badge,
         },
       }),
@@ -321,14 +322,16 @@ export function AdminConsole() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2 rounded-xl border border-white/10 bg-[#121722] p-1.5">
+      <div className="flex flex-wrap gap-1.5 border-2 border-[#141414] bg-[#EBE4D5] p-1.5">
         {(["battles", "questions", "reports", "metrics"] as const).map((t) => (
           <button
             key={t}
             type="button"
             onClick={() => setTab(t)}
-            className={`min-h-[40px] flex-1 rounded-lg px-3 text-sm font-semibold capitalize transition ${
-              tab === t ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white"
+            className={`min-h-[40px] flex-1 px-3 font-mono text-xs font-bold uppercase tracking-wider transition ${
+              tab === t
+                ? "bg-[#141414] text-[#F4EFE4]"
+                : "text-[#575045] hover:text-[#141414]"
             }`}
           >
             {t}
@@ -337,61 +340,66 @@ export function AdminConsole() {
       </div>
 
       {statusMsg && (
-        <p role="status" className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-200">
+        <p
+          role="status"
+          className="border-2 border-[#15803D] bg-[#DCFCE7] px-4 py-2.5 text-sm font-medium text-[#14532D]"
+        >
           {statusMsg}
         </p>
       )}
       {error && (
-        <p role="alert" className="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">
+        <p
+          role="alert"
+          className="border-2 border-[#B91C1C] bg-[#FEE2E2] px-4 py-2.5 text-sm font-medium text-[#7F1D1D]"
+        >
           {error}
         </p>
       )}
 
       {loading ? (
-        <div className="h-40 animate-pulse rounded-2xl bg-white/5" />
+        <div className="card-editorial h-40 animate-pulse bg-[#EBE4D5]" />
       ) : tab === "battles" ? (
         <div className="space-y-6">
-          <div className="space-y-3">
+          <div className="space-y-4">
             {battles.length === 0 ? (
-              <p className="rounded-xl border border-white/10 bg-[#121722] p-5 text-sm text-slate-400">
+              <p className="card-editorial p-5 text-sm text-[#575045]">
                 No battles created yet. Create your first draft battle below or seed
                 the editorial launch dataset.
               </p>
             ) : (
               battles.map((b) => (
-                <div
-                  key={b.id}
-                  className="space-y-3 rounded-2xl border border-white/10 bg-[#121722] p-5"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
+                <div key={b.id} className="card-editorial space-y-4 p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#141414]/20 pb-3">
                     <div>
-                      <p className="text-xs uppercase tracking-wider text-slate-400">
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#575045]">
                         {b.category} • /{b.slug}
                       </p>
-                      <h2 className="text-lg font-bold text-white">{b.title}</h2>
+                      <h2 className="font-editorial text-xl font-black text-[#141414]">
+                        {b.title}
+                      </h2>
                     </div>
-                    <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase text-sky-300">
+                    <span className="border border-[#141414] bg-[#EBE4D5] px-3 py-1 font-mono text-xs font-bold uppercase text-[#141414]">
                       {b.status}
                     </span>
                   </div>
 
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     {b.battle_sides.map((s) => {
                       const counts = questionCounts[`${b.id}:${s.id}`] ?? {};
                       const publishedCount = counts.published ?? 0;
                       return (
                         <div
                           key={s.id}
-                          className="rounded-xl border border-white/10 bg-[#090c12] p-3 text-xs"
+                          className="border-2 border-[#141414]/25 bg-[#F4EFE4] p-3 text-xs"
                         >
-                          <p className="font-semibold text-white">{s.name}</p>
-                          <p className="mt-1 text-slate-400">
+                          <p className="font-bold text-[#141414]">{s.name}</p>
+                          <p className="mt-1 font-mono text-[#575045]">
                             Published questions:{" "}
                             <span
                               className={
                                 publishedCount >= 40
-                                  ? "font-bold text-emerald-400"
-                                  : "font-bold text-amber-400"
+                                  ? "font-bold text-[#15803D]"
+                                  : "font-bold text-[#B45309]"
                               }
                             >
                               {publishedCount}/40
@@ -406,21 +414,21 @@ export function AdminConsole() {
                     <button
                       type="button"
                       onClick={() => handleBattleStatus(b.id, "published")}
-                      className="min-h-[40px] rounded-lg bg-emerald-500 px-3.5 text-xs font-bold text-slate-950 hover:bg-emerald-400"
+                      className="btn-editorial-sm min-h-[40px] bg-[#15803D] px-4 font-mono text-xs font-bold uppercase text-white"
                     >
                       Publish
                     </button>
                     <button
                       type="button"
                       onClick={() => handleBattleStatus(b.id, "draft")}
-                      className="min-h-[40px] rounded-lg border border-white/15 px-3.5 text-xs font-semibold text-slate-200 hover:bg-white/10"
+                      className="btn-editorial-sm min-h-[40px] bg-[#FFFDF8] px-4 font-mono text-xs font-bold uppercase text-[#141414] hover:bg-[#EBE4D5]"
                     >
                       Unpublish (Draft)
                     </button>
                     <button
                       type="button"
                       onClick={() => handleBattleStatus(b.id, "archived")}
-                      className="min-h-[40px] rounded-lg border border-white/15 px-3.5 text-xs font-semibold text-slate-400 hover:bg-white/10"
+                      className="btn-editorial-sm min-h-[40px] bg-[#EBE4D5] px-4 font-mono text-xs font-bold uppercase text-[#575045]"
                     >
                       Archive
                     </button>
@@ -430,30 +438,29 @@ export function AdminConsole() {
             )}
           </div>
 
-          <form
-            onSubmit={handleCreateBattle}
-            className="space-y-4 rounded-2xl border border-white/10 bg-[#121722] p-5"
-          >
-            <h3 className="text-base font-semibold text-white">Create Draft Battle</h3>
+          <form onSubmit={handleCreateBattle} className="card-editorial space-y-4 p-5">
+            <h3 className="font-editorial text-lg font-bold text-[#141414]">
+              Create Draft Battle
+            </h3>
             <div className="grid gap-3 sm:grid-cols-3">
               <input
                 required
                 placeholder="Title (e.g. Wizkid vs Davido)"
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={INPUT_CLASS}
               />
               <input
                 required
                 placeholder="slug (e.g. wizkid-vs-davido)"
                 value={newSlug}
                 onChange={(e) => setNewSlug(e.target.value)}
-                className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={INPUT_CLASS}
               />
               <select
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value as "football" | "music")}
-                className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={INPUT_CLASS}
               >
                 <option value="football">Football</option>
                 <option value="music">Music</option>
@@ -465,33 +472,33 @@ export function AdminConsole() {
                 placeholder="Side 1 Name"
                 value={side1Name}
                 onChange={(e) => setSide1Name(e.target.value)}
-                className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={INPUT_CLASS}
               />
               <input
                 required
                 placeholder="Side 1 Badge"
                 value={side1Badge}
                 onChange={(e) => setSide1Badge(e.target.value)}
-                className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={INPUT_CLASS}
               />
               <input
                 required
                 placeholder="Side 2 Name"
                 value={side2Name}
                 onChange={(e) => setSide2Name(e.target.value)}
-                className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={INPUT_CLASS}
               />
               <input
                 required
                 placeholder="Side 2 Badge"
                 value={side2Badge}
                 onChange={(e) => setSide2Badge(e.target.value)}
-                className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={INPUT_CLASS}
               />
             </div>
             <button
               type="submit"
-              className="min-h-[44px] rounded-xl bg-sky-500 px-5 text-sm font-bold text-slate-950 hover:bg-sky-400"
+              className="btn-editorial-sm min-h-[44px] bg-[#141414] px-5 font-mono text-xs font-bold uppercase tracking-wider text-[#F4EFE4] hover:bg-[#0369A1]"
             >
               Create Battle
             </button>
@@ -503,7 +510,7 @@ export function AdminConsole() {
             <select
               value={selectedBattleId}
               onChange={(e) => setSelectedBattleId(e.target.value)}
-              className="min-h-[44px] rounded-lg border border-white/15 bg-[#121722] px-3 text-sm text-white"
+              className={INPUT_CLASS}
             >
               {battles.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -514,15 +521,14 @@ export function AdminConsole() {
           </div>
 
           {activeBattle && (
-            <form
-              onSubmit={handleCreateQuestion}
-              className="space-y-3 rounded-2xl border border-white/10 bg-[#121722] p-5"
-            >
-              <h3 className="text-base font-semibold text-white">Add Reviewed Question</h3>
+            <form onSubmit={handleCreateQuestion} className="card-editorial space-y-3 p-5">
+              <h3 className="font-editorial text-lg font-bold text-[#141414]">
+                Add Reviewed Question
+              </h3>
               <select
                 value={qSideId}
                 onChange={(e) => setQSideId(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={`${INPUT_CLASS} w-full`}
               >
                 {activeBattle.battle_sides.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -535,7 +541,7 @@ export function AdminConsole() {
                 placeholder="Factual question prompt..."
                 value={qPrompt}
                 onChange={(e) => setQPrompt(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={`${INPUT_CLASS} w-full`}
               />
               <div className="grid gap-2 sm:grid-cols-2">
                 {qOpts.map((opt, idx) => (
@@ -549,7 +555,7 @@ export function AdminConsole() {
                       next[idx] = e.target.value;
                       setQOpts(next);
                     }}
-                    className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                    className={INPUT_CLASS}
                   />
                 ))}
               </div>
@@ -557,7 +563,7 @@ export function AdminConsole() {
                 <select
                   value={qCorrect}
                   onChange={(e) => setQCorrect(Number(e.target.value))}
-                  className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                  className={INPUT_CLASS}
                 >
                   <option value={0}>Correct: Option 1</option>
                   <option value={1}>Correct: Option 2</option>
@@ -566,10 +572,10 @@ export function AdminConsole() {
                 </select>
                 <input
                   required
-                  placeholder="Source citation (e.g. FIFA Official Archive)"
+                  placeholder="Source citation (e.g. Official Chart Archive)"
                   value={qSource}
                   onChange={(e) => setQSource(e.target.value)}
-                  className="min-h-[44px] rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white sm:col-span-2"
+                  className={`${INPUT_CLASS} sm:col-span-2`}
                 />
               </div>
               <input
@@ -577,11 +583,11 @@ export function AdminConsole() {
                 placeholder="Brief factual explanation shown after answer..."
                 value={qExplanation}
                 onChange={(e) => setQExplanation(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white"
+                className={`${INPUT_CLASS} w-full`}
               />
               <button
                 type="submit"
-                className="min-h-[44px] rounded-xl bg-sky-500 px-5 text-sm font-bold text-slate-950 hover:bg-sky-400"
+                className="btn-editorial-sm min-h-[44px] bg-[#141414] px-5 font-mono text-xs font-bold uppercase tracking-wider text-[#F4EFE4] hover:bg-[#0369A1]"
               >
                 Submit for Review
               </button>
@@ -590,32 +596,31 @@ export function AdminConsole() {
 
           <div className="space-y-3">
             {questions.map((q) => (
-              <div
-                key={q.id}
-                className="space-y-2 rounded-xl border border-white/10 bg-[#121722] p-4 text-sm"
-              >
+              <div key={q.id} className="card-editorial-sm space-y-2 p-4 text-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs font-semibold uppercase text-sky-300">
+                  <span className="border border-[#141414] bg-[#EBE4D5] px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-[#141414]">
                     {q.reviewStatus}
                   </span>
-                  <span className="text-xs text-slate-400">Source: {q.sourceReference}</span>
+                  <span className="font-mono text-xs text-[#575045]">
+                    Source: {q.sourceReference}
+                  </span>
                 </div>
-                <p className="font-medium text-white">{q.prompt}</p>
+                <p className="font-bold text-[#141414]">{q.prompt}</p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {q.reviewStatus !== "published" && (
                     <button
                       type="button"
                       onClick={() => handleQuestionTransition(q.id, "published")}
-                      className="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-slate-950"
+                      className="btn-editorial-sm bg-[#15803D] px-3 py-1.5 font-mono text-xs font-bold uppercase text-white"
                     >
-                      Approve & Publish
+                      Approve &amp; Publish
                     </button>
                   )}
                   {q.reviewStatus !== "retired" && (
                     <button
                       type="button"
                       onClick={() => handleQuestionTransition(q.id, "retired")}
-                      className="rounded-lg border border-red-400/30 px-3 py-1.5 text-xs font-semibold text-red-300"
+                      className="btn-editorial-sm bg-[#FEE2E2] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#B91C1C]"
                     >
                       Retire
                     </button>
@@ -628,38 +633,37 @@ export function AdminConsole() {
       ) : tab === "reports" ? (
         <div className="space-y-3">
           {reports.length === 0 ? (
-            <p className="rounded-xl border border-white/10 bg-[#121722] p-5 text-sm text-slate-400">
+            <p className="card-editorial p-5 text-sm text-[#575045]">
               No reports in the moderation queue.
             </p>
           ) : (
             reports.map((r) => (
-              <div
-                key={r.id}
-                className="space-y-2 rounded-xl border border-white/10 bg-[#121722] p-4 text-sm"
-              >
+              <div key={r.id} className="card-editorial-sm space-y-2 p-4 text-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-white">{r.reason}</span>
-                  <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs uppercase text-amber-300">
+                  <span className="font-bold text-[#141414]">{r.reason}</span>
+                  <span className="border border-[#141414] bg-[#FEF3C7] px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-[#92400E]">
                     {r.status}
                   </span>
                 </div>
-                <p className="text-slate-300">{r.details}</p>
+                <p className="text-[#3F3A31]">{r.details}</p>
                 {r.contact_email && (
-                  <p className="text-xs text-slate-400">Contact: {r.contact_email}</p>
+                  <p className="font-mono text-xs text-[#575045]">
+                    Contact: {r.contact_email}
+                  </p>
                 )}
                 {r.status === "open" && (
                   <div className="flex gap-2 pt-2">
                     <button
                       type="button"
                       onClick={() => handleResolveReport(r.id, "resolved")}
-                      className="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-slate-950"
+                      className="btn-editorial-sm bg-[#15803D] px-3 py-1.5 font-mono text-xs font-bold uppercase text-white"
                     >
                       Resolve
                     </button>
                     <button
                       type="button"
                       onClick={() => handleResolveReport(r.id, "dismissed")}
-                      className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-slate-300"
+                      className="btn-editorial-sm bg-[#FFFDF8] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#141414]"
                     >
                       Dismiss
                     </button>
@@ -672,51 +676,61 @@ export function AdminConsole() {
       ) : (
         <div className="space-y-6">
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-[#121722] p-4">
-              <p className="text-xs text-slate-400">Total Attempts</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-white">
+            <div className="card-editorial-sm p-4">
+              <p className="font-mono text-xs uppercase text-[#575045]">Total Attempts</p>
+              <p className="mt-1 font-mono text-2xl font-black text-[#141414] tabular-ledger">
                 {metrics?.totalAttempts ?? 0}
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-[#121722] p-4">
-              <p className="text-xs text-slate-400">Completed Attempts</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-emerald-400">
+            <div className="card-editorial-sm p-4">
+              <p className="font-mono text-xs uppercase text-[#575045]">
+                Completed Attempts
+              </p>
+              <p className="mt-1 font-mono text-2xl font-black text-[#15803D] tabular-ledger">
                 {metrics?.completedAttempts ?? 0}
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-[#121722] p-4">
-              <p className="text-xs text-slate-400">Completion Rate</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-sky-400">
+            <div className="card-editorial-sm p-4">
+              <p className="font-mono text-xs uppercase text-[#575045]">
+                Completion Rate
+              </p>
+              <p className="mt-1 font-mono text-2xl font-black text-[#0369A1] tabular-ledger">
                 {metrics?.completionRate ?? 0}%
               </p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#121722] p-5">
-            <h3 className="mb-3 text-sm font-semibold text-white">Funnel Events</h3>
+          <div className="card-editorial p-5">
+            <h3 className="font-editorial mb-3 text-base font-bold text-[#141414]">
+              Funnel Events
+            </h3>
             <div className="grid gap-2 sm:grid-cols-2">
               {Object.entries(metrics?.eventCounts ?? {}).map(([event, count]) => (
                 <div
                   key={event}
-                  className="flex items-center justify-between rounded-lg bg-[#090c12] px-3 py-2 text-xs"
+                  className="flex items-center justify-between border border-[#141414]/25 bg-[#F4EFE4] px-3 py-2 text-xs"
                 >
-                  <span className="font-mono text-slate-300">{event}</span>
-                  <span className="font-mono font-bold text-white">{count}</span>
+                  <span className="font-mono text-[#3F3A31]">{event}</span>
+                  <span className="font-mono font-bold text-[#141414]">{count}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#121722] p-5">
-            <h3 className="mb-3 text-sm font-semibold text-white">Audit Log</h3>
+          <div className="card-editorial p-5">
+            <h3 className="font-editorial mb-3 text-base font-bold text-[#141414]">
+              Audit Log
+            </h3>
             <div className="space-y-2 text-xs">
               {(metrics?.auditLogs ?? []).map((log) => (
                 <div
                   key={log.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#090c12] px-3 py-2"
+                  className="flex flex-wrap items-center justify-between gap-2 border border-[#141414]/25 bg-[#F4EFE4] px-3 py-2"
                 >
-                  <span className="font-mono text-sky-300">{log.action}</span>
-                  <span className="text-slate-400">
+                  <span className="font-mono font-bold text-[#0369A1]">
+                    {log.action}
+                  </span>
+                  <span className="font-mono text-[#575045]">
                     {log.target_table}:{log.target_id.slice(0, 8)}
                   </span>
                 </div>

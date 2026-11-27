@@ -31,20 +31,27 @@ async function AuthGate({
   }
 
   return (
-    <div className="mx-auto w-full max-w-md space-y-5">
-      <div className="space-y-1.5">
-        <h1 className="text-2xl font-bold tracking-tight text-white">
+    <div className="mx-auto w-full max-w-md space-y-5 py-2">
+      <div className="space-y-2 border-b-2 border-[#141414] pb-4">
+        <span className="inline-block border border-[#141414] bg-[#FFFDF8] px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0369A1]">
+          Competitor Credential
+        </span>
+        <h1 className="font-editorial text-3xl font-black tracking-tight text-[#141414]">
           Sign in to {brandConfig.appName}
         </h1>
-        <p className="text-sm text-slate-300">
-          An account keeps side locking, daily attempt limits, and rankings fair.
-          Your email is never shown publicly.
+        <p className="text-sm leading-relaxed text-[#3F3A31]">
+          Create a player pass in seconds to lock your side, record verified scores,
+          and climb the standings. Your email stays strictly private.
         </p>
       </div>
 
       {params.error === "callback_failed" && (
-        <p role="alert" className="rounded-xl border border-red-400/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-200">
-          Login link expired or could not be verified. Please request a fresh code.
+        <p
+          role="alert"
+          className="border-2 border-[#B91C1C] bg-[#FEE2E2] px-4 py-3 text-sm font-medium text-[#7F1D1D]"
+        >
+          Login link expired or could not be verified. Please request a fresh code or use
+          password sign-in.
         </p>
       )}
 
@@ -59,7 +66,7 @@ export default function AuthPage(props: {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto h-72 w-full max-w-md animate-pulse rounded-2xl bg-white/5" />
+        <div className="card-editorial mx-auto h-72 w-full max-w-md animate-pulse bg-[#EBE4D5]" />
       }
     >
       <AuthGate searchParams={props.searchParams} />

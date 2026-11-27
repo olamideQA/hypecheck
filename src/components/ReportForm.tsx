@@ -49,16 +49,16 @@ export function ReportForm() {
 
   if (submittedId) {
     return (
-      <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-5 text-sm text-emerald-200">
-        <p className="font-semibold">Report received</p>
-        <p className="mt-1 text-emerald-100/80">
-          Reference ID: <code className="font-mono">{submittedId}</code>. Our team
+      <div className="card-editorial border-[#15803D] bg-[#DCFCE7] p-6 text-sm text-[#14532D]">
+        <p className="font-editorial text-lg font-bold">Report received</p>
+        <p className="mt-1">
+          Reference ID: <code className="font-mono font-bold">{submittedId}</code>. Our team
           reviews question corrections, abuse reports, and rights notices promptly.
         </p>
         <button
           type="button"
           onClick={() => setSubmittedId(null)}
-          className="mt-4 inline-flex min-h-[44px] items-center rounded-lg border border-emerald-400/40 px-4 text-sm font-medium text-emerald-100 hover:bg-emerald-500/20"
+          className="btn-editorial-sm mt-4 inline-flex min-h-[44px] items-center bg-[#FFFDF8] px-4 font-mono text-xs font-bold uppercase text-[#141414]"
         >
           Submit another report
         </button>
@@ -67,19 +67,19 @@ export function ReportForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-4 rounded-xl border border-white/10 bg-[#121722] p-5"
-    >
+    <form onSubmit={handleSubmit} className="card-editorial space-y-4 p-5 sm:p-6">
       <div className="space-y-1.5">
-        <label htmlFor="report-reason" className="block text-sm font-medium text-slate-200">
+        <label
+          htmlFor="report-reason"
+          className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
+        >
           Category
         </label>
         <select
           id="report-reason"
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white focus:border-sky-400 focus:outline-none"
+          className="min-h-[46px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3 text-sm text-[#141414] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
         >
           {REPORT_REASONS.map((r) => (
             <option key={r} value={r}>
@@ -90,7 +90,10 @@ export function ReportForm() {
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="report-email" className="block text-sm font-medium text-slate-200">
+        <label
+          htmlFor="report-email"
+          className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
+        >
           Contact email (required if not signed in)
         </label>
         <input
@@ -99,12 +102,15 @@ export function ReportForm() {
           value={contactEmail}
           onChange={(e) => setContactEmail(e.target.value)}
           placeholder="you@example.com"
-          className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#090c12] px-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+          className="min-h-[46px] w-full border-2 border-[#141414] bg-[#FFFDF8] px-3 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
         />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="report-details" className="block text-sm font-medium text-slate-200">
+        <label
+          htmlFor="report-details"
+          className="block font-mono text-xs font-bold uppercase tracking-wider text-[#141414]"
+        >
           Details
         </label>
         <textarea
@@ -116,12 +122,15 @@ export function ReportForm() {
           value={details}
           onChange={(e) => setDetails(e.target.value)}
           placeholder="Include the battle link, question prompt, or rights-holder claim details..."
-          className="w-full rounded-lg border border-white/15 bg-[#090c12] p-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+          className="w-full border-2 border-[#141414] bg-[#FFFDF8] p-3 text-sm text-[#141414] placeholder:text-[#8C8375] focus:outline-2 focus:outline-offset-1 focus:outline-[#0369A1]"
         />
       </div>
 
       {error && (
-        <p role="alert" className="rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+        <p
+          role="alert"
+          className="border-2 border-[#B91C1C] bg-[#FEE2E2] px-3.5 py-2 text-sm font-medium text-[#7F1D1D]"
+        >
           {error}
         </p>
       )}
@@ -129,9 +138,9 @@ export function ReportForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-sky-500 px-5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-editorial-sm inline-flex min-h-[48px] w-full items-center justify-center bg-[#141414] px-5 font-mono text-xs font-bold uppercase tracking-widest text-[#F4EFE4] hover:bg-[#0369A1] disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {submitting ? "Submitting..." : "Submit Report"}
+        {submitting ? "Submitting..." : "Submit Report ->"}
       </button>
     </form>
   );

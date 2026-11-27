@@ -5,6 +5,7 @@ import { Share } from "@capacitor/share";
 import { useState } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
 import { brandConfig } from "@/config/brand";
+import { getContrastInk } from "@/lib/color-contrast";
 import { buildReferralUrl, buildVerifiedShareCopy } from "@/lib/share-copy";
 import type { VerifiedResultCard } from "@/types/domain";
 
@@ -83,56 +84,67 @@ export function ShareResultCard({
 
   return (
     <div
-      className="space-y-4 rounded-2xl border border-white/15 bg-[#121722] p-5"
-      style={{ borderTopWidth: "5px", borderTopColor: card.sideAccentHex }}
+      className="card-editorial space-y-5 p-5 sm:p-6"
+      style={{ borderTopWidth: "8px", borderTopColor: card.sideAccentHex }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] pb-3">
+        <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0369A1]">
           Server-Verified Result Card
         </span>
-        <span className="rounded-full border border-white/15 bg-[#090c12] px-3 py-1 text-[11px] font-medium text-slate-300">
+        <span
+          className={`border border-[#141414] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase ${
+            card.isOfficial
+              ? "bg-[#DCFCE7] text-[#15803D]"
+              : "bg-[#FEF3C7] text-[#92400E]"
+          }`}
+        >
           {card.isOfficial ? "Official Standings" : "Provisional Standings"}
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-sm text-slate-400">{card.battleTitle}</p>
-          <h1 className="mt-1 text-2xl font-extrabold text-white">
+      <div className="flex flex-wrap items-center justify-between gap-5">
+        <div className="space-y-1.5">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#575045]">
+            {card.battleTitle}
+          </p>
+          <h1 className="font-editorial text-3xl font-black tracking-tight text-[#141414] sm:text-4xl">
             {card.playerDisplayName}
           </h1>
-          <p
-            className="mt-1 text-sm font-bold"
-            style={{ color: card.sideAccentHex }}
+          <span
+            className="inline-block border border-[#141414] px-2.5 py-0.5 font-mono text-xs font-bold uppercase"
+            style={{
+              backgroundColor: card.sideAccentHex,
+              color: getContrastInk(card.sideAccentHex),
+            }}
           >
             {card.sideName} ({card.sideBadge})
-          </p>
+          </span>
         </div>
 
-        <div className="rounded-2xl border border-white/15 bg-[#090c12] px-5 py-3 text-center">
-          <p className="font-mono text-4xl font-black text-white">
+        <div className="card-editorial-sm bg-[#F4EFE4] px-6 py-4 text-center">
+          <p className="font-mono text-4xl font-black text-[#141414] tabular-ledger">
             {card.score}
-            <span className="text-base font-normal text-slate-400">
+            <span className="text-lg font-medium text-[#575045]">
               /{card.maxScore}
             </span>
           </p>
-          <p className="text-[11px] uppercase tracking-wider text-slate-400">
+          <p className="mt-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#575045]">
             Verified Score
           </p>
         </div>
       </div>
 
       {!card.isOfficial && (
-        <p className="rounded-xl border border-amber-400/25 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-200">
+        <p className="border-2 border-[#B45309] bg-[#FEF3C7] px-3.5 py-2.5 text-xs font-medium text-[#78350F]">
           {copy.statusTag}
         </p>
       )}
 
-      <div className="grid gap-2.5 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         <button
           type="button"
           onClick={handleNativeOrWebShare}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 text-sm font-bold text-slate-950 transition hover:bg-sky-400"
+          className="btn-editorial-sm inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#141414] px-4 font-mono text-xs font-bold uppercase tracking-wider text-[#F4EFE4] hover:bg-[#0369A1]"
         >
           <Share2 className="h-4 w-4" aria-hidden="true" />
           <span>Share Result Card</span>
@@ -140,11 +152,11 @@ export function ShareResultCard({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#090c12] px-4 text-sm font-semibold text-white transition hover:bg-white/10"
+          className="btn-editorial-sm inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#FFFDF8] px-4 font-mono text-xs font-bold uppercase tracking-wider text-[#141414] hover:bg-[#EBE4D5]"
         >
           {copied ? (
             <>
-              <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+              <Check className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
               <span>Copied Invite Link</span>
             </>
           ) : (
