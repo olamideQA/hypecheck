@@ -9,7 +9,7 @@ type PasswordFlow = "signin" | "signup";
 
 export function AuthForm({ nextPath }: { nextPath: string }) {
   const router = useRouter();
-  const [mode, setMode] = useState<AuthMode>("otp");
+  const [mode, setMode] = useState<AuthMode>("password");
   const [passwordFlow, setPasswordFlow] = useState<PasswordFlow>("signin");
 
   const [email, setEmail] = useState("");
@@ -113,7 +113,7 @@ export function AuthForm({ nextPath }: { nextPath: string }) {
         router.push(nextPath);
         router.refresh();
       } else {
-        setNotice("Account created. Check your email to confirm your address before playing.");
+        setNotice("Account created. You can sign in right away with your password.");
       }
     } catch {
       setError("Authentication request failed. Please try again.");
@@ -125,23 +125,6 @@ export function AuthForm({ nextPath }: { nextPath: string }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-[#121722] p-5 sm:p-6">
       <div role="tablist" aria-label="Sign in method" className="mb-5 grid grid-cols-2 gap-2 rounded-xl bg-[#090c12] p-1">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "otp"}
-          onClick={() => {
-            setMode("otp");
-            setError(null);
-            setNotice(null);
-          }}
-          className={`min-h-[42px] rounded-lg text-sm font-semibold transition ${
-            mode === "otp"
-              ? "bg-sky-500 text-slate-950"
-              : "text-slate-300 hover:text-white"
-          }`}
-        >
-          Email Code
-        </button>
         <button
           type="button"
           role="tab"
@@ -158,6 +141,23 @@ export function AuthForm({ nextPath }: { nextPath: string }) {
           }`}
         >
           Password
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "otp"}
+          onClick={() => {
+            setMode("otp");
+            setError(null);
+            setNotice(null);
+          }}
+          className={`min-h-[42px] rounded-lg text-sm font-semibold transition ${
+            mode === "otp"
+              ? "bg-sky-500 text-slate-950"
+              : "text-slate-300 hover:text-white"
+          }`}
+        >
+          Email Code
         </button>
       </div>
 
