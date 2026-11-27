@@ -41,10 +41,40 @@ function makeStandings(overrides: Partial<BattleStandings>): BattleStandings {
 }
 
 describe("Standings presentation & threshold logic", () => {
-  it("withholds winner when either side is below 30 eligible players", () => {
+  it("shows live leader and insufficient participation notice before both sides hit 30", () => {
     const summary = getStandingsStatusSummary(makeStandings({}));
     expect(summary.badgeText).toContain("Insufficient participation");
-    expect(summary.headline).toContain("No official winner");
+    expect(summary.headline).toContain("Team Messi leads live standings");
+  });
+
+  it("invites players to open standings when zero attempts exist", () => {
+    const summary = getStandingsStatusSummary(
+      makeStandings({
+        sides: [
+          {
+            sideId: "side-1",
+            slot: 1,
+            name: "Team Messi",
+            slug: "team-messi",
+            accentHex: "#0EA5E9",
+            badgeLabel: "LM10",
+            eligiblePlayers: 0,
+            sideAverage: 0,
+          },
+          {
+            sideId: "side-2",
+            slot: 2,
+            name: "Team Ronaldo",
+            slug: "team-ronaldo",
+            accentHex: "#F43F5E",
+            badgeLabel: "CR7",
+            eligiblePlayers: 0,
+            sideAverage: 0,
+          },
+        ],
+      })
+    );
+    expect(summary.headline).toContain("post the first score");
   });
 
   it("announces draw cleanly when both sides meet threshold with equal averages", () => {

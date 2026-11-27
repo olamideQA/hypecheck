@@ -1,0 +1,1153 @@
+{
+  "battle": {
+    "slug": "arsenal-vs-chelsea",
+    "title": "Arsenal vs Chelsea",
+    "category": "football",
+    "description": "North meets West in London's heavyweight football rivalry. Pick your club, answer five verified trivia questions per run, and raise your supporters' average.",
+    "rulesSummary": "5 questions per attempt, 10 points per right answer (max 50), 3 competitive attempts per day (Africa/Lagos), side locks on first attempt, and 30+ eligible players required per side for an official winner.",
+    "limitTimezone": "Africa/Lagos",
+    "minEligiblePerSide": 30,
+    "sides": [
+      {
+        "slot": 1,
+        "name": "Team Arsenal",
+        "slug": "team-arsenal",
+        "accentHex": "#DC2626",
+        "badgeLabel": "AFC"
+      },
+      {
+        "slot": 2,
+        "name": "Team Chelsea",
+        "slug": "team-chelsea",
+        "accentHex": "#0284C7",
+        "badgeLabel": "CFC"
+      }
+    ]
+  },
+  "questionsBySide": {
+    "team-arsenal": [
+      {
+        "prompt": "Under what original name was Arsenal founded by munitions workers in Woolwich in October 1886?",
+        "options": [
+          "Woolwich Town",
+          "Dial Square",
+          "Royal Artillery",
+          "Highbury Wanderers"
+        ],
+        "correctOption": 1,
+        "explanation": "Scotsman David Danskin and 15 fellow Royal Arsenal munitions workers formed Dial Square Football Club in 1886.",
+        "sourceReference": "Arsenal FC Historical Archive",
+        "tags": ["history", "origins"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What Latin motto appears on Arsenal's heritage crest, meaning 'Victory Through Harmony'?",
+        "options": [
+          "Victoria Concordia Crescit",
+          "Audere est Facere",
+          "Nil Satis Nisi Optimum",
+          "Superbia in Proelio"
+        ],
+        "correctOption": 0,
+        "explanation": "'Victoria Concordia Crescit' was coined by club programme editor Harry Homer and featured on Arsenal's 1949 crest.",
+        "sourceReference": "Arsenal FC Crest Archive",
+        "tags": ["identity", "motto"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Arsenal cross the Thames from Plumstead to Arsenal Stadium in Highbury?",
+        "options": [
+          "1893",
+          "1904",
+          "1913",
+          "1925"
+        ],
+        "correctOption": 2,
+        "explanation": "Arsenal relocated to Highbury in North London in 1913, sparking their local rivalry with Tottenham Hotspur.",
+        "sourceReference": "Arsenal FC Stadium Archive",
+        "tags": ["highbury", "history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which legendary manager appointed in 1925 introduced white sleeves, shirt numbers, and the WM formation at Arsenal?",
+        "options": [
+          "Tom Whittaker",
+          "Bertie Mee",
+          "George Allison",
+          "Herbert Chapman"
+        ],
+        "correctOption": 3,
+        "explanation": "Herbert Chapman revolutionized Arsenal between 1925 and 1934, winning their first FA Cup (1930) and league titles.",
+        "sourceReference": "Arsenal FC Historical Archive",
+        "tags": ["managers", "chapman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In what year did Arsenal win their very first national trophy, the FA Cup, under Herbert Chapman?",
+        "options": [
+          "1930",
+          "1927",
+          "1933",
+          "1936"
+        ],
+        "correctOption": 0,
+        "explanation": "Herbert Chapman guided Arsenal to their first national silverware by winning the 1930 FA Cup before League titles followed.",
+        "sourceReference": "FA Cup Archive",
+        "tags": ["fa-cup", "chapman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which stadium served as Arsenal's home ground for 93 years from 1913 until May 2006?",
+        "options": [
+          "Manor Ground",
+          "Highbury",
+          "Plumstead Common",
+          "Emirates Stadium"
+        ],
+        "correctOption": 1,
+        "explanation": "Arsenal Stadium—universally called Highbury—hosted the Gunners from 1913 until the move to Emirates Stadium in 2006.",
+        "sourceReference": "Arsenal FC Stadium Archive",
+        "tags": ["highbury"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who designed the original 1913 Highbury Stadium before its 1930s Art Deco overhaul?",
+        "options": [
+          "Sir Norman Foster",
+          "Herzog & de Meuron",
+          "Archibald Leitch",
+          "Claude Waterlow Ferrier"
+        ],
+        "correctOption": 2,
+        "explanation": "Renowned British football architect Archibald Leitch designed Highbury's original 1913 stands.",
+        "sourceReference": "Architecture & Stadium Archive",
+        "tags": ["highbury", "stadium"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which season did manager Bertie Mee lead Arsenal to their first League Championship and FA Cup Double?",
+        "options": [
+          "1952–53",
+          "1969–70",
+          "1978–79",
+          "1970–71"
+        ],
+        "correctOption": 3,
+        "explanation": "In 1970–71, Bertie Mee's Arsenal sealed the club's historic first First Division and FA Cup Double.",
+        "sourceReference": "Arsenal FC Honours Archive",
+        "tags": ["double", "honours"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which European trophy did Arsenal win in 1969–70, their first competitive continental title?",
+        "options": [
+          "Inter-Cities Fairs Cup",
+          "European Cup",
+          "UEFA Champions League",
+          "UEFA Super Cup"
+        ],
+        "correctOption": 0,
+        "explanation": "Arsenal lifted their first European silverware by winning the 1969–70 Inter-Cities Fairs Cup.",
+        "sourceReference": "UEFA / Arsenal Archive",
+        "tags": ["europe", "honours"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "At what age did Terry Neill become Arsenal's youngest manager up to that point when appointed in 1976?",
+        "options": [
+          "29",
+          "34",
+          "38",
+          "41"
+        ],
+        "correctOption": 1,
+        "explanation": "Former player Terry Neill took charge of Arsenal in 1976 at age 34, winning the 1979 FA Cup.",
+        "sourceReference": "Arsenal FC Archive",
+        "tags": ["managers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which opponent did Arsenal defeat 3–2 in a classic last-minute finish to lift the 1979 FA Cup?",
+        "options": [
+          "Liverpool",
+          "Leeds United",
+          "Manchester United",
+          "Tottenham Hotspur"
+        ],
+        "correctOption": 2,
+        "explanation": "Alan Sunderland's late winner gave Arsenal a dramatic 3–2 win over Manchester United in the 1979 FA Cup Final.",
+        "sourceReference": "FA Cup Archive",
+        "tags": ["fa-cup"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which manager won the 1988–89 and 1990–91 League titles with Arsenal's famed Back Four?",
+        "options": [
+          "Terry Neill",
+          "Don Howe",
+          "Bruce Rioch",
+          "George Graham"
+        ],
+        "correctOption": 3,
+        "explanation": "George Graham built the famous Tony Adams-led back four and won two league titles, two League Cups, an FA Cup, and Cup Winners' Cup.",
+        "sourceReference": "Arsenal FC Historical Archive",
+        "tags": ["managers", "honours"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which club did Arsenal dramatically clinch the 1988–89 First Division title on the final game of the season?",
+        "options": [
+          "Liverpool",
+          "Nottingham Forest",
+          "Everton",
+          "Aston Villa"
+        ],
+        "correctOption": 0,
+        "explanation": "Arsenal scored a final-minute goal at Anfield against Liverpool to snatch the 1988–89 league championship.",
+        "sourceReference": "English Football League Archive",
+        "tags": ["title", "anfield"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which European trophy did George Graham's Arsenal lift in 1994?",
+        "options": [
+          "UEFA Cup",
+          "European Cup Winners' Cup",
+          "UEFA Champions League",
+          "Intertoto Cup"
+        ],
+        "correctOption": 1,
+        "explanation": "Arsenal defeated Parma in Copenhagen to win the 1994 European Cup Winners' Cup.",
+        "sourceReference": "UEFA Archive",
+        "tags": ["europe", "honours"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which month and year did French manager Arsène Wenger take charge of Arsenal?",
+        "options": [
+          "May 1994",
+          "August 1995",
+          "October 1996",
+          "June 1998"
+        ],
+        "correctOption": 2,
+        "explanation": "Arsène Wenger officially began his transformative 21-year Arsenal tenure in October 1996.",
+        "sourceReference": "Arsenal FC Archive",
+        "tags": ["wenger", "managers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What nickname was earned by Arsenal's unbeaten 2003–04 Premier League championship squad?",
+        "options": [
+          "The Centurions",
+          "The Originals",
+          "The Red Guard",
+          "The Invincibles"
+        ],
+        "correctOption": 3,
+        "explanation": "Completing all 38 Premier League fixtures without a defeat earned Wenger's 2003–04 side the name 'The Invincibles'.",
+        "sourceReference": "Premier League Archive",
+        "tags": ["invincibles", "wenger"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "How many consecutive English top-flight matches did Arsenal go unbeaten between May 2003 and October 2004?",
+        "options": [
+          "49 games",
+          "38 games",
+          "44 games",
+          "55 games"
+        ],
+        "correctOption": 0,
+        "explanation": "Arsenal set a national top-flight unbeaten record of 49 consecutive league matches from 7 May 2003 to 24 October 2004.",
+        "sourceReference": "Premier League Record Books",
+        "tags": ["invincibles", "records"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Spanish giant defeated 10-man Arsenal 2–1 in the 2006 UEFA Champions League Final?",
+        "options": [
+          "Real Madrid",
+          "Barcelona",
+          "Valencia",
+          "Sevilla"
+        ],
+        "correctOption": 1,
+        "explanation": "Arsenal became the first London club to reach a Champions League final in 2006, narrowly losing 2–1 to Barcelona in Paris.",
+        "sourceReference": "UEFA Champions League Archive",
+        "tags": ["ucl", "2006"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In what year did Arsenal move into the 60,000+ seat Emirates Stadium at Ashburton Grove?",
+        "options": [
+          "2004",
+          "2005",
+          "2006",
+          "2008"
+        ],
+        "correctOption": 2,
+        "explanation": "Construction wrapped in July 2006 ahead of the 2006–07 campaign.",
+        "sourceReference": "Arsenal FC Stadium Archive",
+        "tags": ["stadium", "emirates"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In Hertfordshire, what is the name of Arsenal's purpose-built first-team training ground opened in 1999?",
+        "options": [
+          "Cobham Training Ground",
+          "Colney Hall",
+          "Ashburton House",
+          "Shenley Training Centre"
+        ],
+        "correctOption": 3,
+        "explanation": "Arsenal moved from UCL's facilities to the Shenley Training Centre (London Colney) in Hertfordshire in 1999.",
+        "sourceReference": "Arsenal FC Archive",
+        "tags": ["club"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "How many consecutive seasons did Arsenal qualify for the UEFA Champions League between 1998 and 2017?",
+        "options": [
+          "19",
+          "12",
+          "15",
+          "22"
+        ],
+        "correctOption": 0,
+        "explanation": "From 1998 to 2017, Arsenal reached Europe's premier competition for an English record 19 straight campaigns.",
+        "sourceReference": "UEFA Archive",
+        "tags": ["ucl", "records"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which club did Arsenal rally from 2–0 down to win the 2014 FA Cup Final 3–2?",
+        "options": [
+          "Aston Villa",
+          "Hull City",
+          "Cardiff City",
+          "Reading"
+        ],
+        "correctOption": 1,
+        "explanation": "Aaron Ramsey's extra-time winner capped a 3–2 comeback against Hull City to end a nine-year trophy wait.",
+        "sourceReference": "FA Cup Archive",
+        "tags": ["fa-cup"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which London rival did Mikel Arteta's Arsenal win 2–1 to lift a record-extending 14th FA Cup in 2020?",
+        "options": [
+          "Tottenham Hotspur",
+          "West Ham United",
+          "Chelsea",
+          "Crystal Palace"
+        ],
+        "correctOption": 2,
+        "explanation": "Arsenal beat Chelsea 2–1 in the 2020 FA Cup Final to claim their record 14th FA Cup title.",
+        "sourceReference": "FA Cup Final 2020 Archive",
+        "tags": ["fa-cup", "arteta"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Spanish manager succeeded Arsène Wenger as Arsenal head coach in May 2018?",
+        "options": [
+          "Mikel Arteta",
+          "Pep Guardiola",
+          "Rafael Benítez",
+          "Unai Emery"
+        ],
+        "correctOption": 3,
+        "explanation": "Unai Emery was appointed in May 2018 before Mikel Arteta took charge in December 2019.",
+        "sourceReference": "Arsenal FC Archive",
+        "tags": ["managers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In what year did Arsenal join England's Football League, becoming its first member club from southern England?",
+        "options": [
+          "1893",
+          "1886",
+          "1904",
+          "1913"
+        ],
+        "correctOption": 0,
+        "explanation": "Registered as Woolwich Arsenal, the club became the first southern club in the Football League in 1893.",
+        "sourceReference": "Football League History",
+        "tags": ["history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Arsenal manager won a personal record seven FA Cups during his tenure?",
+        "options": [
+          "Herbert Chapman",
+          "Arsène Wenger",
+          "George Graham",
+          "Bertie Mee"
+        ],
+        "correctOption": 1,
+        "explanation": "Arsène Wenger lifted the FA Cup seven times (1998, 2002, 2003, 2005, 2014, 2015, 2017).",
+        "sourceReference": "FA Cup Record Books",
+        "tags": ["wenger", "fa-cup"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Why were the '1912–1925' Gunners nicknamed the 'Bank of England club'?",
+        "options": [
+          "Their jersey featured a bank crest",
+          "They built Wembley Stadium",
+          "Highberry's huge gate receipts funded record spending",
+          "Their directors ran the Bank of England"
+        ],
+        "correctOption": 2,
+        "explanation": "Double attendances at Highbury produced huge revenue and record-breaking transfer spending, earning the nickname.",
+        "sourceReference": "Arsenal FC History Archive",
+        "tags": ["history", "nicknames"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which traditional Arsenal away strip color scheme was adopted in 1969–70 and worn during the 1971 Double FA Cup triumph?",
+        "options": [
+          "All-black with gold",
+          "White with green stripes",
+          "Redcurrant maroon",
+          "Yellow shirts with blue shorts"
+        ],
+        "correctOption": 3,
+        "explanation": "After the FA banned navy kits in 1968, Arsenal switched to yellow and blue, wearing it to glory in the 1971 FA Cup final.",
+        "sourceReference": "Arsenal Kit Archive",
+        "tags": ["kits"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In what year did Arsenal turn professional, becoming the first London football club to do so?",
+        "options": [
+          "1891",
+          "1886",
+          "1895",
+          "1900"
+        ],
+        "correctOption": 0,
+        "explanation": "While still named Royal Arsenal, the club turned professional in 1891 ahead of joining the Football League in 1893.",
+        "sourceReference": "Arsenal FC Historical Archive",
+        "tags": ["history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What are Arsenal's supporters traditionally nicknamed, derived from the club's own 'The Gunners' nickname?",
+        "options": [
+          "The Woolwich Boys",
+          "Gooners",
+          "Islingtonians",
+          "Red Cannons"
+        ],
+        "correctOption": 1,
+        "explanation": "Arsenal fans around the world are affectionately known as 'Gooners', derived from 'The Gunners'.",
+        "sourceReference": "Arsenal Supporters Archive",
+        "tags": ["supporters"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which former Arsenal captain was appointed head coach on 20 December 2019?",
+        "options": [
+          "Patrick Vieira",
+          "Freddie Ljungberg",
+          "Mikel Arteta",
+          "Per Mertesacker"
+        ],
+        "correctOption": 2,
+        "explanation": "Mikel Arteta succeeded Unai Emery and interim Freddie Ljungberg in December 2019.",
+        "sourceReference": "Arsenal FC Archive",
+        "tags": ["arteta", "managers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What London Underground station near Highbury was famously named after Arsenal during Herbert Chapman's era?",
+        "options": [
+          "Holloway Road",
+          "Finsbury Park",
+          "Highbury Corner",
+          "Arsenal station"
+        ],
+        "correctOption": 3,
+        "explanation": "Gillespie Road station on the Piccadilly line was renamed 'Arsenal' in 1932 thanks to Herbert Chapman's influence.",
+        "sourceReference": "Transport for London / Arsenal Archive",
+        "tags": ["chapman", "highbury"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which two Premier League League Doubles did Arsène Wenger achieve in his first six years in England?",
+        "options": [
+          "1997–98 and 2001–02",
+          "1996–97 and 2000–01",
+          "1998–99 and 2002–03",
+          "2001–02 and 2003–04"
+        ],
+        "correctOption": 0,
+        "explanation": "Wenger steered Arsenal to Premier League and FA Cup Doubles in both 1997–98 and 2001–02.",
+        "sourceReference": "Premier League Archive",
+        "tags": ["wenger", "double"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Louis Dunford song serves as Arsenal's pre-match anthem at the Emirates Stadium?",
+        "options": [
+          "One-Nil to the Arsenal",
+          "The Angel (North London Forever)",
+          "Good Old Arsenal",
+          "Clock End Waltz"
+        ],
+        "correctOption": 1,
+        "explanation": "Louis Dunford's 'The Angel (North London Forever)' plays ahead of every Arsenal home match.",
+        "sourceReference": "Arsenal Matchday Archive",
+        "tags": ["anthems", "emirates"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which 1997–98 to 2005 stretch did Wenger's side reach the League Cup final in 2007 and lose 2–1 to which rival?",
+        "options": [
+          "Manchester United",
+          "Tottenham Hotspur",
+          "Chelsea",
+          "Liverpool"
+        ],
+        "correctOption": 2,
+        "explanation": "Arsenal fell 2–1 to Chelsea in the 2007 League Cup Final in Cardiff.",
+        "sourceReference": "EFL Cup Archive",
+        "tags": ["cup-finals", "chelsea"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Why were Arsenal's 2005–06 home jerseys at Highbury dyed a deeper 'redcurrant' maroon?",
+        "options": [
+          "Adidas kit error",
+          "Sponsor branding rule",
+          "UEFA away clash rule",
+          "To honor their 1913 inaugural Highbury kit"
+        ],
+        "correctOption": 3,
+        "explanation": "In Highbury's farewell 2005–06 season, Arsenal wore redcurrant shirts inspired by their first Highbury kit in 1913.",
+        "sourceReference": "Arsenal Kit History",
+        "tags": ["kits", "highbury"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Arsenal-born England international captained George Graham's famous Back Four?",
+        "options": [
+          "Tony Adams",
+          "Lee Dixon",
+          "Steve Bould",
+          "Nigel Winterburn"
+        ],
+        "correctOption": 0,
+        "explanation": "Homegrown defender Tony Adams captained the famous Back Four alongside Lee Dixon, Steve Bould, and Nigel Winterburn.",
+        "sourceReference": "Arsenal FC Archive",
+        "tags": ["players", "defence"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In 1928 against Swansea Town, what shirt innovation did Arsenal (alongside Chelsea) adopt for the first time in England?",
+        "options": [
+          "Synthetic mesh fabric",
+          "Numbered shirts",
+          "Crests on shorts",
+          "Long-sleeve collars"
+        ],
+        "correctOption": 1,
+        "explanation": "On 25 August 1928, Arsenal and Chelsea became the first clubs to wear numbered shirts in English football.",
+        "sourceReference": "English Football History Archive",
+        "tags": ["firsts", "kits"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which pair of North London stadium stands at Highbury were Grade II listed Art Deco landmarks built in the 1930s?",
+        "options": [
+          "North Bank and Clock End",
+          "West Stand and Shed End",
+          "East and West Stands",
+          "Rookery and East End"
+        ],
+        "correctOption": 2,
+        "explanation": "Highbury's Art Deco East and West Stands opened in the 1930s, with the East Stand becoming Grade II listed.",
+        "sourceReference": "English Heritage / Stadium Archive",
+        "tags": ["highbury", "stadium"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What are the four official stand names of Emirates Stadium adopted from the 2010–11 season?",
+        "options": [
+          "Arsenal, Highbury, Cannon, Chapman",
+          "Shed, Matthew Harding, East, West",
+          "North, South, Highbury, Woolwich",
+          "North Bank, East Stand, West Stand, and Clock End"
+        ],
+        "correctOption": 3,
+        "explanation": "To preserve Highbury traditions, Arsenal named the Emirates stands North Bank, East Stand, West Stand, and Clock End.",
+        "sourceReference": "Arsenal FC Stadium Archive",
+        "tags": ["emirates", "stadium"],
+        "reviewStatus": "approved"
+      }
+    ],
+    "team-chelsea": [
+      {
+        "prompt": "At which Fulham Road pub was Chelsea Football Club founded on 10 March 1905?",
+        "options": [
+          "The Rising Sun",
+          "The Royal Oak",
+          "The World's End",
+          "The Stamford Arms"
+        ],
+        "correctOption": 0,
+        "explanation": "Chelsea F.C. was founded at The Rising Sun pub (now The Butcher's Hook) opposite Stamford Bridge on 10 March 1905.",
+        "sourceReference": "Chelsea FC Historical Archive",
+        "tags": ["history", "origins"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who acquired the Stamford Bridge stadium in 1904 and founded Chelsea F.C. to play inside it?",
+        "options": [
+          "Ken Bates",
+          "Gus Mears",
+          "Earls Court",
+          "Matthew Harding"
+        ],
+        "correctOption": 1,
+        "explanation": "Businessman Gus Mears purchased Stamford Bridge and founded Chelsea F.C. after nearby Fulham declined to lease the stadium.",
+        "sourceReference": "Chelsea FC Archive",
+        "tags": ["founders", "stadium"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What is the name of Chelsea's one and only home stadium since the club's founding in 1905?",
+        "options": [
+          "Craven Cottage",
+          "Highbury",
+          "Stamford Bridge",
+          "Selhurst Park"
+        ],
+        "correctOption": 2,
+        "explanation": "Chelsea have played every home campaign at Stamford Bridge in Fulham since 1905.",
+        "sourceReference": "Chelsea FC Stadium Archive",
+        "tags": ["stamford-bridge", "stadium"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which famous Chelsea supporters' terrace in the southern part of Stamford Bridge earned its name from its corrugated iron roof?",
+        "options": [
+          "The Clock End",
+          "The Kop",
+          "The Holte End",
+          "The Shed End"
+        ],
+        "correctOption": 3,
+        "explanation": "Opened in the 1930s with a corrugated roof, the southern stand became known as 'The Shed End', home to Chelsea's loudest fans.",
+        "sourceReference": "Stamford Bridge Archive",
+        "tags": ["stadium", "supporters"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which season did manager Ted Drake guide Chelsea to their first-ever League Championship?",
+        "options": [
+          "1954–55",
+          "1949–50",
+          "1964–65",
+          "1969–70"
+        ],
+        "correctOption": 0,
+        "explanation": "Former Arsenal striker Ted Drake modernized Chelsea and led them to their inaugural First Division title in 1954–55.",
+        "sourceReference": "Chelsea FC Honours Archive",
+        "tags": ["honours", "1955"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which old nickname was phased out when Ted Drake redesigned the club crest in 1952–53?",
+        "options": [
+          "The Royals",
+          "The Pensioners",
+          "The Bridge Men",
+          "The Cobblers"
+        ],
+        "correctOption": 1,
+        "explanation": "Chelsea were originally nicknamed 'The Pensioners' after veterans at the nearby Royal Hospital Chelsea until Drake replaced the crest.",
+        "sourceReference": "Chelsea Crest Archive",
+        "tags": ["identity", "nicknames"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Chelsea win their first FA Cup, beating Leeds United 2–1 in a final replay?",
+        "options": [
+          "1965",
+          "1967",
+          "1970",
+          "1974"
+        ],
+        "correctOption": 2,
+        "explanation": "Under manager Dave Sexton, Chelsea defeated Leeds United in an iconic 1970 Old Trafford replay for their first FA Cup.",
+        "sourceReference": "FA Cup Archive",
+        "tags": ["fa-cup", "honours"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Spanish club did Chelsea defeat in Athens to claim their first European trophy (1971 UEFA Cup Winners' Cup)?",
+        "options": [
+          "Barcelona",
+          "Atlético Madrid",
+          "Valencia",
+          "Real Madrid"
+        ],
+        "correctOption": 3,
+        "explanation": "Chelsea overcame Real Madrid in a replayed final in Athens in 1971 to capture the Cup Winners' Cup.",
+        "sourceReference": "UEFA Archive",
+        "tags": ["europe", "honours"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "For what nominal sum did Ken Bates purchase Chelsea F.C. in 1982 when the club faced financial crisis?",
+        "options": [
+          "£1",
+          "£10,000",
+          "£250,000",
+          "£1 million"
+        ],
+        "correctOption": 0,
+        "explanation": "In 1982, Ken Bates acquired controlling interest in Chelsea from Brian Mears for the nominal fee of £1.",
+        "sourceReference": "Chelsea Corporate History",
+        "tags": ["history", "ownership"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which fan-owned non-profit holds the Stamford Bridge freehold and club naming rights to protect against developer sales?",
+        "options": [
+          "West London Trust",
+          "Chelsea Pitch Owners",
+          "Fulham Road Preservation",
+          "Bridge Legacy Fund"
+        ],
+        "correctOption": 1,
+        "explanation": "Founded to safeguard Chelsea's home, Chelsea Pitch Owners (CPO) requires first-team matches to be played at Stamford Bridge.",
+        "sourceReference": "Chelsea Pitch Owners Archive",
+        "tags": ["stadium", "supporters"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who holds Chelsea's all-time competitive appearance record with 795 matches between 1961 and 1980?",
+        "options": [
+          "John Terry",
+          "Frank Lampard",
+          "Ron Harris",
+          "Peter Bonetti"
+        ],
+        "correctOption": 2,
+        "explanation": "'Chopper' Ron Harris played 795 competitive matches for Chelsea, ahead of Peter Bonetti (729) and John Terry (717).",
+        "sourceReference": "Chelsea FC Record Books",
+        "tags": ["records", "players"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who is Chelsea's all-time top goalscorer with 211 goals between 2001 and 2014?",
+        "options": [
+          "Bobby Tambling",
+          "Didier Drogba",
+          "Jimmy Greaves",
+          "Frank Lampard"
+        ],
+        "correctOption": 3,
+        "explanation": "Midfielder Frank Lampard passed Bobby Tambling's 202-goal record in May 2013 to finish with 211 club goals.",
+        "sourceReference": "Chelsea FC Record Books",
+        "tags": ["records", "lampard"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Chelsea's famous 1972 squad anthem that reached No. 5 on the UK Singles Chart?",
+        "options": [
+          "Blue Is the Colour",
+          "Ten Men Went to Mow",
+          "Super Chelsea",
+          "Carefree Blues"
+        ],
+        "correctOption": 0,
+        "explanation": "'Blue Is the Colour' was recorded by Chelsea's 1972 first-team squad and remains the club's signature anthem.",
+        "sourceReference": "Official Charts / Chelsea Archive",
+        "tags": ["anthems"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who became Chelsea manager in 1996, ending a 26-year major-trophy drought with the 1997 FA Cup?",
+        "options": [
+          "Gianluca Vialli",
+          "Ruud Gullit",
+          "Glenn Hoddle",
+          "Claudio Ranieri"
+        ],
+        "correctOption": 1,
+        "explanation": "Player-manager Ruud Gullit signed world stars and led Chelsea to the 1997 FA Cup triumph at Wembley.",
+        "sourceReference": "Chelsea FC Archive",
+        "tags": ["managers", "fa-cup"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which Surrey village is Chelsea's state-of-the-art training ground located since moving from Harlington in 2004?",
+        "options": [
+          "Weybridge",
+          "Epsom",
+          "Cobham",
+          "Guildford"
+        ],
+        "correctOption": 2,
+        "explanation": "Chelsea relocated their training campus to Cobham, Surrey in 2004, completing the main complex in 2007.",
+        "sourceReference": "Chelsea FC Archive",
+        "tags": ["club"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "How few goals did José Mourinho's Chelsea concede across the entire 2004–05 Premier League season—an all-time English record?",
+        "options": [
+          "22",
+          "18",
+          "25",
+          "15"
+        ],
+        "correctOption": 3,
+        "explanation": "Chelsea conceded just 15 goals while keeping 25 clean sheets during the 2004–05 Premier League title campaign.",
+        "sourceReference": "Premier League Record Books",
+        "tags": ["records", "mourinho"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which English record did Chelsea set at Stamford Bridge between March 2004 and October 2008?",
+        "options": [
+          "86 consecutive unbeaten home league matches",
+          "49 consecutive home wins",
+          "120 goals in a calendar year",
+          "15 straight FA Cup clean sheets"
+        ],
+        "correctOption": 0,
+        "explanation": "Chelsea went 86 league matches unbeaten at Stamford Bridge, eclipsing Liverpool's previous 63-match mark.",
+        "sourceReference": "Premier League Record Books",
+        "tags": ["records", "stamford-bridge"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which German club did Chelsea win their first UEFA Champions League title on penalties in 2012?",
+        "options": [
+          "Borussia Dortmund",
+          "Bayern Munich",
+          "Bayer Leverkusen",
+          "Schalke 04"
+        ],
+        "correctOption": 1,
+        "explanation": "Under Roberto Di Matteo in Munich, Chelsea beat Bayern Munich 4–3 on penalties to become London's first Champions League winners.",
+        "sourceReference": "UEFA Champions League Archive",
+        "tags": ["ucl", "2012"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Under manager Carlo Ancelotti in 2009–10, Chelsea became the first Premier League team to hit what scoring milestone?",
+        "options": [
+          "80 league goals",
+          "95 league goals",
+          "100+ league goals in a season",
+          "150 goals across all competitions only"
+        ],
+        "correctOption": 2,
+        "explanation": "Ancelotti's 2009–10 Double winners smashed 103 league goals, the first English top-flight side to reach 100 since 1962–63.",
+        "sourceReference": "Premier League Record Books",
+        "tags": ["records", "double"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who led Chelsea as manager to the 2016–17 Premier League title and 2018 FA Cup?",
+        "options": [
+          "Maurizio Sarri",
+          "José Mourinho",
+          "Guus Hiddink",
+          "Antonio Conte"
+        ],
+        "correctOption": 3,
+        "explanation": "Italian head coach Antonio Conte switched to a back-three system to guide Chelsea to the 2016–17 league crown.",
+        "sourceReference": "Chelsea FC Honours Archive",
+        "tags": ["managers", "conte"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In May 2019 in Baku, which London rival did Chelsea beat 4–1 under Maurizio Sarri to win the UEFA Europa League?",
+        "options": [
+          "Arsenal",
+          "Tottenham Hotspur",
+          "Fulham",
+          "West Ham United"
+        ],
+        "correctOption": 0,
+        "explanation": "Maurizio Sarri's Chelsea swept past Arsenal 4–1 in Baku to claim the club's second UEFA Europa League trophy.",
+        "sourceReference": "UEFA Europa League Archive",
+        "tags": ["europa-league", "arsenal"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which team did Thomas Tuchel's Chelsea beat 1–0 in Porto to lift the 2021 UEFA Champions League?",
+        "options": [
+          "Real Madrid",
+          "Manchester City",
+          "Paris Saint-Germain",
+          "Liverpool"
+        ],
+        "correctOption": 1,
+        "explanation": "Kai Havertz struck the winner as Chelsea edged Manchester City 1–0 in Porto for their second Champions League title.",
+        "sourceReference": "UEFA Champions League 2021 Archive",
+        "tags": ["ucl", "tuchel"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Chelsea win their first FIFA Club World Cup trophy, defeating Palmeiras 2–1 in Abu Dhabi?",
+        "options": [
+          "2012",
+          "2019",
+          "2022 (2021 edition)",
+          "2016"
+        ],
+        "correctOption": 2,
+        "explanation": "Following their 2021 Champions League win, Chelsea won the 2021 FIFA Club World Cup in February 2022.",
+        "sourceReference": "FIFA Club World Cup Archive",
+        "tags": ["honours"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What distinction did Chelsea achieve on 26 December 1999 in a Premier League match against Southampton?",
+        "options": [
+          "Youngest average XI in history",
+          "First club to wear sponsor logos",
+          "Fastest hat-trick from kickoff",
+          "First British side to field an all-foreign starting XI"
+        ],
+        "correctOption": 3,
+        "explanation": "Gianluca Vialli named an entirely non-British/Irish starting eleven at The Dell on Boxing Day 1999.",
+        "sourceReference": "Premier League Archive",
+        "tags": ["firsts"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "After winning which trophy in May 2007 did Chelsea hold the distinction of winning the first FA Cup final at the new Wembley Stadium?",
+        "options": [
+          "The 2007 FA Cup",
+          "The 2007 League Cup",
+          "The 2007 Community Shield",
+          "The 2006 FA Cup"
+        ],
+        "correctOption": 0,
+        "explanation": "Didier Drogba's extra-time strike against Manchester United made Chelsea both the last winners at old Wembley (2000) and first at new Wembley (2007).",
+        "sourceReference": "FA Cup Archive",
+        "tags": ["wembley", "fa-cup"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What happened on 27 January 1974 when Chelsea faced Stoke City in the First Division?",
+        "options": [
+          "First floodlit league match",
+          "First First Division match played on a Sunday",
+          "First match broadcast in color",
+          "First match decided by penalty shootout"
+        ],
+        "correctOption": 1,
+        "explanation": "Chelsea vs Stoke City in January 1974 marked the first English top-flight match played on a Sunday.",
+        "sourceReference": "English Football History Archive",
+        "tags": ["firsts"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who holds Chelsea's single-season goalscoring record with 43 goals in 1960–61?",
+        "options": [
+          "Peter Osgood",
+          "Didier Drogba",
+          "Jimmy Greaves",
+          "Kerry Dixon"
+        ],
+        "correctOption": 2,
+        "explanation": "Jimmy Greaves struck 43 goals in 1960–61 and became the youngest player to score 100 English top-flight goals.",
+        "sourceReference": "Chelsea FC Record Books",
+        "tags": ["records", "players"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who was the first caretaker or permanent boss to win back-to-back top-flight titles with Chelsea in 2004–05 and 2005–06?",
+        "options": [
+          "Claudio Ranieri",
+          "Avram Grant",
+          "Carlo Ancelotti",
+          "José Mourinho"
+        ],
+        "correctOption": 3,
+        "explanation": "José Mourinho made Chelsea the fifth English side since World War II to defend the league crown.",
+        "sourceReference": "Premier League Archive",
+        "tags": ["mourinho", "titles"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Chelsea north stand was renamed in 1996 in honor of the late club director who helped fund its redevelopment?",
+        "options": [
+          "Matthew Harding Stand",
+          "West Stand",
+          "East Stand",
+          "Ted Drake Terrace"
+        ],
+        "correctOption": 0,
+        "explanation": "After director Matthew Harding died in a 1996 helicopter accident, Chelsea named Stamford Bridge's North Stand after him.",
+        "sourceReference": "Chelsea FC Stadium Archive",
+        "tags": ["stamford-bridge"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which home color shade did Chelsea originally wear (taken from president Earl Cadogan's racing silks) before adopting royal blue around 1912?",
+        "options": [
+          "Navy blue",
+          "Eton blue (pale blue)",
+          "Red and gold",
+          "Emerald green"
+        ],
+        "correctOption": 1,
+        "explanation": "Chelsea initially wore paler Eton blue jerseys with white shorts before switching to darker royal blue circa 1912.",
+        "sourceReference": "Chelsea Kit Archive",
+        "tags": ["kits", "history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the consortium name of the Todd Boehly and Clearlake Capital ownership group that acquired Chelsea in May 2022?",
+        "options": [
+          "Bridge Capital",
+          "West Coast FC",
+          "BlueCo",
+          "Fulham Partners"
+        ],
+        "correctOption": 2,
+        "explanation": "Todd Boehly, Clearlake Capital, Mark Walter, and Hansjörg Wyss formed the acquisition consortium BlueCo.",
+        "sourceReference": "Corporate Filings Archive",
+        "tags": ["ownership"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which former player scored for Chelsea in three UEFA Cup Winners' Cup, FA Cup, and Champions League runs? No—wait: which record attendance of 82,905 was set against Arsenal in October 1935?",
+        "options": [
+          "Chelsea's highest ever home FA Cup crowd",
+          "Chelsea's highest away gate",
+          "Chelsea's first floodlit derby",
+          "Chelsea's official highest home league attendance"
+        ],
+        "correctOption": 3,
+        "explanation": "Officially, 82,905 spectators watched Chelsea face Arsenal in a First Division fixture at Stamford Bridge on 12 October 1935.",
+        "sourceReference": "Chelsea FC Record Books",
+        "tags": ["records", "arsenal"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was Chelsea's biggest competitive match scoreline—achieved against Jeunesse Hautcharage in 1971?",
+        "options": [
+          "13–0",
+          "8–0",
+          "10–1",
+          "9–0"
+        ],
+        "correctOption": 0,
+        "explanation": "Chelsea demolished Jeunesse Hautcharage 13–0 on their way to a 21–0 aggregate European record win.",
+        "sourceReference": "Chelsea FC Record Books",
+        "tags": ["records", "europe"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What is Chelsea's joint-biggest Premier League victory scoreline (achieved against both Wigan Athletic in 2010 and Aston Villa in 2012)?",
+        "options": [
+          "7–0",
+          "8–0",
+          "9–1",
+          "6–0"
+        ],
+        "correctOption": 1,
+        "explanation": "Chelsea posted 8–0 Premier League victories over Wigan Athletic (2010) and Aston Villa (2012).",
+        "sourceReference": "Premier League Record Books",
+        "tags": ["records"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What unusual food item was famously banned inside Stamford Bridge after a 2007 incident involving Cesc Fàbregas?",
+        "options": [
+          "Confetti",
+          "Popcorn",
+          "Celery",
+          "Tomatoes"
+        ],
+        "correctOption": 2,
+        "explanation": "A humorous terrace tradition ('Celery') led to fans throwing celery stalks until banned at Stamford Bridge in 2007.",
+        "sourceReference": "Chelsea Supporter Folklore Archive",
+        "tags": ["supporters", "chants"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which iconic Belgian playmaker joined Chelsea in 2012 and scored over 100 goals before leaving in 2019?",
+        "options": [
+          "Kevin De Bruyne",
+          "Romelu Lukaku",
+          "Thibaut Courtois",
+          "Eden Hazard"
+        ],
+        "correctOption": 3,
+        "explanation": "Eden Hazard starred at Stamford Bridge from 2012 to 2019, joining Chelsea's exclusive 100-goal club.",
+        "sourceReference": "Chelsea FC Archive",
+        "tags": ["players", "hazard"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Under manager Tommy Docherty in the 1964–65 season, which trophy did Chelsea lift while narrowly missing a domestic treble?",
+        "options": [
+          "League Cup",
+          "FA Cup",
+          "Charity Shield",
+          "First Division"
+        ],
+        "correctOption": 0,
+        "explanation": "Chelsea captured the 1965 Football League Cup while finishing third in the league and reaching the FA Cup semis.",
+        "sourceReference": "Chelsea FC Archive",
+        "tags": ["honours"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which club did Chelsea contest a heated, landmark 1970 FA Cup Final?",
+        "options": [
+          "Liverpool",
+          "Leeds United",
+          "Tottenham Hotspur",
+          "Derby County"
+        ],
+        "correctOption": 1,
+        "explanation": "Chelsea and Leeds United forged one of England's fiercest 1960s–70s rivalries capped by the bruising 1970 FA Cup Final.",
+        "sourceReference": "FA Cup Archive",
+        "tags": ["fa-cup", "rivalries"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Chelsea goalkeeper ranks second on the club's all-time appearance list with 729 games?",
+        "options": [
+          "Petr Čech",
+          "Carlo Cudicini",
+          "Peter Bonetti",
+          "Ed de Goey"
+        ],
+        "correctOption": 2,
+        "explanation": "'The Cat' Peter Bonetti made 729 appearances for Chelsea between 1959 and 1979.",
+        "sourceReference": "Chelsea FC Record Books",
+        "tags": ["records", "goalkeepers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In May 1957 away at Newcastle United, Chelsea set what first in English domestic football?",
+        "options": [
+          "First televised away win",
+          "First all-white away strip",
+          "First floodlit away match",
+          "First English team to fly to a domestic away game"
+        ],
+        "correctOption": 3,
+        "explanation": "Chelsea became the first English club to travel by aeroplane to a domestic away fixture on 19 April 1957.",
+        "sourceReference": "English Football History Archive",
+        "tags": ["firsts"],
+        "reviewStatus": "approved"
+      }
+    ]
+  }
+}

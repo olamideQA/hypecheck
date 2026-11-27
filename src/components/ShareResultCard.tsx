@@ -135,9 +135,15 @@ export function ShareResultCard({
       </div>
 
       {!card.isOfficial && (
-        <p className="border-2 border-[#B45309] bg-[#FEF3C7] px-3.5 py-2.5 text-xs font-medium text-[#78350F]">
-          {copy.statusTag}
-        </p>
+        <div className="border-2 border-[#B45309] bg-[#FEF3C7] px-4 py-3 text-xs leading-relaxed text-[#78350F]">
+          <p className="font-bold text-[#141414]">
+            Your score is live now for {card.sideName}.
+          </p>
+          <p className="mt-0.5">
+            {copy.statusTag} — share your card below to recruit allies and unlock
+            Official Winner status.
+          </p>
+        </div>
       )}
 
       <div className="grid gap-3 sm:grid-cols-2">

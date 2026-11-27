@@ -129,8 +129,8 @@ export function StandingsSection({
                 </div>
                 <p className="mt-1.5 font-mono text-[11px] text-[#575045]">
                   {side.eligiblePlayers >= standings.minEligiblePerSide
-                    ? "Minimum participation met"
-                    : `${standings.minEligiblePerSide - side.eligiblePlayers} more eligible player(s) needed for official status`}
+                    ? "Official 30-fan threshold met ✓"
+                    : `${side.eligiblePlayers}/${standings.minEligiblePerSide} active • ${standings.minEligiblePerSide - side.eligiblePlayers} more to unlock official crown`}
                 </p>
               </div>
             </div>

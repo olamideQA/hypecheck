@@ -1,0 +1,1153 @@
+{
+  "battle": {
+    "slug": "marvel-vs-dc",
+    "title": "Marvel vs DC",
+    "category": "culture",
+    "description": "Decades of comic-book legends, blockbuster sagas, and iconic heroes collide. Pick your universe, answer five verified trivia questions per run, and lead your fanbase.",
+    "rulesSummary": "5 questions per attempt, 10 points per right answer (max 50), 3 competitive attempts per day (Africa/Lagos), side locks on first attempt, and 30+ eligible players required per side for an official winner.",
+    "limitTimezone": "Africa/Lagos",
+    "minEligiblePerSide": 30,
+    "sides": [
+      {
+        "slot": 1,
+        "name": "Team Marvel",
+        "slug": "team-marvel",
+        "accentHex": "#DC2626",
+        "badgeLabel": "MVL"
+      },
+      {
+        "slot": 2,
+        "name": "Team DC",
+        "slug": "team-dc",
+        "accentHex": "#1D4ED8",
+        "badgeLabel": "DC"
+      }
+    ]
+  },
+  "questionsBySide": {
+    "team-marvel": [
+      {
+        "prompt": "Who founded the publishing company that later became Marvel Comics in 1939?",
+        "options": [
+          "Stan Lee",
+          "Martin Goodman",
+          "Jack Kirby",
+          "Steve Ditko"
+        ],
+        "correctOption": 1,
+        "explanation": "Pulp-magazine publisher Martin Goodman founded Timely Publications in 1939, which later became Marvel Comics.",
+        "sourceReference": "Marvel Comics Historical Archive",
+        "tags": ["history", "origins"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Under what corporate name did Marvel publish its earliest 1939 comic books?",
+        "options": [
+          "Timely Publications",
+          "National Allied",
+          "Epic Comics",
+          "Zenith Press"
+        ],
+        "correctOption": 0,
+        "explanation": "Martin Goodman launched his comic line as Timely Publications in 1939.",
+        "sourceReference": "Marvel Comics Historical Archive",
+        "tags": ["history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 1950s branding with a globe logo did Goodman's comic line adopt starting in November 1951?",
+        "options": [
+          "Keystone Comics",
+          "Titan Press",
+          "Atlas Comics",
+          "Apex News"
+        ],
+        "correctOption": 2,
+        "explanation": "Between 1951 and the late 1950s, Goodman united his line under the Atlas News Company globe brand, known as Atlas Comics.",
+        "sourceReference": "Marvel Comics Historical Archive",
+        "tags": ["history", "atlas"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which pair of iconic heroes debuted inside Timely's Marvel Comics #1 (Oct. 1939)?",
+        "options": [
+          "Captain America and Bucky",
+          "Iron Man and Ant-Man",
+          "Spider-Man and Daredevil",
+          "Human Torch and Namor the Sub-Mariner"
+        ],
+        "correctOption": 3,
+        "explanation": "Marvel Comics #1 featured Carl Burgos' android Human Torch and Bill Everett's anti-hero Namor the Sub-Mariner.",
+        "sourceReference": "Marvel Comics #1 Archive",
+        "tags": ["debuts"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did the modern 'Marvel Age of Comics' begin with The Fantastic Four #1?",
+        "options": [
+          "1958",
+          "1961",
+          "1964",
+          "1968"
+        ],
+        "correctOption": 1,
+        "explanation": "The Marvel era launched in 1961 with Stan Lee and Jack Kirby's The Fantastic Four #1 (cover dated Nov. 1961).",
+        "sourceReference": "Marvel Comics Archive",
+        "tags": ["silver-age"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which writer-artist duo created Captain America in Captain America Comics #1 (March 1941)?",
+        "options": [
+          "Joe Simon and Jack Kirby",
+          "Stan Lee and Steve Ditko",
+          "Bill Everett and Carl Burgos",
+          "Roy Thomas and John Buscema"
+        ],
+        "correctOption": 0,
+        "explanation": "Joe Simon and Jack Kirby teamed up to debut Captain America in 1941.",
+        "sourceReference": "Captain America Comics #1 Archive",
+        "tags": ["creators"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was Stan Lee's birth name before he began writing under his famous pseudonym?",
+        "options": [
+          "Stanley Goodman",
+          "Stanley Ditko",
+          "Stanley Lieber",
+          "Stanley Kurtzberg"
+        ],
+        "correctOption": 2,
+        "explanation": "Born Stanley Martin Lieber, Goodman hired his 16-year-old cousin-in-law in 1939, who adopted 'Stan Lee' as a pen name.",
+        "sourceReference": "Marvel Biography Archive",
+        "tags": ["creators", "stan-lee"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which media conglomerate completed its acquisition of Marvel Entertainment on December 31, 2009?",
+        "options": [
+          "Universal Studios",
+          "Sony Pictures",
+          "Paramount Global",
+          "The Walt Disney Company"
+        ],
+        "correctOption": 3,
+        "explanation": "The Walt Disney Company announced the ~$4 billion deal in August 2009 and finalized acquiring Marvel on 31 December 2009.",
+        "sourceReference": "Corporate Filings Archive",
+        "tags": ["business"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which real-life American city serves as the home base for most classic Marvel Universe heroes?",
+        "options": [
+          "New York City",
+          "Chicago",
+          "Boston",
+          "Seattle"
+        ],
+        "correctOption": 0,
+        "explanation": "Unlike DC's fictional cities, Spider-Man, the Fantastic Four, Daredevil, and the Avengers are primarily based in New York City.",
+        "sourceReference": "Marvel Universe Continuity Archive",
+        "tags": ["worldbuilding"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who designed the upper-left corner-box character masthead on The Amazing Spider-Man #2 that became a Marvel signature?",
+        "options": [
+          "Jack Kirby",
+          "Steve Ditko",
+          "John Romita Sr.",
+          "Don Heck"
+        ],
+        "correctOption": 1,
+        "explanation": "Artist Steve Ditko introduced the character masthead box on The Amazing Spider-Man #2, which Stan Lee adopted across Marvel.",
+        "sourceReference": "Marvel Editorial Archive",
+        "tags": ["design", "spider-man"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which self-censorship board's seal did Marvel bypass in 1971 to publish an anti-drug Spider-Man storyline?",
+        "options": [
+          "Federal Trade Commission",
+          "MPAA Classification Board",
+          "Comics Code Authority",
+          "National News Council"
+        ],
+        "correctOption": 2,
+        "explanation": "Stan Lee published The Amazing Spider-Man #96–98 without the Comics Code Authority seal, prompting the CCA to revise its rules.",
+        "sourceReference": "Comic Book History Archive",
+        "tags": ["history", "spider-man"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did seven top Marvel artists—including Todd McFarlane and Jim Lee—leave to co-found Image Comics?",
+        "options": [
+          "1988",
+          "1990",
+          "1995",
+          "1992"
+        ],
+        "correctOption": 3,
+        "explanation": "In early 1992, McFarlane, Lee, Rob Liefeld, Marc Silvestri, Erik Larsen, Jim Valentino, and Whilce Portacio formed Image Comics.",
+        "sourceReference": "Comic Industry History Archive",
+        "tags": ["artists"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which toy company merged with Marvel Entertainment Group in 1997–98 to bring Marvel out of bankruptcy?",
+        "options": [
+          "Toy Biz",
+          "Hasbro",
+          "Mattel",
+          "NECA"
+        ],
+        "correctOption": 0,
+        "explanation": "Toy Biz acquired Marvel Entertainment Group after its December 1996 bankruptcy filing, forming Marvel Enterprises.",
+        "sourceReference": "Marvel Corporate History",
+        "tags": ["business"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2008 feature film launched Phase One of the Marvel Cinematic Universe?",
+        "options": [
+          "The Incredible Hulk",
+          "Iron Man",
+          "Thor",
+          "Captain America: The First Avenger"
+        ],
+        "correctOption": 1,
+        "explanation": "Iron Man, released in 2008 starring Robert Downey Jr., officially kicked off Phase One of the MCU.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["mcu", "phase-one"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What are the first three Phases of the Marvel Cinematic Universe (2008–2019) collectively titled?",
+        "options": [
+          "The Origin Trilogy",
+          "The Cosmic Era",
+          "The Infinity Saga",
+          "The Avengers Era"
+        ],
+        "correctOption": 2,
+        "explanation": "Kevin Feige confirmed Phases One, Two, and Three together comprise The Infinity Saga.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["mcu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who serves as President of Marvel Studios and chief architect of the MCU?",
+        "options": [
+          "Avi Arad",
+          "Joss Whedon",
+          "Jim Shooter",
+          "Kevin Feige"
+        ],
+        "correctOption": 3,
+        "explanation": "Named studio president in 2007, Kevin Feige envisioned and oversaw the interconnected Marvel Cinematic Universe.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["mcu", "leadership"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2012 film culminated MCU Phase One by bringing the original Avengers together?",
+        "options": [
+          "The Avengers",
+          "Avengers: Age of Ultron",
+          "Captain America: Civil War",
+          "Guardians of the Galaxy"
+        ],
+        "correctOption": 0,
+        "explanation": "Joss Whedon's The Avengers (2012) united Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["mcu", "phase-one"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2013 sequel opened Phase Two of the MCU?",
+        "options": [
+          "Thor: The Dark World",
+          "Iron Man 3",
+          "Captain America: The Winter Soldier",
+          "Ant-Man"
+        ],
+        "correctOption": 1,
+        "explanation": "Phase Two began with Iron Man 3 (2013) and concluded with Ant-Man (2015).",
+        "sourceReference": "Marvel Studios Filmography",
+        "tags": ["mcu", "phase-two"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2016 film marked the start of MCU Phase Three?",
+        "options": [
+          "Doctor Strange",
+          "Spider-Man: Homecoming",
+          "Captain America: Civil War",
+          "Thor: Ragnarok"
+        ],
+        "correctOption": 2,
+        "explanation": "Captain America: Civil War (2016) opened Phase Three and introduced T'Challa/Black Panther and Spider-Man to the MCU.",
+        "sourceReference": "Marvel Studios Filmography",
+        "tags": ["mcu", "phase-three"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2019 film directly followed Avengers: Endgame to wrap up MCU Phase Three?",
+        "options": [
+          "Captain Marvel",
+          "Black Widow",
+          "Shang-Chi",
+          "Spider-Man: Far From Home"
+        ],
+        "correctOption": 3,
+        "explanation": "Spider-Man: Far From Home (2019) served as the epilogue to Avengers: Endgame and final film of Phase Three.",
+        "sourceReference": "Marvel Studios Filmography",
+        "tags": ["mcu", "phase-three"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2021 Disney+ series launched Phase Four as the first live-action series produced directly by Marvel Studios?",
+        "options": [
+          "WandaVision",
+          "Agents of S.H.I.E.L.D.",
+          "Loki",
+          "Hawkeye"
+        ],
+        "correctOption": 0,
+        "explanation": "WandaVision debuted in 2021, marking Marvel Studios' first Disney+ television series and opening Phase Four.",
+        "sourceReference": "Marvel Studios TV Archive",
+        "tags": ["mcu", "phase-four"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Marvel Studios' first Disney+ 'Special Presentation' released in 2022?",
+        "options": [
+          "I Am Groot",
+          "Werewolf by Night",
+          "Team Thor",
+          "Agent Carter"
+        ],
+        "correctOption": 1,
+        "explanation": "Werewolf by Night (2022) launched Marvel Studios' Special Presentations format, followed by Guardians Holiday Special.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["mcu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which actor played Matt Murdock / Daredevil on Netflix before reprising his role in Spider-Man: No Way Home (2021)?",
+        "options": [
+          "Jon Bernthal",
+          "Finn Jones",
+          "Charlie Cox",
+          "Mike Colter"
+        ],
+        "correctOption": 2,
+        "explanation": "Charlie Cox starred in Netflix's Daredevil (2015–2018) and officially returned to the MCU in Spider-Man: No Way Home.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["daredevil", "mcu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What are MCU Phases Four, Five, and Six collectively named?",
+        "options": [
+          "The Quantum Saga",
+          "The Mutant Saga",
+          "The Secret Saga",
+          "The Multiverse Saga"
+        ],
+        "correctOption": 3,
+        "explanation": "Kevin Feige announced at SDCC 2022 that Phases Four through Six form The Multiverse Saga.",
+        "sourceReference": "San Diego Comic-Con Archive",
+        "tags": ["mcu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which mature-continuity imprint did Joe Quesada oversee when Marvel launched it in 1998 featuring Daredevil and Black Panther?",
+        "options": [
+          "Marvel Knights",
+          "Epic Comics",
+          "Star Comics",
+          "CrossGen"
+        ],
+        "correctOption": 0,
+        "explanation": "Helmed by Joe Quesada in 1998, Marvel Knights revitalized gritty, creator-focused runs on Daredevil and Black Panther.",
+        "sourceReference": "Marvel Publishing History",
+        "tags": ["imprints"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which studio did Disney acquire in March 2019, returning film rights for X-Men, Deadpool, and Fantastic Four to Marvel?",
+        "options": [
+          "Paramount Pictures",
+          "21st Century Fox",
+          "Lionsgate",
+          "Metro-Goldwyn-Mayer"
+        ],
+        "correctOption": 1,
+        "explanation": "Disney completed its acquisition of 21st Century Fox assets in March 2019, bringing X-Men and Fantastic Four back home.",
+        "sourceReference": "Corporate Filings Archive",
+        "tags": ["business", "x-men"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which animated anthology series became Marvel Studios' first animated entry in Phase Four (2021)?",
+        "options": [
+          "X-Men '97",
+          "Marvel Zombies",
+          "What If...?",
+          "I Am Groot"
+        ],
+        "correctOption": 2,
+        "explanation": "What If...? debuted in 2021 as Marvel Studios' first animated series exploring alternate MCU timelines.",
+        "sourceReference": "Marvel Studios Animation Archive",
+        "tags": ["animation", "mcu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who directed Sam Raimi's Spider-Man film trilogy (2002–2007) for Sony Pictures?",
+        "options": [
+          "Marc Webb",
+          "Jon Watts",
+          "Bryan Singer",
+          "Sam Raimi"
+        ],
+        "correctOption": 3,
+        "explanation": "Sam Raimi directed Spider-Man (2002), Spider-Man 2 (2004), and Spider-Man 3 (2007), starring Tobey Maguire.",
+        "sourceReference": "Sony Pictures Film Archive",
+        "tags": ["spider-man", "cinema"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which associate editor was appointed Marvel's editor-in-chief by Stan Lee when Lee became publisher in 1972?",
+        "options": [
+          "Roy Thomas",
+          "Jim Shooter",
+          "Bob Harras",
+          "Bill Jemas"
+        ],
+        "correctOption": 0,
+        "explanation": "Prolific writer Roy Thomas succeeded Stan Lee as editor-in-chief in 1972.",
+        "sourceReference": "Marvel Editorial Archive",
+        "tags": ["history", "editors"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of Marvel's 1960s humor comic that parodied its own heroes and rival 'Brand Echh' publishers?",
+        "options": [
+          "What The--?!",
+          "Not Brand Echh",
+          "Crazy Magazine",
+          "Howard's World"
+        ],
+        "correctOption": 1,
+        "explanation": "Marvel published Not Brand Echh to lampoon itself and its comics competitors.",
+        "sourceReference": "Marvel Publishing Archive",
+        "tags": ["silver-age", "humor"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which fictional island nation from X-Men lore appeared early in Disney+'s The Falcon and the Winter Soldier (2021)?",
+        "options": [
+          "Latveria",
+          "Genosha",
+          "Madripoor",
+          "Sokovia"
+        ],
+        "correctOption": 2,
+        "explanation": "Madripoor—originally associated with X-Men and Wolverine comics—appeared prominently in The Falcon and the Winter Soldier.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["worldbuilding", "mcu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who wrote and directed all three Guardians of the Galaxy films (2014–2023) before taking over DC Studios?",
+        "options": [
+          "Taika Waititi",
+          "Shane Black",
+          "Ryan Coogler",
+          "James Gunn"
+        ],
+        "correctOption": 3,
+        "explanation": "James Gunn directed all three Guardians of the Galaxy films for Marvel Studios before becoming co-CEO of DC Studios in 2022.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["directors", "mcu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2024 blockbuster marked the debut of Ryan Reynolds' Deadpool and Hugh Jackman's Wolverine inside the MCU?",
+        "options": [
+          "Deadpool & Wolverine",
+          "Doctor Strange in the Multiverse of Madness",
+          "The Marvels",
+          "Thunderbolts*"
+        ],
+        "correctOption": 0,
+        "explanation": "Deadpool & Wolverine (2024) officially brought Fox's flagship mutant duo into Marvel Studios' MCU continuity.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["mcu", "phase-five"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2021 Phase Four film introduced Simu Liu as a martial-arts superhero trained under the Ten Rings organization?",
+        "options": [
+          "Eternals",
+          "Shang-Chi and the Legend of the Ten Rings",
+          "Iron Fist",
+          "Moon Knight"
+        ],
+        "correctOption": 1,
+        "explanation": "Shang-Chi and the Legend of the Ten Rings released in 2021 as part of MCU Phase Four.",
+        "sourceReference": "Marvel Studios Filmography",
+        "tags": ["mcu", "phase-four"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which young hero's Ms. Marvel finale ('No Normal', 2022) revealed the first confirmed genetic mutant in the MCU?",
+        "options": [
+          "America Chavez",
+          "Kate Bishop",
+          "Kamala Khan",
+          "Riri Williams"
+        ],
+        "correctOption": 2,
+        "explanation": "Ms. Marvel's 2022 finale confirmed Kamala Khan carries a genetic mutation, making her the MCU's first native mutant.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["mcu", "x-men"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which 2018 film does Robert Downey Jr.'s Tony Stark battle Thanos across Titan and New York alongside Doctor Strange?",
+        "options": [
+          "Avengers: Age of Ultron",
+          "Avengers: Endgame",
+          "Captain America: Civil War",
+          "Avengers: Infinity War"
+        ],
+        "correctOption": 3,
+        "explanation": "Avengers: Infinity War (2018) pitted Avengers and Guardians against Thanos in his quest for the six Infinity Stones.",
+        "sourceReference": "Marvel Studios Filmography",
+        "tags": ["mcu", "phase-three"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which legendary Marvel co-creator left for DC in 1970 and returned to Marvel at Marvelcon '75?",
+        "options": [
+          "Jack Kirby",
+          "Steve Ditko",
+          "John Byrne",
+          "Chris Claremont"
+        ],
+        "correctOption": 0,
+        "explanation": "Jack Kirby left Marvel in 1970 to create The Fourth World at DC before returning to Marvel in 1975.",
+        "sourceReference": "Marvel Comics Archive",
+        "tags": ["creators", "history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which organization's fictional viral news YouTube program starred Leslie Bibb as reporter Christine Everhart in 2015–16?",
+        "options": [
+          "The Daily Bugle",
+          "WHIH Newsfront",
+          "Roxxon Media",
+          "Stark News Network"
+        ],
+        "correctOption": 1,
+        "explanation": "Marvel Studios partnered with Google for WHIH Newsfront (2015–16) ahead of Ant-Man and Captain America: Civil War.",
+        "sourceReference": "Marvel Digital Series Archive",
+        "tags": ["mcu", "marketing"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of the 2023 real-world published memoir credited to Ant-Man's Scott Lang?",
+        "options": [
+          "Quantum Diaries",
+          "Pym Particle Primer",
+          "Look Out for the Little Guy",
+          "Avenger Size Stories"
+        ],
+        "correctOption": 2,
+        "explanation": "Hyperion Avenue published Scott Lang's fictional memoir Look Out for the Little Guy in September 2023.",
+        "sourceReference": "Disney Publishing Archive",
+        "tags": ["mcu", "books"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which director helmed Thor: Ragnarok (2017) and the mockumentary Team Thor shorts?",
+        "options": [
+          "Kenneth Branagh",
+          "Alan Taylor",
+          "Peyton Reed",
+          "Taika Waititi"
+        ],
+        "correctOption": 3,
+        "explanation": "Taika Waititi directed both the Team Thor shorts (2016–2018) and the feature films Thor: Ragnarok and Love and Thunder.",
+        "sourceReference": "Marvel Studios Archive",
+        "tags": ["mcu", "directors"],
+        "reviewStatus": "approved"
+      }
+    ],
+    "team-dc": [
+      {
+        "prompt": "What historic anthology title (first published in 1937) gave DC Comics its initialism 'DC'?",
+        "options": [
+          "Detective Comics",
+          "Dynamic Comics",
+          "Daily Chronicles",
+          "Deluxe Comics"
+        ],
+        "correctOption": 0,
+        "explanation": "DC is an initialism for Detective Comics, which debuted with a March 1937 cover date and remains comics' longest-running ongoing series.",
+        "sourceReference": "DC Comics Historical Archive",
+        "tags": ["history", "origins"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who founded National Allied Publications in 1935, laying the corporate foundation for DC Comics?",
+        "options": [
+          "Harry Donenfeld",
+          "Malcolm Wheeler-Nicholson",
+          "Max Gaines",
+          "Jack S. Liebowitz"
+        ],
+        "correctOption": 1,
+        "explanation": "Former U.S. Army Major Malcolm Wheeler-Nicholson founded National Allied Publications in 1935.",
+        "sourceReference": "DC Comics Historical Archive",
+        "tags": ["history", "founders"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which June 1938 issue introduced Superman and is widely considered the start of the Golden Age of comic books?",
+        "options": [
+          "Detective Comics #1",
+          "Adventure Comics #1",
+          "Action Comics #1",
+          "All-American Comics #1"
+        ],
+        "correctOption": 2,
+        "explanation": "Action Comics #1 (cover dated June 1938) introduced Superman and Lois Lane to the world.",
+        "sourceReference": "DC Comics Archive",
+        "tags": ["superman", "golden-age"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who created Superman for Action Comics #1 (1938)?",
+        "options": [
+          "Bob Kane and Bill Finger",
+          "Gardner Fox and Sheldon Moldoff",
+          "Julius Schwartz and Joe Kubert",
+          "Jerry Siegel and Joe Shuster"
+        ],
+        "correctOption": 3,
+        "explanation": "Writer Jerry Siegel and artist Joe Shuster created Superman, introducing Krypton and Lois Lane alongside him.",
+        "sourceReference": "DC Comics Archive",
+        "tags": ["superman", "creators"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which 1939 issue of Detective Comics did Batman make his historic comic-book debut?",
+        "options": [
+          "Detective Comics #27",
+          "Detective Comics #1",
+          "Detective Comics #14",
+          "Detective Comics #50"
+        ],
+        "correctOption": 0,
+        "explanation": "Batman debuted in Detective Comics #27 (March 1939), created by Bob Kane and Bill Finger.",
+        "sourceReference": "DC Comics Archive",
+        "tags": ["batman", "debuts"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who were the co-creators credited with bringing Batman to life in 1939?",
+        "options": [
+          "Jerry Siegel and Joe Shuster",
+          "Bob Kane and Bill Finger",
+          "Gardner Fox and Joe Giella",
+          "Denny O'Neil and Neal Adams"
+        ],
+        "correctOption": 1,
+        "explanation": "Bob Kane and writer Bill Finger created Batman, Gotham's Commissioner Gordon, and early Bat-lore in 1939.",
+        "sourceReference": "DC Comics Archive",
+        "tags": ["batman", "creators"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which iconic DC hero city was first named in Action Comics #16 (September 1939)?",
+        "options": [
+          "Gotham City",
+          "Central City",
+          "Metropolis",
+          "Star City"
+        ],
+        "correctOption": 2,
+        "explanation": "Superman's home city of Metropolis was first officially named in Action Comics #16 (Sept. 1939).",
+        "sourceReference": "DC Comics Lore Archive",
+        "tags": ["superman", "worldbuilding"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What newspaper introduced in November 1939 serves as the iconic workplace of Clark Kent and Lois Lane?",
+        "options": [
+          "Gotham Gazette",
+          "Coast City Chronicle",
+          "Keystone Star",
+          "The Daily Planet"
+        ],
+        "correctOption": 3,
+        "explanation": "The Daily Planet was first named in a November 1939 Superman newspaper comic strip.",
+        "sourceReference": "DC Comics Lore Archive",
+        "tags": ["superman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 1939 Detective Comics issue first introduced Wayne Manor?",
+        "options": [
+          "Detective Comics #28",
+          "Detective Comics #20",
+          "Detective Comics #40",
+          "Detective Comics #55"
+        ],
+        "correctOption": 0,
+        "explanation": "Wayne Manor appeared right after Batman's debut in Detective Comics #28 (June 1939).",
+        "sourceReference": "DC Comics Archive",
+        "tags": ["batman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What are the names of Superman's adoptive human parents introduced in Superman #1 (1939)?",
+        "options": [
+          "Thomas and Martha Wayne",
+          "Jonathan and Martha Kent",
+          "Jor-El and Lara",
+          "Henry and Nora Allen"
+        ],
+        "correctOption": 1,
+        "explanation": "Jonathan and Martha Kent raised Kal-El as Clark Kent after first appearing in Superman #1 (June 1939).",
+        "sourceReference": "DC Comics Archive",
+        "tags": ["superman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 1956 Showcase issue debuted Barry Allen's Flash and is credited with launching comics' Silver Age?",
+        "options": [
+          "Showcase #1",
+          "Showcase #12",
+          "Showcase #4",
+          "Showcase #22"
+        ],
+        "correctOption": 2,
+        "explanation": "Edited by Julius Schwartz, Showcase #4 (October 1956) reinvented The Flash and sparked the Silver Age.",
+        "sourceReference": "DC Silver Age Archive",
+        "tags": ["flash", "silver-age"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which September 1961 story in The Flash #123 laid the foundation for the DC Multiverse by uniting Earth-1 and Earth-2 Flashes?",
+        "options": [
+          "Crisis on Infinite Earths",
+          "Zero Hour",
+          "Infinite Frontier",
+          "Flash of Two Worlds"
+        ],
+        "correctOption": 3,
+        "explanation": "'Flash of Two Worlds' by Gardner Fox and Carmine Infantino introduced parallel Earth-1 and Earth-2 continuity.",
+        "sourceReference": "DC Comics Archive",
+        "tags": ["multiverse", "flash"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What cosmic DC saga created by Jack Kirby in the early 1970s introduced Darkseid and Apokolips?",
+        "options": [
+          "The Fourth World",
+          "Emerald Twilight",
+          "Blackest Night",
+          "Kingdom Come"
+        ],
+        "correctOption": 0,
+        "explanation": "Jack Kirby launched New Gods, Mister Miracle, and The Forever People collectively as 'The Fourth World' after joining DC in 1970.",
+        "sourceReference": "DC Bronze Age Archive",
+        "tags": ["creators", "darkseid"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In what year did the company officially adopt 'DC Comics' as its formal corporate brand name?",
+        "options": [
+          "1967",
+          "1977",
+          "1985",
+          "1990"
+        ],
+        "correctOption": 1,
+        "explanation": "Although used informally since the 1940s, National Periodical Publications officially renamed itself DC Comics in 1977.",
+        "sourceReference": "DC Corporate History",
+        "tags": ["history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which renowned graphic designer created the iconic circular 'DC bullet' logo unveiled in 1977?",
+        "options": [
+          "Paul Rand",
+          "Saul Bass",
+          "Milton Glaser",
+          "Massimo Vignelli"
+        ],
+        "correctOption": 2,
+        "explanation": "Publisher Jenette Kahn commissioned Milton Glaser to design the famous 'DC bullet' emblem introduced in February 1977.",
+        "sourceReference": "DC Design Archive",
+        "tags": ["design", "logo"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 1985–86 12-issue limited series by Marv Wolfman and George Pérez streamlined DC continuity into pre- and post-Crisis eras?",
+        "options": [
+          "Zero Hour",
+          "Infinite Crisis",
+          "Final Crisis",
+          "Crisis on Infinite Earths"
+        ],
+        "correctOption": 3,
+        "explanation": "Crisis on Infinite Earths reshaped DC Universe continuity for decades afterward.",
+        "sourceReference": "DC Publishing Archive",
+        "tags": ["events"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who wrote and illustrated the acclaimed 1986 miniseries The Dark Knight Returns?",
+        "options": [
+          "Frank Miller",
+          "Alan Moore",
+          "Grant Morrison",
+          "Neil Gaiman"
+        ],
+        "correctOption": 0,
+        "explanation": "Frank Miller's The Dark Knight Returns (1986) helped bring psychological realism and mainstream acclaim to graphic novels.",
+        "sourceReference": "DC Comics Archive",
+        "tags": ["batman", "modern-age"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which mature-readers DC graphic novel was created by writer Alan Moore and artist Dave Gibbons?",
+        "options": [
+          "Sandman",
+          "Watchmen",
+          "V for Vendetta",
+          "Swamp Thing"
+        ],
+        "correctOption": 1,
+        "explanation": "Moore and Gibbons' Watchmen became a landmark work in comic-book literature and modern literary criticism.",
+        "sourceReference": "DC Modern Age Archive",
+        "tags": ["watchmen", "creators"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What mature-readers imprint did DC launch in 1993 that housed Sandman, Fables, and Preacher?",
+        "options": [
+          "WildStorm",
+          "Impact Comics",
+          "Vertigo",
+          "Milestone"
+        ],
+        "correctOption": 2,
+        "explanation": "Following Alan Moore, Neil Gaiman, and Grant Morrison's horror-fantasy boom, DC established Vertigo in 1993.",
+        "sourceReference": "DC Publishing History",
+        "tags": ["imprints"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which director helmed the June 1989 blockbuster Batman film starring Michael Keaton?",
+        "options": [
+          "Joel Schumacher",
+          "Richard Donner",
+          "Christopher Nolan",
+          "Tim Burton"
+        ],
+        "correctOption": 3,
+        "explanation": "Tim Burton's Batman (June 1989) became a cultural phenomenon following Warner Communications' merger with Time Inc.",
+        "sourceReference": "Warner Bros. Film Archive",
+        "tags": ["cinema", "batman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What did DC name its 2011 publishing-line reboot of 52 title #1s following the Flashpoint storyline?",
+        "options": [
+          "The New 52",
+          "DC Rebirth",
+          "Dawn of DC",
+          "Infinite Frontier"
+        ],
+        "correctOption": 0,
+        "explanation": "The New 52 relaunched DC's entire line with 52 new issue #1s starting in 2011.",
+        "sourceReference": "DC Entertainment Archive",
+        "tags": ["modern-comics"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What 2016 DC Comics relaunch opened with an 80-page one-shot written by Geoff Johns to restore classic legacies?",
+        "options": [
+          "The New 52",
+          "DC Rebirth",
+          "Convergence",
+          "Dark Crisis"
+        ],
+        "correctOption": 1,
+        "explanation": "DC Rebirth (2016) revived pre-New 52 character relationships and was hailed both critically and commercially.",
+        "sourceReference": "DC Entertainment Archive",
+        "tags": ["modern-comics"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In what year did Christopher Nolan's Batman Begins premiere in theaters?",
+        "options": [
+          "2002",
+          "2008",
+          "2005",
+          "2012"
+        ],
+        "correctOption": 2,
+        "explanation": "Batman Begins was released in 2005, launching Nolan's critically acclaimed Dark Knight trilogy.",
+        "sourceReference": "Warner Bros. Archive",
+        "tags": ["cinema", "batman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2013 Zack Snyder film officially kicked off the DC Extended Universe (DCEU)?",
+        "options": [
+          "Green Lantern",
+          "Batman v Superman: Dawn of Justice",
+          "Justice League",
+          "Man of Steel"
+        ],
+        "correctOption": 3,
+        "explanation": "Released June 14, 2013, Man of Steel launched Warner Bros.' interconnected DC Extended Universe.",
+        "sourceReference": "DCEU Film Archive",
+        "tags": ["dceu", "superman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who starred as Clark Kent / Superman in Man of Steel (2013) and Batman v Superman (2016)?",
+        "options": [
+          "Henry Cavill",
+          "Brandon Routh",
+          "Tyler Hoechlin",
+          "Tom Welling"
+        ],
+        "correctOption": 0,
+        "explanation": "Henry Cavill was cast as Clark Kent / Superman in January 2011 for Man of Steel.",
+        "sourceReference": "DCEU Cast Archive",
+        "tags": ["dceu", "superman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2016 film introduced Gal Gadot's Wonder Woman, Jason Momoa's Aquaman, and Ezra Miller's Flash alongside Ben Affleck's Batman?",
+        "options": [
+          "Suicide Squad",
+          "Batman v Superman: Dawn of Justice",
+          "Justice League",
+          "The Flash"
+        ],
+        "correctOption": 1,
+        "explanation": "Batman v Superman: Dawn of Justice (2016) debuted Affleck's Batman, Gadot's Wonder Woman, Miller's Flash, Momoa's Aquaman, and Ray Fisher's Cyborg.",
+        "sourceReference": "DCEU Archive",
+        "tags": ["dceu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who directed Wonder Woman (2017) and its 2020 sequel Wonder Woman 1984?",
+        "options": [
+          "Cathy Yan",
+          "Michelle MacLaren",
+          "Patty Jenkins",
+          "Ava DuVernay"
+        ],
+        "correctOption": 2,
+        "explanation": "Patty Jenkins directed both Gal Gadot-led Wonder Woman solo features.",
+        "sourceReference": "DCEU Directors Archive",
+        "tags": ["dceu", "wonder-woman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2018 film became the highest-grossing DC Comics movie in the DCEU at over $1.15 billion worldwide?",
+        "options": [
+          "Wonder Woman",
+          "Batman v Superman",
+          "Shazam!",
+          "Aquaman"
+        ],
+        "correctOption": 3,
+        "explanation": "James Wan's Aquaman (2018), starring Jason Momoa, grossed more than $1.15 billion globally.",
+        "sourceReference": "Box Office & DCEU Archive",
+        "tags": ["dceu", "aquaman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who directed the billion-dollar 2018 DCEU hit Aquaman?",
+        "options": [
+          "James Wan",
+          "Zack Snyder",
+          "David F. Sandberg",
+          "David Ayer"
+        ],
+        "correctOption": 0,
+        "explanation": "James Wan directed Aquaman (2018) and returned to direct its 2023 sequel.",
+        "sourceReference": "DCEU Directors Archive",
+        "tags": ["dceu", "aquaman"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In Shazam! (2019), who played the adult superhero alter ego of teenager Billy Batson?",
+        "options": [
+          "Dwayne Johnson",
+          "Zachary Levi",
+          "Armie Hammer",
+          "John Cena"
+        ],
+        "correctOption": 1,
+        "explanation": "Zachary Levi portrayed the adult Shazam alongside Asher Angel as Billy Batson.",
+        "sourceReference": "DCEU Archive",
+        "tags": ["dceu", "shazam"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2020 spin-off starring Margot Robbie was the first theatrical R-rated installment in the DCEU?",
+        "options": [
+          "The Suicide Squad",
+          "Wonder Woman 1984",
+          "Birds of Prey",
+          "Gotham City Sirens"
+        ],
+        "correctOption": 2,
+        "explanation": "Directed by Cathy Yan, Birds of Prey (2020) followed Harley Quinn alongside Black Canary, Huntress, and Renee Montoya.",
+        "sourceReference": "DCEU Archive",
+        "tags": ["dceu", "harley-quinn"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "On which streaming service did the four-hour Zack Snyder's Justice League premiere on March 18, 2021?",
+        "options": [
+          "Netflix",
+          "Disney+",
+          "Prime Video",
+          "HBO Max"
+        ],
+        "correctOption": 3,
+        "explanation": "After years of fan campaigning, Warner Bros. released Zack Snyder's Justice League on HBO Max in March 2021.",
+        "sourceReference": "HBO Max / DC Archive",
+        "tags": ["dceu", "snyder-cut"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which filmmaker wrote and directed 2021's The Suicide Squad before later becoming co-CEO of DC Studios?",
+        "options": [
+          "James Gunn",
+          "Gavin O'Connor",
+          "David Ayer",
+          "Joss Whedon"
+        ],
+        "correctOption": 0,
+        "explanation": "James Gunn wrote and directed The Suicide Squad (2021) and its spin-off series Peacemaker.",
+        "sourceReference": "DC Studios Archive",
+        "tags": ["dceu", "directors"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2023 film served as the 15th and final theatrical release of the DCEU?",
+        "options": [
+          "Blue Beetle",
+          "Aquaman and the Lost Kingdom",
+          "The Flash",
+          "Shazam! Fury of the Gods"
+        ],
+        "correctOption": 1,
+        "explanation": "Aquaman and the Lost Kingdom closed out the DCEU film slate in December 2023.",
+        "sourceReference": "DCEU Filmography",
+        "tags": ["dceu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who were appointed co-chairmen and co-CEOs of the newly formed DC Studios in late 2022?",
+        "options": [
+          "Walter Hamada and Geoff Johns",
+          "Zack Snyder and Deborah Snyder",
+          "James Gunn and Peter Safran",
+          "Greg Berlanti and Jim Lee"
+        ],
+        "correctOption": 2,
+        "explanation": "James Gunn and producer Peter Safran took leadership of DC Studios in November 2022 to launch the new DC Universe (DCU).",
+        "sourceReference": "Warner Bros. Discovery Archive",
+        "tags": ["dcu", "leadership"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What virtual 24-hour global DC fan event debuted in August 2020 during pandemic convention cancellations?",
+        "options": [
+          "DC Con Live",
+          "Metropolis Expo",
+          "WarnerVerse",
+          "DC FanDome"
+        ],
+        "correctOption": 3,
+        "explanation": "DC FanDome launched in August 2020 as an online-only convention showcasing DC films, games, and comics.",
+        "sourceReference": "Warner Bros. Archive",
+        "tags": ["events"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which actor played Bruce Wayne / Batman in Tim Burton's 1989 film and returned in 2023's The Flash?",
+        "options": [
+          "Michael Keaton",
+          "Val Kilmer",
+          "George Clooney",
+          "Christian Bale"
+        ],
+        "correctOption": 0,
+        "explanation": "Michael Keaton reprised his 1989–1992 Batman role alongside Ezra Miller's Barry Allen in 2023's The Flash.",
+        "sourceReference": "DCEU Film Archive",
+        "tags": ["batman", "the-flash"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In Blue Beetle (2023), what is the name of the graduate who becomes host to the alien Scarab armor?",
+        "options": [
+          "Ted Kord",
+          "Jaime Reyes",
+          "Dan Garrett",
+          "Booster Gold"
+        ],
+        "correctOption": 1,
+        "explanation": "College graduate Jaime Reyes becomes the third Blue Beetle when chosen by the alien Scarab in 2023's Blue Beetle.",
+        "sourceReference": "DC Films Archive",
+        "tags": ["blue-beetle"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which 2016 DCEU supervillain team-up featured Will Smith's Deadshot, Margot Robbie's Harley Quinn, and Viola Davis's Amanda Waller?",
+        "options": [
+          "Justice Society",
+          "Secret Six",
+          "Suicide Squad",
+          "Doom Patrol"
+        ],
+        "correctOption": 2,
+        "explanation": "Directed by David Ayer, Suicide Squad (2016) introduced Amanda Waller's Task Force X on the big screen.",
+        "sourceReference": "DCEU Film Archive",
+        "tags": ["dceu"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What was the title of the 2024 DC Universe (DCU) slate chapter unveiled by James Gunn and Peter Safran?",
+        "options": [
+          "Age of Heroes",
+          "Kingdom of Steel",
+          "Legends Reborn",
+          "Chapter One: Gods and Monsters"
+        ],
+        "correctOption": 3,
+        "explanation": "James Gunn and Peter Safran titled their inaugural DCU slate 'Chapter One: Gods and Monsters'.",
+        "sourceReference": "DC Studios Archive",
+        "tags": ["dcu"],
+        "reviewStatus": "approved"
+      }
+    ]
+  }
+}

@@ -10,10 +10,24 @@ export function getStandingsStatusSummary(standings: BattleStandings): {
   detail: string;
 } {
   if (!standings.isOfficial || standings.winnerStatus === "insufficient_participation") {
+    const [s1, s2] = standings.sides;
+    const totalPlayers = (s1?.eligiblePlayers ?? 0) + (s2?.eligiblePlayers ?? 0);
+
+    let headline = "Competition open — post the first score";
+    if (totalPlayers > 0 && s1 && s2) {
+      if (s1.sideAverage > s2.sideAverage) {
+        headline = `${s1.name} leads live standings`;
+      } else if (s2.sideAverage > s1.sideAverage) {
+        headline = `${s2.name} leads live standings`;
+      } else {
+        headline = "Deadlocked in live standings";
+      }
+    }
+
     return {
-      badgeText: "Provisional • Insufficient participation",
-      headline: "No official winner declared yet",
-      detail: `Each side needs at least ${standings.minEligiblePerSide} eligible players before an official winner is declared.`,
+      badgeText: "Live Provisional • Insufficient participation",
+      headline,
+      detail: `Scores count immediately on the live leaderboard. Official Winner status unlocks once each camp reaches ${standings.minEligiblePerSide} eligible players.`,
     };
   }
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { getContrastInk, splitEditorialVsTitle } from "@/lib/color-contrast";
 import { validateLaunchDataset } from "@/lib/question-schema";
 
-describe("Launch and Music editorial datasets", () => {
+describe("Launch, Music, Culture & Football editorial datasets", () => {
   it("messi-vs-ronaldo contains >= 40 valid, distinct, source-cited questions per side", () => {
     const raw = JSON.parse(
       fs.readFileSync(
@@ -32,6 +32,36 @@ describe("Launch and Music editorial datasets", () => {
     if (res.ok) {
       expect(res.counts["team-wizkid"]).toBeGreaterThanOrEqual(40);
       expect(res.counts["team-davido"]).toBeGreaterThanOrEqual(40);
+    }
+  });
+
+  it("marvel-vs-dc contains >= 40 valid, distinct, source-cited questions per side", () => {
+    const raw = JSON.parse(
+      fs.readFileSync(
+        path.join(process.cwd(), "content", "culture-battle.json"),
+        "utf8"
+      )
+    );
+    const res = validateLaunchDataset(raw);
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.counts["team-marvel"]).toBeGreaterThanOrEqual(40);
+      expect(res.counts["team-dc"]).toBeGreaterThanOrEqual(40);
+    }
+  });
+
+  it("arsenal-vs-chelsea contains >= 40 valid, distinct, source-cited questions per side", () => {
+    const raw = JSON.parse(
+      fs.readFileSync(
+        path.join(process.cwd(), "content", "arsenal-chelsea.json"),
+        "utf8"
+      )
+    );
+    const res = validateLaunchDataset(raw);
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.counts["team-arsenal"]).toBeGreaterThanOrEqual(40);
+      expect(res.counts["team-chelsea"]).toBeGreaterThanOrEqual(40);
     }
   });
 
