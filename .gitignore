@@ -32,9 +32,21 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# android / release signing artifacts (never commit keystores or build output)
+*.jks
+*.keystore
+keystore.properties
+android/app/build/
+android/.gradle/
+android/local.properties
 
 # vercel
 .vercel
+
+# supabase cli temp
+supabase/.temp
 
 # typescript
 *.tsbuildinfo

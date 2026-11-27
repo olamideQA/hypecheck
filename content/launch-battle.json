@@ -1,0 +1,753 @@
+{
+  "battle": {
+    "slug": "messi-vs-ronaldo",
+    "title": "Messi vs Ronaldo",
+    "category": "football",
+    "description": "Two iconic football eras go head-to-head. Pick your side, answer five verified trivia questions per attempt, and lift your community's average score.",
+    "rulesSummary": "5 questions per attempt, 10 points per right answer (max 50), 3 competitive attempts per day (Africa/Lagos), side locks on first attempt, and 30+ eligible players required per side for an official winner.",
+    "limitTimezone": "Africa/Lagos",
+    "minEligiblePerSide": 30,
+    "sides": [
+      {
+        "slot": 1,
+        "name": "Team Messi",
+        "slug": "team-messi",
+        "accentHex": "#0EA5E9",
+        "badgeLabel": "LM10"
+      },
+      {
+        "slot": 2,
+        "name": "Team Ronaldo",
+        "slug": "team-ronaldo",
+        "accentHex": "#F43F5E",
+        "badgeLabel": "CR7"
+      }
+    ]
+  },
+  "questionsBySide": {
+    "team-messi": [
+      {
+        "prompt": "In which Argentine city was Lionel Messi born in June 1987?",
+        "options": ["Buenos Aires", "Rosario", "Córdoba", "Mendoza"],
+        "correctOption": 1,
+        "explanation": "Lionel Messi was born on 24 June 1987 in Rosario, Santa Fe, Argentina.",
+        "sourceReference": "FIFA Official Player Profile",
+        "tags": ["biography", "argentina"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Argentine youth academy did Messi play for before moving to FC Barcelona?",
+        "options": ["River Plate", "Boca Juniors", "Newell's Old Boys", "Rosario Central"],
+        "correctOption": 2,
+        "explanation": "Messi spent his early youth years with Newell's Old Boys in Rosario.",
+        "sourceReference": "FC Barcelona Official Archive",
+        "tags": ["youth", "argentina"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which shirt number did Messi first wear in official senior matches for FC Barcelona?",
+        "options": ["10", "19", "30", "17"],
+        "correctOption": 2,
+        "explanation": "Messi broke into Barcelona's first team wearing number 30 before switching to 19 and later 10.",
+        "sourceReference": "FC Barcelona Official Archive",
+        "tags": ["barcelona", "jersey"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Lionel Messi win his first Ballon d'Or?",
+        "options": ["2007", "2009", "2010", "2011"],
+        "correctOption": 1,
+        "explanation": "Messi won his first Ballon d'Or in 2009 following Barcelona's historic treble season.",
+        "sourceReference": "France Football Ballon d'Or Archive",
+        "tags": ["awards", "ballon-dor"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which calendar year did Messi score a record 91 goals for club and country?",
+        "options": ["2010", "2011", "2012", "2015"],
+        "correctOption": 2,
+        "explanation": "Messi netted 91 official goals across all competitions in calendar year 2012.",
+        "sourceReference": "FIFA & Guinness World Records",
+        "tags": ["records", "barcelona"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which club did Messi join in August 2021 after departing FC Barcelona?",
+        "options": ["Manchester City", "Paris Saint-Germain", "Chelsea", "Inter Milan"],
+        "correctOption": 1,
+        "explanation": "Messi signed a two-year deal with Paris Saint-Germain in August 2021.",
+        "sourceReference": "Paris Saint-Germain Official Announcement",
+        "tags": ["transfers", "psg"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Major League Soccer club did Messi join in the summer of 2023?",
+        "options": ["LA Galaxy", "Inter Miami CF", "New York City FC", "Atlanta United"],
+        "correctOption": 1,
+        "explanation": "Messi joined Inter Miami CF in July 2023.",
+        "sourceReference": "MLS Official Archive",
+        "tags": ["mls", "inter-miami"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which tournament gave Messi his first major senior international trophy with Argentina?",
+        "options": ["2014 FIFA World Cup", "2021 Copa América", "2019 Copa América", "2016 Copa América Centenario"],
+        "correctOption": 1,
+        "explanation": "Argentina lifted the 2021 Copa América trophy in July 2021.",
+        "sourceReference": "CONMEBOL Official Records",
+        "tags": ["argentina", "copa-america"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which national team did Argentina defeat 1-0 in the 2021 Copa América final?",
+        "options": ["Chile", "Uruguay", "Brazil", "Colombia"],
+        "correctOption": 2,
+        "explanation": "Argentina beat host nation Brazil 1-0 at the Maracanã on 10 July 2021.",
+        "sourceReference": "CONMEBOL Official Match Report",
+        "tags": ["copa-america", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which country hosted the 2022 FIFA World Cup won by Messi and Argentina?",
+        "options": ["Russia", "Qatar", "Brazil", "Germany"],
+        "correctOption": 1,
+        "explanation": "The 2022 FIFA World Cup was hosted in Qatar.",
+        "sourceReference": "FIFA World Cup 2022 Official Report",
+        "tags": ["world-cup", "argentina"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which team did Argentina defeat on penalties in the 2022 FIFA World Cup final?",
+        "options": ["Croatia", "Netherlands", "France", "Germany"],
+        "correctOption": 2,
+        "explanation": "Argentina beat France 4-2 in a penalty shootout after a 3-3 draw after extra time.",
+        "sourceReference": "FIFA World Cup 2022 Official Match Report",
+        "tags": ["world-cup", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which city did Messi win an Olympic football gold medal with Argentina in 2008?",
+        "options": ["Athens", "Beijing", "London", "Rio de Janeiro"],
+        "correctOption": 1,
+        "explanation": "Argentina defeated Nigeria 1-0 in Beijing to win the 2008 Olympic men's football gold.",
+        "sourceReference": "IOC Official Olympic Results",
+        "tags": ["olympics", "argentina"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Messi win the FIFA World Youth Championship (U-20 World Cup) with Argentina?",
+        "options": ["2003", "2005", "2007", "2009"],
+        "correctOption": 1,
+        "explanation": "Messi won both the Golden Ball and Golden Shoe as Argentina lifted the 2005 U-20 World Cup.",
+        "sourceReference": "FIFA Youth Tournament Archive",
+        "tags": ["youth", "world-cup"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which English club did Messi score a famous header in the 2009 UEFA Champions League final in Rome?",
+        "options": ["Chelsea", "Liverpool", "Manchester United", "Arsenal"],
+        "correctOption": 2,
+        "explanation": "Messi scored Barcelona's second goal with a looping header in their 2-0 win over Manchester United.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "At which stadium did Messi lift the 2011 UEFA Champions League trophy after scoring in a 3-1 final victory?",
+        "options": ["San Siro", "Wembley Stadium", "Allianz Arena", "Stade de France"],
+        "correctOption": 1,
+        "explanation": "FC Barcelona beat Manchester United 3-1 at Wembley Stadium in London on 28 May 2011.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "wembley"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Who coached FC Barcelona during their historic 2008-09 treble season with Messi?",
+        "options": ["Frank Rijkaard", "Pep Guardiola", "Luis Enrique", "Tito Vilanova"],
+        "correctOption": 1,
+        "explanation": "Pep Guardiola guided Barcelona to La Liga, Copa del Rey, and Champions League titles in 2008-09.",
+        "sourceReference": "FC Barcelona Official History",
+        "tags": ["barcelona", "managers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What shirt number did Messi wear during his two seasons at Paris Saint-Germain?",
+        "options": ["10", "19", "30", "7"],
+        "correctOption": 2,
+        "explanation": "With Neymar wearing number 10 at PSG, Messi chose his original debut number 30.",
+        "sourceReference": "Ligue 1 Official Player Registry",
+        "tags": ["psg", "jersey"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year was Lionel Messi awarded his eighth Ballon d'Or?",
+        "options": ["2021", "2022", "2023", "2024"],
+        "correctOption": 2,
+        "explanation": "Messi received his eighth Ballon d'Or in October 2023 following his 2022 World Cup triumph.",
+        "sourceReference": "France Football Ballon d'Or Archive",
+        "tags": ["ballon-dor", "awards"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which European national team did Messi score all five goals in a 5-0 Argentina friendly win in June 2022?",
+        "options": ["Lithuania", "Estonia", "Latvia", "Andorra"],
+        "correctOption": 1,
+        "explanation": "Messi scored five goals against Estonia in Pamplona on 5 June 2022.",
+        "sourceReference": "AFA Official Match Records",
+        "tags": ["argentina", "records"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which club did Messi score four goals against in a single 2010 Champions League quarter-final second leg at Camp Nou?",
+        "options": ["Bayern Munich", "Arsenal", "Inter Milan", "Lyon"],
+        "correctOption": 1,
+        "explanation": "Messi scored four times as Barcelona defeated Arsenal 4-1 on 6 April 2010.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "barcelona"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which German club did Messi become the first player to score five goals in one Champions League match in March 2012?",
+        "options": ["Borussia Dortmund", "Schalke 04", "Bayer Leverkusen", "Werder Bremen"],
+        "correctOption": 2,
+        "explanation": "Messi scored five goals in Barcelona's 7-1 victory over Bayer Leverkusen on 7 March 2012.",
+        "sourceReference": "UEFA Champions League Official Records",
+        "tags": ["ucl", "records"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Argentina head coach permanently named Messi captain of the senior national team in 2011?",
+        "options": ["Diego Maradona", "Alejandro Sabella", "Tata Martino", "Lionel Scaloni"],
+        "correctOption": 1,
+        "explanation": "Alejandro Sabella appointed Messi as permanent Argentina captain upon taking charge in 2011.",
+        "sourceReference": "AFA Official Records",
+        "tags": ["argentina", "captaincy"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which is Lionel Messi's natural dominant kicking foot?",
+        "options": ["Right foot", "Left foot", "Equal with neither dominant", "Switches every match"],
+        "correctOption": 1,
+        "explanation": "Messi is famously left-footed, scoring most of his career goals with his left foot.",
+        "sourceReference": "FIFA Official Technical Report",
+        "tags": ["style", "biography"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which club did Messi score his first official senior La Liga goal for Barcelona in May 2005?",
+        "options": ["Espanyol", "Albacete", "Getafe", "Real Betis"],
+        "correctOption": 1,
+        "explanation": "Messi chipped Albacete's goalkeeper on 1 May 2005 from a Ronaldinho assist.",
+        "sourceReference": "La Liga Official Archive",
+        "tags": ["barcelona", "laliga"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which individual tournament award did Messi win at both the 2014 and 2022 FIFA World Cups?",
+        "options": ["Golden Boot", "Golden Ball", "Golden Glove", "Best Young Player"],
+        "correctOption": 1,
+        "explanation": "Messi became the first player to win the FIFA World Cup Golden Ball twice, in 2014 and 2022.",
+        "sourceReference": "FIFA World Cup Awards Archive",
+        "tags": ["world-cup", "awards"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Messi win a second continental treble with Barcelona under manager Luis Enrique?",
+        "options": ["2013", "2014", "2015", "2016"],
+        "correctOption": 2,
+        "explanation": "Barcelona won La Liga, Copa del Rey, and the Champions League in 2014-15.",
+        "sourceReference": "FC Barcelona Official History",
+        "tags": ["barcelona", "trophies"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which attacking trio was famously nicknamed 'MSN' alongside Lionel Messi at FC Barcelona?",
+        "options": ["Messi, Sánchez, Neymar", "Messi, Suárez, Neymar", "Messi, Silva, Navas", "Messi, Savinho, Nolito"],
+        "correctOption": 1,
+        "explanation": "Lionel Messi, Luis Suárez, and Neymar formed Barcelona's prolific MSN trio from 2014 to 2017.",
+        "sourceReference": "FC Barcelona Official Archive",
+        "tags": ["barcelona", "teammates"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which season did Messi win his first European Golden Shoe award?",
+        "options": ["2008-09", "2009-10", "2010-11", "2011-12"],
+        "correctOption": 1,
+        "explanation": "Messi won his first European Golden Shoe in 2009-10 after scoring 34 La Liga goals.",
+        "sourceReference": "European Sports Media Archive",
+        "tags": ["awards", "laliga"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Messi share the Laureus World Sportsman of the Year award with Lewis Hamilton?",
+        "options": ["2018", "2019", "2020", "2022"],
+        "correctOption": 2,
+        "explanation": "In February 2020, Messi became the first footballer to win the Laureus World Sportsman of the Year award.",
+        "sourceReference": "Laureus World Sports Awards Archive",
+        "tags": ["awards", "milestones"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which European champion did Messi's Argentina defeat 3-0 in the 2022 Finalissima at Wembley?",
+        "options": ["Spain", "England", "Italy", "Portugal"],
+        "correctOption": 2,
+        "explanation": "Argentina defeated Euro 2020 winners Italy 3-0 on 1 June 2022.",
+        "sourceReference": "UEFA & CONMEBOL Official Match Report",
+        "tags": ["argentina", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which Spanish autonomous community is Messi's longtime club FC Barcelona located?",
+        "options": ["Andalusia", "Catalonia", "Galicia", "Basque Country"],
+        "correctOption": 1,
+        "explanation": "FC Barcelona is based in Barcelona, the capital of Catalonia.",
+        "sourceReference": "FC Barcelona Official Club Profile",
+        "tags": ["barcelona", "geography"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which trophy did Messi lift with Inter Miami CF in August 2023 shortly after joining the club?",
+        "options": ["MLS Cup", "US Open Cup", "Leagues Cup", "CONCACAF Champions Cup"],
+        "correctOption": 2,
+        "explanation": "Inter Miami won the inaugural expanded Leagues Cup in August 2023, defeating Nashville SC on penalties.",
+        "sourceReference": "Leagues Cup Official Archive",
+        "tags": ["inter-miami", "trophies"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which country hosted the 2016 Copa América Centenario tournament?",
+        "options": ["Chile", "Argentina", "United States", "Brazil"],
+        "correctOption": 2,
+        "explanation": "The 2016 Copa América Centenario was staged across the United States.",
+        "sourceReference": "CONMEBOL Official Records",
+        "tags": ["copa-america", "argentina"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which attacking role did Messi predominantly begin his Barcelona career under Frank Rijkaard before moving centrally?",
+        "options": ["Left wing-back", "Right winger", "Central defensive midfielder", "Target striker"],
+        "correctOption": 1,
+        "explanation": "Messi started out cutting inside from the right wing before Pep Guardiola moved him into a central false-nine role.",
+        "sourceReference": "FC Barcelona Official Tactical Archive",
+        "tags": ["tactics", "barcelona"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "At which stadium did Barcelona defeat Juventus 3-1 to win the 2015 UEFA Champions League final?",
+        "options": ["Olympiastadion Berlin", "Millennium Stadium Cardiff", "Estádio da Luz Lisbon", "Stadio Olimpico Rome"],
+        "correctOption": 0,
+        "explanation": "The 2015 Champions League final was played at Berlin's Olympiastadion on 6 June 2015.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which jersey number did Messi wear at FC Barcelona from the 2008-09 season until his departure in 2021?",
+        "options": ["9", "10", "11", "19"],
+        "correctOption": 1,
+        "explanation": "Messi inherited the number 10 shirt from Ronaldinho ahead of the 2008-09 season.",
+        "sourceReference": "FC Barcelona Official Archive",
+        "tags": ["barcelona", "jersey"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which legendary Argentine number 10 coached Messi during the 2010 FIFA World Cup?",
+        "options": ["Mario Kempes", "Diego Maradona", "Gabriel Batistuta", "Daniel Passarella"],
+        "correctOption": 1,
+        "explanation": "Diego Maradona served as Argentina head coach at the 2010 World Cup in South Africa.",
+        "sourceReference": "FIFA World Cup 2010 Official Report",
+        "tags": ["world-cup", "argentina"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which goalkeeper did Messi beat in the 2011 UEFA Champions League final at Wembley?",
+        "options": ["Petr Čech", "Edwin van der Sar", "David de Gea", "Manuel Neuer"],
+        "correctOption": 1,
+        "explanation": "Edwin van der Sar was Manchester United's goalkeeper in the 2011 final.",
+        "sourceReference": "UEFA Official Match Sheet 2011 Final",
+        "tags": ["ucl", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which month and year did Messi make his official competitive first-team debut for FC Barcelona against Espanyol?",
+        "options": ["October 2004", "January 2003", "August 2006", "May 2002"],
+        "correctOption": 0,
+        "explanation": "Messi made his official senior Barcelona debut on 16 October 2004 against RCD Espanyol.",
+        "sourceReference": "FC Barcelona Official Match Archive",
+        "tags": ["debut", "barcelona"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which European club signed 13-year-old Messi to its La Masia academy in 2000?",
+        "options": ["Real Madrid", "FC Barcelona", "Atlético Madrid", "Valencia"],
+        "correctOption": 1,
+        "explanation": "FC Barcelona famously agreed to sign Messi into its La Masia academy in late 2000.",
+        "sourceReference": "FC Barcelona Official Biography",
+        "tags": ["la-masia", "youth"],
+        "reviewStatus": "approved"
+      }
+    ],
+    "team-ronaldo": [
+      {
+        "prompt": "On which Portuguese Atlantic island was Cristiano Ronaldo born in February 1985?",
+        "options": ["São Miguel", "Madeira", "Terceira", "Porto Santo"],
+        "correctOption": 1,
+        "explanation": "Cristiano Ronaldo was born on 5 February 1985 in Funchal on the island of Madeira.",
+        "sourceReference": "FPF Official Player Profile",
+        "tags": ["biography", "portugal"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Portuguese club gave Cristiano Ronaldo his senior professional debut?",
+        "options": ["FC Porto", "SL Benfica", "Sporting CP", "SC Braga"],
+        "correctOption": 2,
+        "explanation": "Ronaldo progressed from Sporting CP's academy to make his senior debut in 2002.",
+        "sourceReference": "Liga Portugal Official Archive",
+        "tags": ["sporting", "debut"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Cristiano Ronaldo first sign for Manchester United from Sporting CP?",
+        "options": ["2001", "2003", "2005", "2006"],
+        "correctOption": 1,
+        "explanation": "Manchester United signed Ronaldo in August 2003 ahead of the 2003-04 season.",
+        "sourceReference": "Manchester United Official History",
+        "tags": ["man-united", "transfers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which legendary manager signed Ronaldo for Manchester United in 2003?",
+        "options": ["Arsène Wenger", "José Mourinho", "Sir Alex Ferguson", "Rafael Benítez"],
+        "correctOption": 2,
+        "explanation": "Sir Alex Ferguson secured Ronaldo's signature right after a friendly against Sporting CP.",
+        "sourceReference": "Manchester United Official History",
+        "tags": ["man-united", "managers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which iconic shirt number did Ronaldo inherit upon joining Manchester United in 2003?",
+        "options": ["9", "10", "7", "11"],
+        "correctOption": 2,
+        "explanation": "Ronaldo took Manchester United's famous number 7 shirt vacated by David Beckham.",
+        "sourceReference": "Premier League Official Archive",
+        "tags": ["man-united", "jersey"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Cristiano Ronaldo win his first Ballon d'Or?",
+        "options": ["2007", "2008", "2009", "2013"],
+        "correctOption": 1,
+        "explanation": "Ronaldo won his first Ballon d'Or in 2008 after winning the Premier League and Champions League.",
+        "sourceReference": "France Football Ballon d'Or Archive",
+        "tags": ["ballon-dor", "awards"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which city did Manchester United win the 2008 UEFA Champions League final with Ronaldo scoring in normal time?",
+        "options": ["Rome", "Moscow", "Athens", "Paris"],
+        "correctOption": 1,
+        "explanation": "The 2008 Champions League final took place at Luzhniki Stadium in Moscow against Chelsea.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Spanish club signed Ronaldo from Manchester United in 2009 for a then-world-record fee?",
+        "options": ["FC Barcelona", "Atlético Madrid", "Real Madrid", "Sevilla"],
+        "correctOption": 2,
+        "explanation": "Real Madrid completed Ronaldo's world-record transfer in the summer of 2009.",
+        "sourceReference": "Real Madrid CF Official Archive",
+        "tags": ["real-madrid", "transfers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Real Madrid win 'La Décima'—Ronaldo's first Champions League trophy with the club?",
+        "options": ["2012", "2013", "2014", "2015"],
+        "correctOption": 2,
+        "explanation": "Real Madrid beat Atlético Madrid 4-1 after extra time in Lisbon in May 2014.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["real-madrid", "ucl"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Italian club did Cristiano Ronaldo join in July 2018?",
+        "options": ["AC Milan", "Inter Milan", "Juventus", "AS Roma"],
+        "correctOption": 2,
+        "explanation": "Ronaldo transferred from Real Madrid to Juventus in July 2018.",
+        "sourceReference": "Juventus FC Official Announcement",
+        "tags": ["juventus", "transfers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Saudi Pro League club signed Ronaldo ahead of January 2023?",
+        "options": ["Al-Hilal", "Al-Nassr", "Al-Ittihad", "Al-Ahli"],
+        "correctOption": 1,
+        "explanation": "Al-Nassr announced Ronaldo's signing in late December 2022.",
+        "sourceReference": "Saudi Pro League Official Records",
+        "tags": ["al-nassr", "transfers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which major senior international tournament did Portugal win with Ronaldo as captain in 2016?",
+        "options": ["FIFA World Cup", "UEFA Euro 2016", "FIFA Confederations Cup", "UEFA Nations League"],
+        "correctOption": 1,
+        "explanation": "Portugal won their first major international title at UEFA Euro 2016.",
+        "sourceReference": "UEFA Euro Official History",
+        "tags": ["portugal", "euro"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which host nation did Portugal defeat 1-0 after extra time in the Euro 2016 final?",
+        "options": ["Germany", "Spain", "France", "Wales"],
+        "correctOption": 2,
+        "explanation": "Portugal defeated host nation France 1-0 at the Stade de France on 10 July 2016.",
+        "sourceReference": "UEFA Official Match Report",
+        "tags": ["euro", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which inaugural UEFA competition did Portugal win on home soil in June 2019?",
+        "options": ["UEFA Nations League", "UEFA Super Cup", "Finalissima", "UEFA Intertoto Cup"],
+        "correctOption": 0,
+        "explanation": "Portugal won the first edition of the UEFA Nations League in Porto in 2019.",
+        "sourceReference": "UEFA Nations League Official Archive",
+        "tags": ["portugal", "trophies"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which opponent did Portugal beat 1-0 in the 2019 UEFA Nations League final?",
+        "options": ["England", "Switzerland", "Netherlands", "Belgium"],
+        "correctOption": 2,
+        "explanation": "Portugal defeated the Netherlands 1-0 at Estádio do Dragão.",
+        "sourceReference": "UEFA Official Match Report",
+        "tags": ["portugal", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Ronaldo win the inaugural FIFA Puskás Award for his long-range strike against FC Porto?",
+        "options": ["2008", "2009", "2011", "2014"],
+        "correctOption": 1,
+        "explanation": "Ronaldo won the first FIFA Puskás Award in 2009 for his 40-yard goal in April 2009.",
+        "sourceReference": "FIFA Puskás Award Archive",
+        "tags": ["awards", "man-united"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which city hosted the 2017 UEFA Champions League final in which Ronaldo scored twice against Juventus?",
+        "options": ["Milan", "Cardiff", "Kyiv", "Madrid"],
+        "correctOption": 1,
+        "explanation": "Real Madrid defeated Juventus 4-1 at the National Stadium of Wales in Cardiff.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which club did Ronaldo score his celebrated overhead bicycle kick in April 2018 in Turin?",
+        "options": ["Napoli", "Juventus", "AS Roma", "Bayern Munich"],
+        "correctOption": 1,
+        "explanation": "Ronaldo scored his acrobatic overhead kick against Juventus in the 2017-18 quarter-finals.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "real-madrid"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which Iberian neighbor did Ronaldo score a hat-trick in a 3-3 draw at the 2018 FIFA World Cup?",
+        "options": ["Morocco", "Iran", "Spain", "Uruguay"],
+        "correctOption": 2,
+        "explanation": "Ronaldo scored all three Portugal goals in a classic 3-3 group-stage match against Spain in Sochi.",
+        "sourceReference": "FIFA World Cup 2018 Official Report",
+        "tags": ["world-cup", "portugal"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which shirt number did Ronaldo wear during his debut 2009-10 season at Real Madrid?",
+        "options": ["7", "9", "10", "11"],
+        "correctOption": 1,
+        "explanation": "Ronaldo wore number 9 in 2009-10 until club legend Raúl departed in 2010.",
+        "sourceReference": "Real Madrid CF Official Archive",
+        "tags": ["real-madrid", "jersey"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Ronaldo win his fifth career UEFA Champions League title with Real Madrid's win in Kyiv?",
+        "options": ["2016", "2017", "2018", "2019"],
+        "correctOption": 2,
+        "explanation": "Real Madrid's 3-1 triumph over Liverpool in Kyiv in 2018 secured Ronaldo's fifth Champions League medal.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "real-madrid"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which former club did Cristiano Ronaldo rejoin in August 2021?",
+        "options": ["Sporting CP", "Manchester United", "Real Madrid", "Porto"],
+        "correctOption": 1,
+        "explanation": "Ronaldo returned to Manchester United for a second spell in August 2021.",
+        "sourceReference": "Premier League Official Records",
+        "tags": ["man-united", "transfers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which Premier League season did Ronaldo win his first European Golden Shoe?",
+        "options": ["2006-07", "2007-08", "2008-09", "2009-10"],
+        "correctOption": 1,
+        "explanation": "Ronaldo scored 31 Premier League goals in 2007-08 to capture his first European Golden Shoe.",
+        "sourceReference": "European Sports Media Archive",
+        "tags": ["awards", "man-united"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "At which tournament did Ronaldo make his senior major-tournament debut and reach the final on home soil?",
+        "options": ["2002 World Cup", "UEFA Euro 2004", "2006 World Cup", "UEFA Euro 2008"],
+        "correctOption": 1,
+        "explanation": "A 19-year-old Ronaldo played at UEFA Euro 2004 in Portugal, scoring twice in the tournament.",
+        "sourceReference": "UEFA Euro Official History",
+        "tags": ["portugal", "euro"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which nation defeated Portugal 1-0 in the UEFA Euro 2004 final in Lisbon?",
+        "options": ["Czech Republic", "Greece", "France", "England"],
+        "correctOption": 1,
+        "explanation": "Greece defeated hosts Portugal 1-0 at Estádio da Luz on 4 July 2004.",
+        "sourceReference": "UEFA Euro 2004 Official Report",
+        "tags": ["euro", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Cristiano Ronaldo win his fifth Ballon d'Or?",
+        "options": ["2015", "2016", "2017", "2018"],
+        "correctOption": 2,
+        "explanation": "Ronaldo claimed his fifth Ballon d'Or in December 2017 after leading Real Madrid to La Liga and the Champions League.",
+        "sourceReference": "France Football Ballon d'Or Archive",
+        "tags": ["ballon-dor", "awards"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Atlético Madrid goalkeeper did Ronaldo score past with the decisive fifth penalty in the 2016 Champions League shootout?",
+        "options": ["Thibaut Courtois", "Jan Oblak", "David de Gea", "Keylor Navas"],
+        "correctOption": 1,
+        "explanation": "Ronaldo converted the winning fifth shootout penalty past Jan Oblak in Milan.",
+        "sourceReference": "UEFA Official Match Sheet 2016 Final",
+        "tags": ["ucl", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which Bundesliga club did Ronaldo score a 3-0 comeback hat-trick at the Bernabéu in the 2015-16 Champions League quarter-finals?",
+        "options": ["VfL Wolfsburg", "Hamburger SV", "Eintracht Frankfurt", "RB Leipzig"],
+        "correctOption": 0,
+        "explanation": "Trailing 2-0 from the first leg, Real Madrid advanced 3-2 on aggregate thanks to Ronaldo's hat-trick against Wolfsburg.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "real-madrid"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which country did Portugal eliminate via Ronaldo's four goals across two legs in the 2014 World Cup UEFA playoffs?",
+        "options": ["Denmark", "Sweden", "Norway", "Iceland"],
+        "correctOption": 1,
+        "explanation": "Ronaldo scored once in Lisbon and a hat-trick in Solna to beat Sweden 4-2 on aggregate in November 2013.",
+        "sourceReference": "FIFA World Cup 2014 Qualifying Archive",
+        "tags": ["portugal", "world-cup"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Italian league championship did Ronaldo win twice with Juventus in 2018-19 and 2019-20?",
+        "options": ["La Liga", "Serie A", "Bundesliga", "Ligue 1"],
+        "correctOption": 1,
+        "explanation": "Juventus won back-to-back Serie A Scudetto titles during Ronaldo's first two seasons in Turin.",
+        "sourceReference": "Lega Serie A Official Archive",
+        "tags": ["juventus", "trophies"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which Spanish city is Real Madrid CF based?",
+        "options": ["Seville", "Madrid", "Bilbao", "Valencia"],
+        "correctOption": 1,
+        "explanation": "Real Madrid CF is based in Spain's capital city, Madrid.",
+        "sourceReference": "Real Madrid CF Official Club Profile",
+        "tags": ["real-madrid", "geography"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "In which year did Cristiano Ronaldo make his senior international debut for Portugal against Kazakhstan?",
+        "options": ["2001", "2003", "2004", "2005"],
+        "correctOption": 1,
+        "explanation": "Ronaldo earned his first senior Portugal cap on 20 August 2003 in a 1-0 friendly win over Kazakhstan.",
+        "sourceReference": "FPF Official Match Archive",
+        "tags": ["portugal", "debut"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which Portugal forward scored the extra-time winner in the Euro 2016 final after Ronaldo left injured?",
+        "options": ["Nani", "Ricardo Quaresma", "Éder", "João Mário"],
+        "correctOption": 2,
+        "explanation": "Éder struck from long range in the 109th minute to seal Portugal's Euro 2016 victory.",
+        "sourceReference": "UEFA Official Match Report",
+        "tags": ["euro", "portugal"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "What well-known moniker combines Cristiano Ronaldo's initials and iconic jersey number?",
+        "options": ["CR10", "CR9", "CR7", "CR17"],
+        "correctOption": 2,
+        "explanation": "Ronaldo is globally known by the initials-and-number moniker CR7.",
+        "sourceReference": "FPF Official Profile",
+        "tags": ["biography", "jersey"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "At which Milan stadium did Real Madrid defeat Atlético Madrid on penalties in the 2016 Champions League final?",
+        "options": ["Stadio Olimpico", "San Siro", "Allianz Stadium", "Stadio Diego Armando Maradona"],
+        "correctOption": 1,
+        "explanation": "The 2016 UEFA Champions League final was played at San Siro in Milan.",
+        "sourceReference": "UEFA Champions League Official Archive",
+        "tags": ["ucl", "finals"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which club defeated Ronaldo's Manchester United 2-0 in the 2009 UEFA Champions League final in Rome?",
+        "options": ["Real Madrid", "FC Barcelona", "AC Milan", "Bayern Munich"],
+        "correctOption": 1,
+        "explanation": "FC Barcelona beat Manchester United 2-0 in the 2009 final.",
+        "sourceReference": "UEFA Official Match Report",
+        "tags": ["ucl", "man-united"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which FIFA individual award did Ronaldo win in both its 2016 and 2017 editions?",
+        "options": ["The Best FIFA Men's Player", "FIFA Fair Play Award", "FIFA Fan Award", "FIFA Golden Glove"],
+        "correctOption": 0,
+        "explanation": "Ronaldo won the first two editions of The Best FIFA Men's Player award in 2016 and 2017.",
+        "sourceReference": "FIFA Football Awards Archive",
+        "tags": ["awards", "fifa"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "At which Lisbon stadium's 2003 opening friendly did Ronaldo famously impress Manchester United players?",
+        "options": ["Estádio da Luz", "Estádio José Alvalade", "Estádio do Dragão", "Estádio Nacional"],
+        "correctOption": 1,
+        "explanation": "Sporting CP inaugurated Estádio José Alvalade by beating Manchester United 3-1 in August 2003.",
+        "sourceReference": "Sporting CP Official Archive",
+        "tags": ["sporting", "history"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Which manager guided Real Madrid and Ronaldo to three consecutive Champions League trophies from 2016 to 2018?",
+        "options": ["Carlo Ancelotti", "Zinedine Zidane", "José Mourinho", "Rafael Benítez"],
+        "correctOption": 1,
+        "explanation": "Zinedine Zidane led Real Madrid to three straight Champions League crowns between 2016 and 2018.",
+        "sourceReference": "Real Madrid CF Official History",
+        "tags": ["real-madrid", "managers"],
+        "reviewStatus": "approved"
+      },
+      {
+        "prompt": "Against which club did Ronaldo score twice on his second Manchester United debut in September 2021?",
+        "options": ["Leeds United", "Newcastle United", "Aston Villa", "West Ham United"],
+        "correctOption": 1,
+        "explanation": "Ronaldo netted twice in a 4-1 Old Trafford victory over Newcastle United on 11 September 2021.",
+        "sourceReference": "Premier League Official Match Report",
+        "tags": ["man-united", "premier-league"],
+        "reviewStatus": "approved"
+      }
+    ]
+  }
+}
