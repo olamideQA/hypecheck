@@ -248,14 +248,14 @@ export default function HomePage() {
           </span>
         </div>
 
-        <h1 className="font-editorial text-3xl font-black tracking-tight text-[#141414] sm:text-5xl">
-          Settle the debate. Drop the receipt.
+        <h1 className="font-editorial text-4xl font-black tracking-tight text-[#141414] sm:text-6xl">
+          Big fan? Prove it.
         </h1>
 
         <p className="max-w-2xl text-sm leading-relaxed text-[#3F3A31] sm:text-base">
-          Online arguments are just noise until you prove your side on{" "}
-          {brandConfig.appName}. Answer 5 verified questions in 60 seconds, stamp your
-          score onto the live ledger, and force rivals to beat your 1v1 callout link.
+          Online banter is just noise until you back it up on {brandConfig.appName}. Pick
+          your side, answer 5 verified questions in 60 seconds, stamp your score onto
+          the live ledger, and dare rivals to beat your 1v1 callout link.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs font-medium text-[#3F3A31]">

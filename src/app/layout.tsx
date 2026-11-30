@@ -28,11 +28,11 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(brandConfig.appUrl),
   title: {
-    default: `${brandConfig.appName} — Fan Rivalry Trivia Competition`,
+    default: `${brandConfig.appName} — Big Fan? Prove It.`,
     template: `%s | ${brandConfig.appName}`,
   },
   description:
-    "Choose your side, complete the 5-question trivia challenge, earn points, and share verified standings.",
+    "Settle internet banter with verified 60-second knowledge proofs. Pick your side, drop a 1v1 callout receipt, and climb global rankings.",
 };
 
 export const viewport: Viewport = {
